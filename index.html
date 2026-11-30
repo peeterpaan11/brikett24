@@ -231,6 +231,23 @@ input {
 <div class="total">Ladustamine: <span id="storagePrice">0</span> €</div>
 </div>
 
+<!-- KLIENDI ANDMED -->
+
+<div class="section">
+<h2>Kliendi andmed</h2>
+
+<label for="customerName">Ees- ja perekonnanimi *</label>
+<input type="text" id="customerName" placeholder="Sinu nimi" autocomplete="name" required>
+
+<label for="customerPhone">Telefoninumber *</label>
+<input type="tel" id="customerPhone" placeholder="+372 ..." autocomplete="tel" required>
+
+<label for="customerEmail">E-posti aadress</label>
+<input type="email" id="customerEmail" placeholder="nimi@näide.ee" autocomplete="email">
+
+<p class="info">Tärniga (*) märgitud väljad on kohustuslikud.</p>
+</div>
+
 <!-- TARNE -->
 
 <div class="section">
@@ -632,9 +649,35 @@ function checkout() {
         return;
     }
 
+    const customerName = document.getElementById("customerName").value.trim();
+    const customerPhone = document.getElementById("customerPhone").value.trim();
+    const customerEmail = document.getElementById("customerEmail").value.trim();
+
+    if (!customerName) {
+        alert("Palun sisesta ees- ja perekonnanimi.");
+        document.getElementById("customerName").focus();
+        return;
+    }
+
+    if (!customerPhone) {
+        alert("Palun sisesta telefoninumber.");
+        document.getElementById("customerPhone").focus();
+        return;
+    }
+
+    const emailInput = document.getElementById("customerEmail");
+    if (customerEmail && !emailInput.checkValidity()) {
+        alert("Palun kontrolli e-posti aadressi.");
+        emailInput.focus();
+        return;
+    }
+
     const deliveryPrice = getDeliveryPrice();
 
     let orderText = "BRIKETI TELLIMUS\n\n";
+    orderText += "Klient: " + customerName + "\n";
+    orderText += "Telefon: " + customerPhone + "\n";
+    orderText += "E-post: " + (customerEmail || "Ei ole märgitud") + "\n";
 
     cart.forEach(item => {
 
