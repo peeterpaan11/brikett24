@@ -220,6 +220,17 @@ input {
 
 </div>
 
+<!-- LADUSTAMINE -->
+<div class="section">
+<h2>Ladustamisteenus</h2>
+<label style="display:flex;align-items:center;gap:10px;">
+    <input type="checkbox" id="storageCheckbox" style="width:auto;margin:0;">
+    Soovin briketi ladustamist (20 € ühe aluse kohta)
+</label>
+<p class="info">Ladustamise eest tasud kohapeal sularahas. Hind arvestatakse tellitud aluste koguse järgi.</p>
+<div class="total">Ladustamine: <span id="storagePrice">0</span> €</div>
+</div>
+
 <!-- TARNE -->
 
 <div class="section">
@@ -249,6 +260,7 @@ input {
 <div class="total">
     KOKKU: <span id="grandTotal">0</span> €
 </div>
+<p class="info"><strong>Maksmine toimub ainult kohapeal sularahas. E-poes makset ei toimu.</strong></p>
 
 <button class="checkout-button" onclick="checkout()">
     Vormista tellimus
@@ -275,6 +287,7 @@ let searchTimer;
 const addressInput = document.getElementById("addressInput");
 const suggestions = document.getElementById("suggestions");
 const regionStatus = document.getElementById("regionStatus");
+const storageCheckbox = document.getElementById("storageCheckbox");
 
 
 // OSTUKORVI LISAMINE
@@ -381,6 +394,15 @@ function getProductTotal() {
     }, 0);
 }
 
+// Iga ostukorvi ühik arvestatakse ühe alusena
+function getPalletCount() {
+    return cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+function getStoragePrice() {
+    return storageCheckbox.checked ? getPalletCount() * 20 : 0;
+}
+
 
 // TARNEHINNA ARVUTAMINE
 
@@ -410,6 +432,9 @@ function updateTotals() {
 
     const productTotal = getProductTotal();
     const deliveryPrice = getDeliveryPrice();
+    const storagePrice = getStoragePrice();
+
+    document.getElementById("storagePrice").textContent = storagePrice;
 
     document.getElementById("productTotal").textContent =
         productTotal;
@@ -431,7 +456,7 @@ function updateTotals() {
             deliveryPrice;
 
         document.getElementById("grandTotal").textContent =
-            productTotal + deliveryPrice;
+            productTotal + deliveryPrice + storagePrice;
 
         document.getElementById("deliveryInfo").textContent =
             "Tarne hind on määratud aadressi maakonna järgi.";
@@ -568,6 +593,8 @@ async function searchAddress(query) {
 
 // AADRESSI SISestamine
 
+storageCheckbox.addEventListener("change", updateTotals);
+
 addressInput.addEventListener("input", () => {
 
     clearTimeout(searchTimer);
@@ -624,6 +651,11 @@ function checkout() {
 
     orderText += "\nTarneaadress: " + selectedAddress.label;
 
+    orderText += "\nLadustamine: " +
+        (storageCheckbox.checked
+            ? getPalletCount() + " alust × 20 € = " + getStoragePrice() + " €"
+            : "Ei soovi");
+
     orderText += "\nMaakond: " + selectedAddress.county;
 
     orderText += "\nTarne: " +
@@ -633,8 +665,10 @@ function checkout() {
 
     orderText += "\nKokku: " +
         (deliveryPrice === null
-            ? "Kokkuleppel"
-            : getProductTotal() + deliveryPrice + " €");
+            ? "Tarne kokkuleppel; toodete ja ladustamise summa " + (getProductTotal() + getStoragePrice()) + " €"
+            : getProductTotal() + deliveryPrice + getStoragePrice() + " €");
+
+    orderText += "\nMAKSMINE: Kohapeal sularahas. E-poes makset ei toimu.";
 
     result.textContent = orderText;
     result.hidden = false;
