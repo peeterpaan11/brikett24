@@ -4,21 +4,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eesti aadressiotsing</title>
+
+<title>Briketi e-pood</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
-    max-width: 600px;
-    margin: 40px auto;
+    background: #f5f5f5;
+    margin: 0;
     padding: 20px;
+    color: #222;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.product h3 {
+    margin-top: 0;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 15px;
+}
+
+.add-button {
+    background: #315d36;
+    color: white;
+    width: 100%;
+}
+
+.add-button:hover {
+    background: #244629;
+}
+
+.section {
+    background: white;
+    padding: 22px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.cart-item button {
+    background: #eee;
 }
 
 input {
     width: 100%;
     padding: 14px;
-    box-sizing: border-box;
     font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 8px;
 }
 
 .suggestion {
@@ -28,7 +112,7 @@ input {
     text-align: left;
     background: white;
     border: 1px solid #ddd;
-    cursor: pointer;
+    border-radius: 0;
 }
 
 .suggestion:hover {
@@ -36,6 +120,7 @@ input {
 }
 
 .info {
+    margin-top: 10px;
     color: #333;
 }
 
@@ -43,75 +128,373 @@ input {
     color: red;
 }
 
+.total {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.checkout-button {
+    width: 100%;
+    background: #315d36;
+    color: white;
+    margin-top: 15px;
+}
+
 [hidden] {
     display: none !important;
+}
+
+#orderResult {
+    white-space: pre-wrap;
+    background: #f0f7ef;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 12px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<h2>Eesti aadressiotsing</h2>
+<div class="container">
+
+<h1>Briketi e-pood</h1>
+
+<!-- TOOTED -->
+
+<div class="products">
+
+    <div class="product">
+        <h3>Hele brikett</h3>
+        <p>Hele puidubrikett</p>
+        <div class="price">350 €</div>
+        <button class="add-button" onclick="addToCart('Hele brikett', 350)">
+            Lisa ostukorvi
+        </button>
+    </div>
+
+    <div class="product">
+        <h3>Tume brikett</h3>
+        <p>Tume puidubrikett</p>
+        <div class="price">360 €</div>
+        <button class="add-button" onclick="addToCart('Tume brikett', 360)">
+            Lisa ostukorvi
+        </button>
+    </div>
+
+    <div class="product">
+        <h3>Ümar brikett</h3>
+        <p>Ümar puidubrikett</p>
+        <div class="price">220 €</div>
+        <button class="add-button" onclick="addToCart('Ümar brikett', 220)">
+            Lisa ostukorvi
+        </button>
+    </div>
+
+</div>
+
+<!-- OSTUKORV -->
+
+<div class="section">
+
+<h2>Ostukorv</h2>
+
+<div id="cartItems">
+    Ostukorv on tühi.
+</div>
+
+<div class="total">
+    Toodete summa: <span id="productTotal">0</span> €
+</div>
+
+</div>
+
+<!-- TARNE -->
+
+<div class="section">
+
+<h2>Tarneaadress</h2>
+
+<label for="addressInput">Sisesta tarneaadress:</label>
 
 <input
     type="text"
     id="addressInput"
-    placeholder="Sisesta aadress..."
+    placeholder="Näiteks Tartu, Riia tänav 10"
     autocomplete="off"
 >
 
 <div id="regionStatus" class="info"></div>
 <div id="suggestions" hidden></div>
 
-<script>
-const addressInput = document.getElementById('addressInput');
-const suggestions = document.getElementById('suggestions');
-const regionStatus = document.getElementById('regionStatus');
+<p id="deliveryInfo">
+    Tarne hind arvutatakse aadressi valimisel.
+</p>
 
+<div class="total">
+    Tarne: <span id="deliveryPrice">0</span> €
+</div>
+
+<div class="total">
+    KOKKU: <span id="grandTotal">0</span> €
+</div>
+
+<button class="checkout-button" onclick="checkout()">
+    Vormista tellimus
+</button>
+
+<div id="orderResult" hidden></div>
+
+</div>
+
+</div>
+
+<script>
+const products = [
+    { name: "Hele brikett", price: 350 },
+    { name: "Tume brikett", price: 360 },
+    { name: "Ümar brikett", price: 220 }
+];
+
+let cart = [];
+
+let selectedAddress = null;
 let searchTimer;
 
+const addressInput = document.getElementById("addressInput");
+const suggestions = document.getElementById("suggestions");
+const regionStatus = document.getElementById("regionStatus");
+
+
+// OSTUKORVI LISAMINE
+
+function addToCart(name, price) {
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    renderCart();
+}
+
+
+// OSTUKORVI KUVAMINE
+
+function renderCart() {
+
+    const cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Ostukorv on tühi.";
+    }
+
+    cart.forEach((item, index) => {
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const text = document.createElement("span");
+
+        text.textContent =
+            item.name +
+            " – " +
+            item.price +
+            " € × " +
+            item.quantity;
+
+        const controls = document.createElement("div");
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.onclick = () => changeQuantity(index, -1);
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.onclick = () => changeQuantity(index, 1);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Eemalda";
+        remove.onclick = () => removeItem(index);
+
+        controls.append(minus, plus, remove);
+
+        row.append(text, controls);
+
+        cartItems.appendChild(row);
+    });
+
+    updateTotals();
+}
+
+
+// KOGUSE MUUTMINE
+
+function changeQuantity(index, change) {
+
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    renderCart();
+}
+
+
+// TOOTE EEMALDAMINE
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    renderCart();
+}
+
+
+// TOODETE SUMMA
+
+function getProductTotal() {
+
+    return cart.reduce((sum, item) => {
+        return sum + item.price * item.quantity;
+    }, 0);
+}
+
+
+// TARNEHINNA ARVUTAMINE
+
+function getDeliveryPrice() {
+
+    if (!selectedAddress) {
+        return 0;
+    }
+
+    const county = selectedAddress.county.toLowerCase();
+
+    if (county.includes("võru")) {
+        return 30;
+    }
+
+    if (county.includes("tartu") || county.includes("jõgeva")) {
+        return 20;
+    }
+
+    return null;
+}
+
+
+// HINDADE UUENDAMINE
+
+function updateTotals() {
+
+    const productTotal = getProductTotal();
+    const deliveryPrice = getDeliveryPrice();
+
+    document.getElementById("productTotal").textContent =
+        productTotal;
+
+    if (deliveryPrice === null) {
+
+        document.getElementById("deliveryPrice").textContent =
+            "Kokkuleppel";
+
+        document.getElementById("grandTotal").textContent =
+            "Kokkuleppel";
+
+        document.getElementById("deliveryInfo").textContent =
+            "Sellesse maakonda tuleb tarne eraldi kokku leppida.";
+
+    } else {
+
+        document.getElementById("deliveryPrice").textContent =
+            deliveryPrice;
+
+        document.getElementById("grandTotal").textContent =
+            productTotal + deliveryPrice;
+
+        document.getElementById("deliveryInfo").textContent =
+            "Tarne hind on määratud aadressi maakonna järgi.";
+    }
+}
+
+
+// AADRESSIOTSING
+
 async function searchAddress(query) {
+
     try {
+
         query = query.trim();
 
         if (query.length < 3) {
-            suggestions.innerHTML = '';
+            suggestions.innerHTML = "";
             suggestions.hidden = true;
-            regionStatus.textContent = '';
+            regionStatus.textContent = "";
             return;
         }
 
-        regionStatus.textContent = 'Otsin aadresse...';
+        regionStatus.className = "info";
+        regionStatus.textContent = "Otsin aadresse...";
 
         const url =
-            'https://photon.komoot.io/api/?q=' +
+            "https://photon.komoot.io/api/?q=" +
             encodeURIComponent(query) +
-            '&limit=10&countrycode=EE';
+            "&limit=10&countrycode=EE";
 
         const response = await fetch(url);
 
         if (!response.ok) {
-            throw new Error('Serveri viga: ' + response.status);
+            throw new Error("Serveri viga");
         }
 
         const data = await response.json();
 
-        if (addressInput.value.trim() !== query) return;
+        if (addressInput.value.trim() !== query) {
+            return;
+        }
 
-        suggestions.innerHTML = '';
+        suggestions.innerHTML = "";
 
         const results = (data.features || []).filter(feature => {
-            const props = feature.properties || {};
-            return (props.countrycode || '').toUpperCase() === 'EE';
+
+            const p = feature.properties || {};
+
+            return (p.countrycode || "").toUpperCase() === "EE";
         });
 
         if (!results.length) {
+
             suggestions.hidden = true;
-            regionStatus.textContent = 'Eesti aadresse ei leitud.';
+
+            regionStatus.textContent =
+                "Eesti aadresse ei leitud.";
+
             return;
         }
 
         results.forEach(feature => {
+
             const p = feature.properties || {};
 
             const label = [
@@ -122,41 +505,140 @@ async function searchAddress(query) {
                 p.county
             ].filter(Boolean);
 
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'suggestion';
-            button.textContent = [...new Set(label)].join(', ');
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "suggestion";
+
+            button.textContent = [...new Set(label)].join(", ");
 
             button.onclick = () => {
+
                 addressInput.value = button.textContent;
+
+                selectedAddress = {
+                    label: button.textContent,
+                    county: p.county || p.state || "",
+                    latitude: feature.geometry.coordinates[1],
+                    longitude: feature.geometry.coordinates[0]
+                };
+
                 suggestions.hidden = true;
-                regionStatus.textContent = 'Aadress valitud.';
-                addressInput.dataset.latitude = feature.geometry.coordinates[1];
-                addressInput.dataset.longitude = feature.geometry.coordinates[0];
+
+                if (!selectedAddress.county) {
+
+                    regionStatus.className = "error";
+
+                    regionStatus.textContent =
+                        "Maakonda ei õnnestunud tuvastada. " +
+                        "Palun vali täpsem aadress.";
+
+                } else {
+
+                    regionStatus.className = "info";
+
+                    regionStatus.textContent =
+                        "Maakond: " + selectedAddress.county;
+                }
+
+                updateTotals();
             };
 
             suggestions.appendChild(button);
         });
 
         suggestions.hidden = false;
-        regionStatus.textContent = 'Vali nimekirjast aadress.';
+
+        regionStatus.textContent =
+            "Vali nimekirjast õige aadress.";
 
     } catch (error) {
+
         console.error(error);
+
         suggestions.hidden = true;
-        regionStatus.textContent = 'Aadressiotsing ebaõnnestus. Proovi uuesti.';
-        regionStatus.className = 'error';
+
+        regionStatus.className = "error";
+
+        regionStatus.textContent =
+            "Aadressiotsing ebaõnnestus. Proovi uuesti.";
     }
 }
 
-addressInput.addEventListener('input', () => {
+
+// AADRESSI SISestamine
+
+addressInput.addEventListener("input", () => {
+
     clearTimeout(searchTimer);
+
+    selectedAddress = null;
+
+    updateTotals();
+
     const query = addressInput.value;
 
     searchTimer = setTimeout(() => {
         searchAddress(query);
     }, 400);
 });
+
+
+// TELLIMUSE VORMISTAMINE
+
+function checkout() {
+
+    const result = document.getElementById("orderResult");
+
+    if (cart.length === 0) {
+        alert("Lisa kõigepealt tooted ostukorvi.");
+        return;
+    }
+
+    if (!selectedAddress) {
+        alert("Palun vali tarneaadress aadressiotsingust.");
+        return;
+    }
+
+    if (!selectedAddress.county) {
+        alert("Maakonda ei õnnestunud tuvastada.");
+        return;
+    }
+
+    const deliveryPrice = getDeliveryPrice();
+
+    let orderText = "BRIKETI TELLIMUS\n\n";
+
+    cart.forEach(item => {
+
+        orderText +=
+            item.name +
+            " | " +
+            item.quantity +
+            " tk | " +
+            item.price * item.quantity +
+            " €\n";
+    });
+
+    orderText += "\nToodete summa: " + getProductTotal() + " €";
+
+    orderText += "\nTarneaadress: " + selectedAddress.label;
+
+    orderText += "\nMaakond: " + selectedAddress.county;
+
+    orderText += "\nTarne: " +
+        (deliveryPrice === null
+            ? "Kokkuleppel"
+            : deliveryPrice + " €");
+
+    orderText += "\nKokku: " +
+        (deliveryPrice === null
+            ? "Kokkuleppel"
+            : getProductTotal() + deliveryPrice + " €");
+
+    result.textContent = orderText;
+    result.hidden = false;
+}
 </script>
 
 </body>
