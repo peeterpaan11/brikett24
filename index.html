@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brikett24 | Küttebriketi tellimine</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f4f0;color:#242720}
@@ -31,14 +32,38 @@ button:hover{background:#41463b}
 .cart,.checkout{background:white;border-radius:14px;padding:25px;margin-top:30px;box-shadow:0 4px 18px #00000008}
 .cart-row,.total-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
 .total-row{font-size:20px;font-weight:bold;border:0}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:16px;margin:7px 0 16px;background:white}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:16px;margin:7px 0 16px;background:white}
 label{font-weight:bold;font-size:14px}
 .checkout h2{margin-top:0}
 .small{font-size:13px;color:#777}
 footer{text-align:center;background:#242720;color:#ddd;padding:30px;margin-top:50px}
-@media(max-width:600px){.hero h1{font-size:32px}header{padding:18px 5%}.logo{font-size:20px}}
+
+.address-wrap{position:relative}
+.suggestions{
+  position:absolute;top:calc(100% - 15px);left:0;right:0;
+  background:white;border:1px solid #ddd;border-radius:8px;
+  box-shadow:0 5px 15px #00000015;z-index:10;
+  max-height:240px;overflow-y:auto
+}
+.suggestion{
+  display:block;width:100%;text-align:left;background:white;
+  color:#242720;border-radius:0;padding:13px;
+  border-bottom:1px solid #eee;font-size:14px
+}
+.suggestion:hover{background:#f3f0e9}
+#regionStatus{font-size:14px;margin:-7px 0 16px;font-weight:bold}
+.success{color:#278044}
+.error{color:#b43c30}
+.info{color:#777}
+
+@media(max-width:600px){
+.hero h1{font-size:32px}
+header{padding:18px 5%}
+.logo{font-size:20px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -52,9 +77,11 @@ footer{text-align:center;background:#242720;color:#ddd;padding:30px;margin-top:5
 </section>
 
 <main>
+
 <h2>Meie tooted</h2>
 
 <div class="products">
+
   <div class="card">
     <div class="product-image">🪵</div>
     <h3>Helebrikett</h3>
@@ -78,11 +105,13 @@ footer{text-align:center;background:#242720;color:#ddd;padding:30px;margin-top:5
     <div class="price">220 € / alus</div>
     <button onclick="addProduct('Ümarbrikett',220)">Lisa tellimusse</button>
   </div>
+
 </div>
 
 <section class="cart" id="tellimine">
 <h2>🛒 Sinu tellimus</h2>
 <div id="cartItems"><p class="small">Sinu ostukorv on tühi.</p></div>
+
 <div class="total-row">
 <span>Tooted kokku</span>
 <span id="productTotal">0 €</span>
@@ -90,18 +119,23 @@ footer{text-align:center;background:#242720;color:#ddd;padding:30px;margin-top:5
 </section>
 
 <section class="checkout">
+
 <h2>Tarne ja kliendi andmed</h2>
 
-<label for="county">Tarnepiirkond</label>
-<select id="county" onchange="updateTotal()">
-  <option value="0">Vali piirkond</option>
-  <option value="20">Tartu – 20 €</option>
-  <option value="20">Jõgeva – 20 €</option>
-  <option value="30">Võrumaa – 30 €</option>
-</select>
+<label for="address">Tarneaadress</label>
 
-<label for="address">Täpne tarneaadress</label>
-<input id="address" placeholder="Tänav, maja, linn või küla">
+<div class="address-wrap">
+  <input
+    id="address"
+    placeholder="Kirjuta oma koduaadress..."
+    autocomplete="off"
+  >
+  <div id="suggestions" class="suggestions" hidden></div>
+</div>
+
+<p id="regionStatus" class="info">
+Sisesta aadress ja vali sobiv aadress soovituste hulgast.
+</p>
 
 <label for="name">Sinu nimi</label>
 <input id="name" placeholder="Ees- ja perekonnanimi">
@@ -116,13 +150,18 @@ footer{text-align:center;background:#242720;color:#ddd;padding:30px;margin-top:5
 <span>Transport</span>
 <span id="shipping">0 €</span>
 </div>
+
 <div class="total-row">
 <span>Kokku tasuda</span>
 <span id="grandTotal">0 €</span>
 </div>
 
 <button style="width:100%" onclick="submitOrder()">Esita tellimus</button>
-<p class="small">See on esialgne testversioon. Tellimuse esitamine ei ole veel ühendatud maksete ega e-mailiga.</p>
+
+<p class="small">
+Transporditasu arvutatakse automaatselt valitud aadressi järgi.
+</p>
+
 </section>
 </main>
 
@@ -132,7 +171,16 @@ Küttebriketi tellimine
 </footer>
 
 <script>
+
 const cart = {};
+
+let selectedRegion = null;
+let selectedAddress = null;
+let searchTimer = null;
+
+const addressInput = document.getElementById('address');
+const suggestions = document.getElementById('suggestions');
+const regionStatus = document.getElementById('regionStatus');
 
 function addProduct(name, price){
   if(cart[name]){
@@ -152,6 +200,7 @@ function changeQty(name,delta){
 function renderCart(){
   const container=document.getElementById('cartItems');
   const names=Object.keys(cart);
+
   if(names.length===0){
     container.innerHTML='<p class="small">Sinu ostukorv on tühi.</p>';
   } else {
@@ -170,38 +219,259 @@ function renderCart(){
       </div>
     `).join('');
   }
+
   updateTotal();
 }
 
 function updateTotal(){
+
   let products=0;
-  Object.values(cart).forEach(item=>products+=item.price*item.qty);
-  const shipping=Number(document.getElementById('county').value);
+
+  Object.values(cart).forEach(item=>{
+    products+=item.price*item.qty;
+  });
+
+  const shipping = selectedRegion ? selectedRegion.price : 0;
+
   document.getElementById('productTotal').textContent=products+' €';
   document.getElementById('shipping').textContent=shipping+' €';
   document.getElementById('grandTotal').textContent=(products+shipping)+' €';
 }
 
+
+// AADRESSI OTSING TASUTA PHOTON TEENUSEGA
+
+addressInput.addEventListener('input',function(){
+
+  clearTimeout(searchTimer);
+
+  selectedRegion=null;
+  selectedAddress=null;
+
+  updateTotal();
+
+  regionStatus.textContent='Otsin aadresse...';
+  regionStatus.className='info';
+
+  const query=this.value.trim();
+
+  if(query.length<3){
+    suggestions.hidden=true;
+    regionStatus.textContent='Sisesta vähemalt 3 tähte ja vali aadress soovituste hulgast.';
+    return;
+  }
+
+  searchTimer=setTimeout(()=>{
+    searchAddress(query);
+  },500);
+
+});
+
+
+async function searchAddress(query){
+
+  try{
+
+    const url='https://photon.komoot.io/api/?q='+
+      encodeURIComponent(query)+
+      '&limit=6&lang=et&lat=58.7&lon=25.5';
+
+    const response=await fetch(url);
+
+    if(!response.ok) throw new Error('Otsing ebaõnnestus');
+
+    const data=await response.json();
+
+    // Kontrollime, et kasutaja pole vahepeal uut aadressi kirjutanud.
+    if(addressInput.value.trim()!==query) return;
+
+    suggestions.innerHTML='';
+
+    const results=data.features.filter(feature=>
+      feature.properties.countrycode==='ee'
+    );
+
+    if(results.length===0){
+      suggestions.hidden=true;
+      regionStatus.textContent='Sobivaid Eesti aadresse ei leitud.';
+      return;
+    }
+
+    results.forEach(feature=>{
+
+      const props=feature.properties;
+
+      const parts=[
+        props.name,
+        props.street,
+        props.housenumber,
+        props.city,
+        props.county,
+        props.state
+      ].filter(Boolean);
+
+      const label=[...new Set(parts)].join(', ');
+
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='suggestion';
+      button.textContent=label;
+
+      button.addEventListener('click',()=>selectAddress(feature));
+
+      suggestions.appendChild(button);
+
+    });
+
+    suggestions.hidden=false;
+    regionStatus.textContent='Vali nimekirjast oma täpne aadress.';
+
+  }catch(error){
+
+    suggestions.hidden=true;
+    regionStatus.textContent='Aadressiotsing ei tööta hetkel. Proovi mõne aja pärast uuesti.';
+    regionStatus.className='error';
+
+  }
+
+}
+
+
+// MÄÄRAME MAAKONNA
+
+function detectRegion(feature){
+
+  const p=feature.properties;
+
+  const county=(p.county||'').toLowerCase();
+  const state=(p.state||'').toLowerCase();
+  const city=(p.city||'').toLowerCase();
+  const district=(p.district||'').toLowerCase();
+  const locality=(p.locality||'').toLowerCase();
+
+  const locationText=[
+    county,state,city,district,locality
+  ].join(' ');
+
+  if(
+    locationText.includes('võru') ||
+    locationText.includes('voru')
+  ){
+    return {name:'Võrumaa',price:30};
+  }
+
+  if(
+    locationText.includes('jõgeva') ||
+    locationText.includes('jogeva')
+  ){
+    return {name:'Jõgeva maakond',price:20};
+  }
+
+  if(
+    locationText.includes('tartu')
+  ){
+    return {name:'Tartu maakond',price:20};
+  }
+
+  return null;
+}
+
+
+// KLIENT VALIB AADRESSI
+
+function selectAddress(feature){
+
+  const props=feature.properties;
+
+  const region=detectRegion(feature);
+
+  const parts=[
+    props.name,
+    props.street,
+    props.housenumber,
+    props.city,
+    props.county,
+    props.state
+  ].filter(Boolean);
+
+  const label=[...new Set(parts)].join(', ');
+
+  addressInput.value=label;
+  selectedAddress=feature;
+  selectedRegion=region;
+
+  suggestions.hidden=true;
+
+  if(region){
+
+    regionStatus.textContent=
+      '✓ Piirkond: '+region.name+' | Transport: '+region.price+' €';
+
+    regionStatus.className='success';
+
+  }else{
+
+    regionStatus.textContent=
+      'Sellesse piirkonda transporti hetkel ei pakuta.';
+
+    regionStatus.className='error';
+
+  }
+
+  updateTotal();
+
+}
+
+
+// SULGEME SOOVITUSED, KUI KLIKKIDA MUJALE
+
+document.addEventListener('click',function(event){
+
+  if(!event.target.closest('.address-wrap')){
+    suggestions.hidden=true;
+  }
+
+});
+
+
+// TELLIMUSE ESITAMINE
+
 function submitOrder(){
+
   if(Object.keys(cart).length===0){
     alert('Lisa esmalt ostukorvi mõni toode.');
     return;
   }
-  const county=document.getElementById('county');
-  if(county.value==='0'){
-    alert('Palun vali tarnepiirkond.');
+
+  if(!selectedAddress || !selectedRegion){
+    alert('Palun vali aadress, mis asub Tartu, Jõgeva või Võru maakonnas.');
     return;
   }
-  const address=document.getElementById('address').value.trim();
+
   const name=document.getElementById('name').value.trim();
   const phone=document.getElementById('phone').value.trim();
-  if(!address||!name||!phone){
+  const address=addressInput.value.trim();
+
+  if(!address || !name || !phone){
     alert('Palun täida nimi, telefon ja tarneaadress.');
     return;
   }
-  alert('Veebipoe testversioon: tellimuse vorm töötab, kuid makse ja tellimuse saatmine pole veel ühendatud.');
+
+  alert(
+    'Veebipoe testversioon!\n\n'+
+    'Klient: '+name+'\n'+
+    'Aadress: '+address+'\n'+
+    'Piirkond: '+selectedRegion.name+'\n'+
+    'Transport: '+selectedRegion.price+' €\n'+
+    'Kokku: '+document.getElementById('grandTotal').textContent+
+    '\n\nTellimuse saatmine pole veel ühendatud.'
+  );
+
 }
+
 renderCart();
+
 </script>
+
 </body>
 </html>
