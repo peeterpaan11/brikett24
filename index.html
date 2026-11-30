@@ -1,72 +1,97 @@
 
-async function searchAddress(query){
+<script>
+async function searchAddress(query) {
+    try {
+        query = query.trim();
 
-  try{
+        if (!query) {
+            suggestions.innerHTML = '';
+            suggestions.hidden = true;
+            regionStatus.textContent = '';
+            return;
+        }
 
-    const url='https://photon.komoot.io/api/?q='+
-      encodeURIComponent(query)+
-      '&limit=6&countrycode=EE';
+        regionStatus.textContent = 'Otsin aadresse...';
+        regionStatus.className = 'info';
 
-    const response=await fetch(url);
+        const url =
+            'https://photon.komoot.io/api/?q=' +
+            encodeURIComponent(query) +
+            '&limit=10&countrycode=EE';
 
-    if(!response.ok){
-      throw new Error('Serveri vastus: '+response.status);
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error('Serveri viga: ' + response.status);
+        }
+
+        const data = await response.json();
+
+        // Kontrollime, kas kasutaja pole vahepeal uut otsingut alustanud
+        if (addressInput.value.trim() !== query) {
+            return;
+        }
+
+        suggestions.innerHTML = '';
+
+        const results = (data.features || []).filter(feature => {
+            const props = feature.properties || {};
+            return (props.countrycode || '').toUpperCase() === 'EE';
+        });
+
+        if (results.length === 0) {
+            suggestions.hidden = true;
+            regionStatus.textContent = 'Eesti aadresse ei leitud.';
+            regionStatus.className = 'info';
+            return;
+        }
+
+        results.forEach(feature => {
+            const props = feature.properties || {};
+
+            const parts = [
+                props.name,
+                props.street,
+                props.housenumber,
+                props.city,
+                props.town,
+                props.village,
+                props.county,
+                props.state
+            ].filter(Boolean);
+
+            const label = [...new Set(parts)].join(', ');
+
+            if (!label) return;
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+            button.className = 'suggestion';
+            button.textContent = label;
+
+            button.addEventListener('click', () => {
+                selectAddress(feature);
+                suggestions.hidden = true;
+            });
+
+            suggestions.appendChild(button);
+        });
+
+        suggestions.hidden = suggestions.children.length === 0;
+
+        regionStatus.textContent = 'Vali nimekirjast oma täpne aadress.';
+        regionStatus.className = 'info';
+
+    } catch (error) {
+        console.error('Aadressiotsingu viga:', error);
+
+        suggestions.hidden = true;
+
+        regionStatus.textContent =
+            'Aadressiotsing ebaõnnestus. Proovi uuesti.';
+
+        regionStatus.className = 'error';
     }
-
-    const data=await response.json();
-
-    if(addressInput.value.trim()!==query) return;
-
-    suggestions.innerHTML='';
-
-    const results=(data.features||[]).filter(feature=>
-      (feature.properties.countrycode||'').toUpperCase()==='EE'
-    );
-
-    if(results.length===0){
-      suggestions.hidden=true;
-      regionStatus.textContent='Eesti aadresse ei leitud.';
-      return;
-    }
-
-    results.forEach(feature=>{
-
-      const props=feature.properties;
-
-      const parts=[
-        props.name,
-        props.street,
-        props.housenumber,
-        props.city,
-        props.county,
-        props.state
-      ].filter(Boolean);
-
-      const label=[...new Set(parts)].join(', ');
-
-      const button=document.createElement('button');
-      button.type='button';
-      button.className='suggestion';
-      button.textContent=label;
-
-      button.addEventListener('click',()=>selectAddress(feature));
-
-      suggestions.appendChild(button);
-
-    });
-
-    suggestions.hidden=false;
-    regionStatus.textContent='Vali nimekirjast oma täpne aadress.';
-    regionStatus.className='info';
-
-  }catch(error){
-
-    console.error('Aadressiotsingu viga:',error);
-
-    suggestions.hidden=true;
-    regionStatus.textContent='Aadressiotsingu viga: '+error.message;
-    regionStatus.className='error';
-
-  }
-
 }
+</script>
