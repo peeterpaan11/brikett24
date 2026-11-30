@@ -1,10 +1,80 @@
 
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eesti aadressiotsing</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.suggestion {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    background: white;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.suggestion:hover {
+    background: #eee;
+}
+
+.info {
+    color: #333;
+}
+
+.error {
+    color: red;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Eesti aadressiotsing</h2>
+
+<input
+    type="text"
+    id="addressInput"
+    placeholder="Sisesta aadress..."
+    autocomplete="off"
+>
+
+<div id="regionStatus" class="info"></div>
+<div id="suggestions" hidden></div>
+
 <script>
+const addressInput = document.getElementById('addressInput');
+const suggestions = document.getElementById('suggestions');
+const regionStatus = document.getElementById('regionStatus');
+
+let searchTimer;
+
 async function searchAddress(query) {
     try {
         query = query.trim();
 
-        if (!query) {
+        if (query.length < 3) {
             suggestions.innerHTML = '';
             suggestions.hidden = true;
             regionStatus.textContent = '';
@@ -12,7 +82,6 @@ async function searchAddress(query) {
         }
 
         regionStatus.textContent = 'Otsin aadresse...';
-        regionStatus.className = 'info';
 
         const url =
             'https://photon.komoot.io/api/?q=' +
@@ -27,10 +96,7 @@ async function searchAddress(query) {
 
         const data = await response.json();
 
-        // Kontrollime, kas kasutaja pole vahepeal uut otsingut alustanud
-        if (addressInput.value.trim() !== query) {
-            return;
-        }
+        if (addressInput.value.trim() !== query) return;
 
         suggestions.innerHTML = '';
 
@@ -39,59 +105,59 @@ async function searchAddress(query) {
             return (props.countrycode || '').toUpperCase() === 'EE';
         });
 
-        if (results.length === 0) {
+        if (!results.length) {
             suggestions.hidden = true;
             regionStatus.textContent = 'Eesti aadresse ei leitud.';
-            regionStatus.className = 'info';
             return;
         }
 
         results.forEach(feature => {
-            const props = feature.properties || {};
+            const p = feature.properties || {};
 
-            const parts = [
-                props.name,
-                props.street,
-                props.housenumber,
-                props.city,
-                props.town,
-                props.village,
-                props.county,
-                props.state
+            const label = [
+                p.name,
+                p.street,
+                p.housenumber,
+                p.city || p.town || p.village,
+                p.county
             ].filter(Boolean);
 
-            const label = [...new Set(parts)].join(', ');
-
-            if (!label) return;
-
             const button = document.createElement('button');
-
             button.type = 'button';
             button.className = 'suggestion';
-            button.textContent = label;
+            button.textContent = [...new Set(label)].join(', ');
 
-            button.addEventListener('click', () => {
-                selectAddress(feature);
+            button.onclick = () => {
+                addressInput.value = button.textContent;
                 suggestions.hidden = true;
-            });
+                regionStatus.textContent = 'Aadress valitud.';
+                addressInput.dataset.latitude = feature.geometry.coordinates[1];
+                addressInput.dataset.longitude = feature.geometry.coordinates[0];
+            };
 
             suggestions.appendChild(button);
         });
 
-        suggestions.hidden = suggestions.children.length === 0;
-
-        regionStatus.textContent = 'Vali nimekirjast oma täpne aadress.';
-        regionStatus.className = 'info';
+        suggestions.hidden = false;
+        regionStatus.textContent = 'Vali nimekirjast aadress.';
 
     } catch (error) {
-        console.error('Aadressiotsingu viga:', error);
-
+        console.error(error);
         suggestions.hidden = true;
-
-        regionStatus.textContent =
-            'Aadressiotsing ebaõnnestus. Proovi uuesti.';
-
+        regionStatus.textContent = 'Aadressiotsing ebaõnnestus. Proovi uuesti.';
         regionStatus.className = 'error';
     }
 }
+
+addressInput.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    const query = addressInput.value;
+
+    searchTimer = setTimeout(() => {
+        searchAddress(query);
+    }, 400);
+});
 </script>
+
+</body>
+</html>
