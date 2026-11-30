@@ -307,6 +307,7 @@ const addressInput = document.getElementById("addressInput");
 const suggestions = document.getElementById("suggestions");
 const regionStatus = document.getElementById("regionStatus");
 const storageCheckbox = document.getElementById("storageCheckbox");
+const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/r8o1eod2j2l9gd382pc31aey1kr2961v";
 
 
 // OSTUKORVI LISAMINE
@@ -632,7 +633,7 @@ addressInput.addEventListener("input", () => {
 
 // TELLIMUSE VORMISTAMINE
 
-function checkout() {
+async function checkout() {
 
     const result = document.getElementById("orderResult");
 
@@ -715,8 +716,51 @@ function checkout() {
 
     orderText += "\nMAKSMINE: Kohapeal sularahas. E-poes makset ei toimu.";
 
-    result.textContent = orderText;
-    result.hidden = false;
+    const orderPayload = {
+        customerName,
+        customerPhone,
+        customerEmail,
+        products: cart.map(item => ({
+            name: item.name,
+            quantity: item.quantity,
+            unitPrice: item.price,
+            lineTotal: item.price * item.quantity
+        })),
+        productTotal: getProductTotal(),
+        address: selectedAddress.label,
+        county: selectedAddress.county,
+        storage: storageCheckbox.checked,
+        palletCount: getPalletCount(),
+        storagePrice: getStoragePrice(),
+        deliveryPrice: deliveryPrice === null ? "Kokkuleppel" : deliveryPrice,
+        grandTotal: deliveryPrice === null ? "Kokkuleppel" : getProductTotal() + deliveryPrice + getStoragePrice(),
+        paymentMethod: "Kohapeal sularahas",
+        orderDate: new Date().toISOString()
+    };
+
+    const checkoutButton = document.querySelector(".checkout-button");
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = "Saadan tellimust...";
+
+    try {
+        const formData = new URLSearchParams();
+        formData.append("order", JSON.stringify(orderPayload));
+
+        await fetch(ORDER_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: formData
+        });
+
+        result.textContent = orderText + "\\n\\nTellimus on saadetud töötlemiseks.";
+        result.hidden = false;
+    } catch (error) {
+        console.error("Tellimuse saatmine ebaõnnestus:", error);
+        alert("Tellimuse saatmine ebaõnnestus. Palun proovi uuesti.");
+    } finally {
+        checkoutButton.disabled = false;
+        checkoutButton.textContent = "Vormista tellimus";
+    }
 }
 </script>
 
