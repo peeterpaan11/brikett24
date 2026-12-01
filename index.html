@@ -227,7 +227,7 @@ input {
     <input type="checkbox" id="storageCheckbox" style="width:auto;margin:0;">
     Soovin briketi ladustamist (20 € ühe aluse kohta)
 </label>
-<p class="info">Ladustamise eest tasud kohapeal sularahas. Hind arvestatakse tellitud aluste koguse järgi.</p>
+<p class="info">Hind arvestatakse tellitud aluste koguse järgi.</p>
 <div class="total">Ladustamine: <span id="storagePrice">0</span> €</div>
 </div>
 
@@ -260,7 +260,7 @@ input {
 <div class="total">
     KOKKU: <span id="grandTotal">0</span> €
 </div>
-<p class="info"><strong>Maksmine toimub ainult kohapeal sularahas. E-poes makset ei toimu.</strong></p>
+
 
 
 </div>
@@ -714,8 +714,6 @@ async function checkout() {
             ? "Tarne kokkuleppel; toodete ja ladustamise summa " + (getProductTotal() + getStoragePrice()) + " €"
             : getProductTotal() + deliveryPrice + getStoragePrice() + " €");
 
-    orderText += "\nMAKSMINE: Kohapeal sularahas. E-poes makset ei toimu.";
-
     const orderPayload = {
         customerName,
         customerPhone,
@@ -734,7 +732,6 @@ async function checkout() {
         storagePrice: getStoragePrice(),
         deliveryPrice: deliveryPrice === null ? "Kokkuleppel" : deliveryPrice,
         grandTotal: deliveryPrice === null ? "Kokkuleppel" : getProductTotal() + deliveryPrice + getStoragePrice(),
-        paymentMethod: "Kohapeal sularahas",
         orderDate: new Date().toISOString()
     };
 
@@ -752,7 +749,7 @@ async function checkout() {
             body: formData
         });
 
-        result.textContent = orderText + "\\n\\nTellimus on saadetud töötlemiseks.";
+        result.textContent = "Teie tellimus on edastatud. Teiega võetakse ühendust.";
         result.hidden = false;
     } catch (error) {
         console.error("Tellimuse saatmine ebaõnnestus:", error);
