@@ -442,22 +442,46 @@ function getStoragePrice() {
 // TARNEHINNA ARVUTAMINE
 
 function getDeliveryPrice() {
-
-    if (!selectedAddress) {
-        return 0;
+    if (!selectedAddress || typeof selectedAddress.routeDistanceKm !== "number") {
+        return null;
     }
 
-    const county = selectedAddress.county.toLowerCase();
+    // 0,50 eurot iga Jõgeva kesklinnast sõidetud kilomeetri eest
+    return Math.round(selectedAddress.routeDistanceKm * 0.5 * 100) / 100;
+}
 
-    if (county.includes("võru")) {
-        return 30;
+async function calculateRouteDistance(address) {
+    const startLongitude = 26.39389;
+    const startLatitude = 58.74667; // Jõgeva kesklinn
+    const url = "https://router.project-osrm.org/route/v1/driving/" +
+        startLongitude + "," + startLatitude + ";" +
+        address.longitude + "," + address.latitude +
+        "?overview=false";
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Teekonna päring ebaõnnestus");
+
+        const data = await response.json();
+        if (data.code !== "Ok" || !data.routes || !data.routes.length) {
+            throw new Error("Teekonda ei leitud");
+        }
+
+        if (selectedAddress !== address) return;
+
+        address.routeDistanceKm = data.routes[0].distance / 1000;
+        regionStatus.className = "info";
+        regionStatus.textContent = "Maakond: " + address.county +
+            " | Teekond Jõgevalt: " + address.routeDistanceKm.toFixed(1) + " km";
+        updateTotals();
+    } catch (error) {
+        console.error("Teekonna arvutamine ebaõnnestus:", error);
+        if (selectedAddress !== address) return;
+        address.routeDistanceKm = null;
+        regionStatus.className = "error";
+        regionStatus.textContent = "Teekonna arvutamine ebaõnnestus. Palun vali aadress uuesti.";
+        updateTotals();
     }
-
-    if (county.includes("tartu") || county.includes("jõgeva")) {
-        return 20;
-    }
-
-    return null;
 }
 
 
@@ -477,13 +501,15 @@ function updateTotals() {
     if (deliveryPrice === null) {
 
         document.getElementById("deliveryPrice").textContent =
-            "Kokkuleppel";
+            selectedAddress ? "Arvutan..." : "0";
 
         document.getElementById("grandTotal").textContent =
-            "Kokkuleppel";
+            selectedAddress ? "Arvutan..." : productTotal + storagePrice;
 
         document.getElementById("deliveryInfo").textContent =
-            "Sellesse maakonda tuleb tarne eraldi kokku leppida.";
+            selectedAddress
+                ? "Transpordi hind on 0,50 € kilomeetri kohta Jõgeva kesklinnast."
+                : "Transpordi hind arvutatakse aadressi valimisel.";
 
     } else {
 
@@ -494,7 +520,9 @@ function updateTotals() {
             productTotal + deliveryPrice + storagePrice;
 
         document.getElementById("deliveryInfo").textContent =
-            "Tarne hind on määratud aadressi maakonna järgi.";
+            "Teekond Jõgeva kesklinnast: " +
+            selectedAddress.routeDistanceKm.toFixed(1) +
+            " km (0,50 €/km).";
     }
 }
 
@@ -580,7 +608,8 @@ async function searchAddress(query) {
                     label: button.textContent,
                     county: p.county || p.state || "",
                     latitude: feature.geometry.coordinates[1],
-                    longitude: feature.geometry.coordinates[0]
+                    longitude: feature.geometry.coordinates[0],
+                    routeDistanceKm: null
                 };
 
                 suggestions.hidden = true;
@@ -602,6 +631,10 @@ async function searchAddress(query) {
                 }
 
                 updateTotals();
+                if (selectedAddress.county) {
+                    regionStatus.textContent = "Arvutan teekonda Jõgeva kesklinnast...";
+                    calculateRouteDistance(selectedAddress);
+                }
             };
 
             suggestions.appendChild(button);
@@ -692,6 +725,11 @@ async function checkout() {
 
     const deliveryPrice = getDeliveryPrice();
 
+    if (deliveryPrice === null) {
+        alert("Palun oota, kuni transporditeekond on arvutatud, või vali aadress uuesti.");
+        return;
+    }
+
     let orderText = "BRIKETI TELLIMUS\n\n";
     orderText += "Klient: " + customerName + "\n";
     orderText += "Telefon: " + customerPhone + "\n";
@@ -745,8 +783,9 @@ async function checkout() {
         storage: storageCheckbox.checked,
         palletCount: getPalletCount(),
         storagePrice: getStoragePrice(),
-        deliveryPrice: deliveryPrice === null ? "Kokkuleppel" : deliveryPrice,
-        grandTotal: deliveryPrice === null ? "Kokkuleppel" : getProductTotal() + deliveryPrice + getStoragePrice(),
+        routeDistanceKm: selectedAddress.routeDistanceKm,
+        deliveryPrice: deliveryPrice,
+        grandTotal: getProductTotal() + deliveryPrice + getStoragePrice(),
         orderDate: new Date().toISOString()
     };
 
