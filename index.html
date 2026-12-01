@@ -146,16 +146,25 @@ input {
 }
 
 #orderResult {
-    white-space: normal;
-    background: #e7f4e5;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 30px;
+    border: 0;
+    border-radius: 0;
+    background: rgba(231, 244, 229, 0.98);
     color: #234b28;
-    padding: 28px 20px;
-    border: 2px solid #315d36;
-    border-radius: 12px;
-    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 25px;
-    line-height: 1.4;
+    white-space: normal;
+    font-size: clamp(32px, 8vw, 52px);
+    line-height: 1.35;
     font-weight: bold;
 }
 
@@ -755,7 +764,11 @@ async function checkout() {
             body: formData
         });
 
-        result.textContent = "Teie tellimus on edastatud. Teiega võetakse ühendust.";
+        result.textContent = "Teie tellimus on edastatud.
+Teiega võetakse ühendust.";
+        result.hidden = false;
+        result.setAttribute("role", "alert");
+        result.setAttribute("aria-live", "assertive");
         result.hidden = false;
     } catch (error) {
         console.error("Tellimuse saatmine ebaõnnestus:", error);
