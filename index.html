@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Briketi e-pood</title>
+<title>Brikett24</title>
 
 <style>
 * {
@@ -181,6 +181,7 @@ input {
         flex-wrap: wrap;
     }
 }
+.reviews-intro{color:#665343;margin-top:-8px}.review-card{background:#fff8ee;border:1px solid #ead8c2;border-radius:10px;padding:16px;margin:12px 0}.review-card strong{color:#704a2a}.review-form label{display:block;margin-top:12px}.review-form button{margin-top:14px;background:#315d36;color:white;width:100%}.review-note{color:#765d45;font-size:14px}
 </style>
 </head>
 
@@ -188,7 +189,7 @@ input {
 
 <div class="container">
 
-<h1>Briketi e-pood</h1>
+<h1>Brikett24</h1>
 
 <!-- TOOTED -->
 
@@ -310,6 +311,12 @@ input {
 
 </div>
 
+<section class="section" id="tagasiside">
+<h2>Klientide tagasiside</h2><p class="reviews-intro">Näidistagasiside – asenda need hiljem päris klientide arvustustega.</p>
+<div class="review-card"><strong>Kaarel</strong><p>Tarne oli väga kiire ja mugav.</p></div>
+<div class="review-card"><strong>Briketi ostja</strong><p>Väga hea brikett. Eelmine oli küll natuke odavam, kuid selle kütteväärtus ei olnud nii hea.</p></div>
+<h3>Jäta tagasiside</h3><form class="review-form" onsubmit="submitReview(event)"><label for="reviewName">Nimi</label><input id="reviewName" type="text" placeholder="Sinu nimi" maxlength="60" required><label for="reviewText">Sinu tagasiside</label><textarea id="reviewText" rows="4" maxlength="600" placeholder="Kirjuta oma kogemus..." required style="width:100%;padding:14px;margin-top:8px;border:1px solid #ccc;border-radius:6px;font:inherit;"></textarea><button type="submit">Saada tagasiside</button><p id="reviewMessage" class="review-note" aria-live="polite">Tagasiside vorm on kujundusena olemas; avalikuks salvestamiseks tuleb ühendada eraldi süsteem.</p></form></section>
+
 <script>
 const products = [
     { name: "Hele brikett", price: 350 },
@@ -328,6 +335,8 @@ const regionStatus = document.getElementById("regionStatus");
 const storageCheckbox = document.getElementById("storageCheckbox");
 const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/r8o1eod2j2l9gd382pc31aey1kr2961v";
 
+
+function submitReview(event){event.preventDefault();document.getElementById("reviewMessage").textContent="Aitäh! Tagasiside avalik salvestamine pole veel ühendatud, seega teistele külastajatele see praegu ei ilmu.";}
 
 // OSTUKORVI LISAMINE
 
