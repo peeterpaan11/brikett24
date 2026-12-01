@@ -145,6 +145,10 @@ input {
     display: none !important;
 }
 
+#orderResult[hidden] {
+    display: none !important;
+}
+
 #orderResult {
     position: fixed;
     inset: 0;
@@ -803,8 +807,7 @@ async function checkout() {
             body: formData
         });
 
-        result.textContent = "Teie tellimus on edastatud.
-Teiega võetakse ühendust.";
+        result.textContent = "Teie tellimus on edastatud.\nTeiega võetakse ühendust.";
         result.hidden = false;
         result.setAttribute("role", "alert");
         result.setAttribute("aria-live", "assertive");
