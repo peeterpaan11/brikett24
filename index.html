@@ -451,7 +451,7 @@ function getDeliveryPrice() {
     }
 
     // 0,50 eurot iga Jõgeva kesklinnast sõidetud kilomeetri eest
-    return Math.round(selectedAddress.routeDistanceKm * 0.5 * 100) / 100;
+    return Math.ceil((selectedAddress.routeDistanceKm * 0.5) / 5) * 5;
 }
 
 async function calculateRouteDistance(address) {
@@ -475,8 +475,7 @@ async function calculateRouteDistance(address) {
 
         address.routeDistanceKm = data.routes[0].distance / 1000;
         regionStatus.className = "info";
-        regionStatus.textContent = "Maakond: " + address.county +
-            " | Teekond Jõgevalt: " + address.routeDistanceKm.toFixed(1) + " km";
+        regionStatus.textContent = "Maakond: " + address.county;
         updateTotals();
     } catch (error) {
         console.error("Teekonna arvutamine ebaõnnestus:", error);
@@ -512,8 +511,8 @@ function updateTotals() {
 
         document.getElementById("deliveryInfo").textContent =
             selectedAddress
-                ? "Transpordi hind on 0,50 € kilomeetri kohta Jõgeva kesklinnast."
-                : "Transpordi hind arvutatakse aadressi valimisel.";
+                ? "Arvutan tarnehinda..."
+                : "Tarnehind arvutatakse aadressi valimisel.";
 
     } else {
 
@@ -524,9 +523,7 @@ function updateTotals() {
             productTotal + deliveryPrice + storagePrice;
 
         document.getElementById("deliveryInfo").textContent =
-            "Teekond Jõgeva kesklinnast: " +
-            selectedAddress.routeDistanceKm.toFixed(1) +
-            " km (0,50 €/km).";
+            "Tarnehind on arvutatud.";
     }
 }
 
@@ -636,7 +633,7 @@ async function searchAddress(query) {
 
                 updateTotals();
                 if (selectedAddress.county) {
-                    regionStatus.textContent = "Arvutan teekonda Jõgeva kesklinnast...";
+                    regionStatus.textContent = "Arvutan tarnehinda...";
                     calculateRouteDistance(selectedAddress);
                 }
             };
