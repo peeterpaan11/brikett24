@@ -14,10 +14,10 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f7efe5;
+    background: #e8d2ba;
     margin: 0;
     padding: 20px;
-    color: #222;
+    color: #4a3020;
 }
 
 .container {
@@ -182,7 +182,7 @@ input {
         flex-wrap: wrap;
     }
 }
-.reviews-intro{color:#665343;margin-top:-8px}.review-card{background:#fff8ee;border:1px solid #ead8c2;border-radius:10px;padding:16px;margin:12px 0}.review-card strong{color:#704a2a}.review-form label{display:block;margin-top:12px}.review-form button{margin-top:14px;background:#315d36;color:white;width:100%}.review-note{color:#765d45;font-size:14px}\n/* Soojad, naturaalsed poe toonid */\n.product,.section{background:#fffaf2;border:1px solid #ead8c2}\n.product h3,.section h2,.section h3{color:#70452b}\n.add-button,.checkout-button,.review-form button{background:#8b5e3c}\n.add-button:hover,.checkout-button:hover,.review-form button:hover{background:#6f472d}\ninput,textarea{background:#fffdf9;border-color:#d8bfa5}\n
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.review-card{background:#f5e5d2;border:1px solid #d9b995;border-radius:12px;padding:16px;margin:0}.review-card strong{color:#704a2a}.review-form label{display:block;margin-top:12px}.review-form button{margin-top:14px;color:white;width:100%}.review-note{color:#765d45;font-size:14px}.product,.section{background:#fffaf2;border:1px solid #ead8c2}.product h3,.section h2,.section h3{color:#70452b}.add-button,.checkout-button,.review-form button{background:#8b5e3c}.add-button:hover,.checkout-button:hover,.review-form button:hover{background:#6f472d}input,textarea{background:#fffdf9;border-color:#d8bfa5;color:#4a3020}.suggestion{background:#fffaf2;color:#4a3020;border-color:#d8bfa5}.suggestion:hover{background:#f0dfcc}.cart-item{border-color:#d8bfa5}.cart-item button{background:#ead8c2;color:#593b25}#orderResult{background:rgba(247,239,229,.98);color:#70452b}@media(max-width:560px){.review-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -313,9 +313,7 @@ input {
 </div>
 
 <section class="section" id="tagasiside">
-<h2>Klientide tagasiside</h2><p class="reviews-intro">Näidistagasiside – asenda need hiljem päris klientide arvustustega.</p>
-<div class="review-card"><strong>Kaarel</strong><p>Tarne oli väga kiire ja mugav.</p></div>
-<div class="review-card"><strong>Mari</strong><p>Väga hea brikett. Eelmine oli küll natuke odavam, kuid selle kütteväärtus ei olnud nii hea.</p></div>
+<h2>Klientide tagasiside</h2><div class="review-grid" id="reviewGrid"><div class="review-card"><strong>Kaarel</strong><p>Tarne oli väga kiire ja mugav.</p></div><div class="review-card"><strong>Mari</strong><p>Väga hea brikett. Eelmine oli küll natuke odavam, kuid selle kütteväärtus ei olnud nii hea.</p></div></div>
 <h3>Jäta tagasiside</h3><form class="review-form" onsubmit="submitReview(event)"><label for="reviewName">Nimi</label><input id="reviewName" type="text" placeholder="Sinu nimi" maxlength="60" required><label for="reviewText">Sinu tagasiside</label><textarea id="reviewText" rows="4" maxlength="600" placeholder="Kirjuta oma kogemus..." required style="width:100%;padding:14px;margin-top:8px;border:1px solid #ccc;border-radius:6px;font:inherit;"></textarea><button type="submit">Saada tagasiside</button><p id="reviewMessage" class="review-note" aria-live="polite">Tagasiside vorm on kujundusena olemas; avalikuks salvestamiseks tuleb ühendada eraldi süsteem.</p></form></section>
 
 <script>
