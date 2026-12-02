@@ -211,6 +211,9 @@ input[type=checkbox]{accent-color:#8b5e3c}
 #tagasiside{max-width:980px;margin:25px auto}
 .review-card{box-shadow:0 3px 10px #593b2510}
 .review-form textarea{resize:vertical;min-height:110px}
+.review-image{display:block;width:100%;max-height:300px;object-fit:contain;margin-top:12px;border-radius:9px;border:1px solid #d9b995;background:#fff8ee}
+.review-form input[type=file]{font:14px Arial,sans-serif}
+.review-form input[type=file]::file-selector-button{border:0;border-radius:6px;padding:9px 12px;margin-right:10px;background:#ead8c2;color:#593b25;cursor:pointer}
 .site-footer{max-width:980px;margin:22px auto 0;padding:20px;text-align:center;color:#68472f}
 .site-footer a{color:#70452b;font-weight:700}
 @media(max-width:600px){
@@ -369,7 +372,7 @@ input[type=checkbox]{accent-color:#8b5e3c}
 
 <section class="section" id="tagasiside">
 <h2>Klientide tagasiside</h2><div class="review-grid" id="reviewGrid"><div class="review-card"><strong>Kaarel</strong><p>Tarne oli väga kiire ja mugav.</p></div><div class="review-card"><strong>Mari</strong><p>Väga hea brikett. Eelmine oli küll natuke odavam, kuid selle kütteväärtus ei olnud nii hea.</p></div></div>
-<h3>Jäta tagasiside</h3><form class="review-form" onsubmit="submitReview(event)"><label for="reviewName">Nimi</label><input id="reviewName" type="text" placeholder="Sinu nimi" maxlength="60" required><label for="reviewText">Sinu tagasiside</label><textarea id="reviewText" rows="4" maxlength="600" placeholder="Kirjuta oma kogemus..." required style="width:100%;padding:14px;margin-top:8px;border:1px solid #ccc;border-radius:6px;font:inherit;"></textarea><button type="submit">Saada tagasiside</button><p id="reviewMessage" class="review-note" aria-live="polite">Tagasiside lisatakse praegu ainult selle lehe vaatesse. Püsivaks ja kõigile nähtavaks avaldamiseks tuleb ühendada ühine salvestus.</p></form></section>
+<h3>Jäta tagasiside</h3><form class="review-form" onsubmit="submitReview(event)"><label for="reviewName">Nimi</label><input id="reviewName" type="text" placeholder="Sinu nimi" maxlength="60" required><label for="reviewText">Sinu tagasiside</label><textarea id="reviewText" rows="4" maxlength="600" placeholder="Kirjuta oma kogemus..." required style="width:100%;padding:14px;margin-top:8px;border:1px solid #ccc;border-radius:6px;font:inherit;"></textarea><label for="reviewImage">Lisa soovi korral pilt</label><input id="reviewImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="width:100%;padding:12px;background:#fffdf9;border:1px solid #d8bfa5;border-radius:8px;"><p class="review-note">Pildifail kuni 3 MB. Pilt lisatakse praegu ainult sinu avatud lehe vaatesse.</p><button type="submit">Saada tagasiside</button><p id="reviewMessage" class="review-note" aria-live="polite">Tagasiside lisatakse praegu ainult selle lehe vaatesse. Püsivaks ja kõigile nähtavaks avaldamiseks tuleb ühendada ühine salvestus.</p></form></section>
 
 <script>
 const products = [
@@ -391,11 +394,35 @@ const storageCheckbox = document.getElementById("storageCheckbox");
 const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/r8o1eod2j2l9gd382pc31aey1kr2961v";
 
 
-function submitReview(event){
+async function submitReview(event){
     event.preventDefault();
     const name=document.getElementById("reviewName").value.trim();
     const reviewText=document.getElementById("reviewText").value.trim();
+    const imageInput=document.getElementById("reviewImage");
+    const file=imageInput.files && imageInput.files[0];
     if(!name||!reviewText)return;
+    if(file && !["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){
+        document.getElementById("reviewMessage").textContent="Palun vali JPG, PNG, WEBP või GIF pilt.";
+        return;
+    }
+    if(file && file.size>3*1024*1024){
+        document.getElementById("reviewMessage").textContent="Pilt peab olema väiksem kui 3 MB.";
+        return;
+    }
+    let imageData=null;
+    if(file){
+        try{
+            imageData=await new Promise((resolve,reject)=>{
+                const reader=new FileReader();
+                reader.onload=()=>resolve(reader.result);
+                reader.onerror=()=>reject(new Error("Pildi lugemine ebaõnnestus"));
+                reader.readAsDataURL(file);
+            });
+        }catch(error){
+            document.getElementById("reviewMessage").textContent="Pildi lisamine ebaõnnestus. Proovi teist pilti.";
+            return;
+        }
+    }
     const card=document.createElement("article");
     card.className="review-card";
     const author=document.createElement("strong");
@@ -403,11 +430,18 @@ function submitReview(event){
     const paragraph=document.createElement("p");
     paragraph.textContent=reviewText;
     card.append(author,paragraph);
+    if(imageData){
+        const image=document.createElement("img");
+        image.className="review-image";
+        image.src=imageData;
+        image.alt="Kliendi lisatud pilt";
+        card.appendChild(image);
+    }
     document.getElementById("reviewGrid").appendChild(card);
-    document.getElementById("reviewMessage").textContent="Aitäh! Arvustus lisati praegusele lehevaatele. Pärast värskendamist see ei säili.";
+    document.getElementById("reviewMessage").textContent="Aitäh! Tagasiside ja pilt lisati praegusele lehevaatele. Pärast värskendamist need ei säili.";
     event.target.reset();
 }
-
+ 
 // OSTUKORVI LISAMINE
 
 function addToCart(name, price) {
