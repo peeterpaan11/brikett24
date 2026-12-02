@@ -270,6 +270,23 @@ input:focus,textarea:focus{border-color:#a66d42}
 .shop-header .hero-copy{font-weight:600;color:#67432a}
 .section-heading{padding-top:12px;padding-bottom:12px}
 .section-heading>p{margin:0;text-align:center;color:#76543a}
+
+/* Katame taustafailis oleva sissepõlenud Brikett24 kirja; poe päris logo jääb päisesse */
+body{
+ background-image:
+   linear-gradient(180deg,#efc69b 0%,#edc49a 70%,#eac39b 100%),
+   linear-gradient(rgba(247,235,220,.76),rgba(247,235,220,.76)),
+   url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png') !important;
+ background-size: 39% 22%,cover,cover !important;
+ background-position: 16% 2%,center,center !important;
+ background-repeat:no-repeat,no-repeat,no-repeat !important;
+}
+@media(max-width:700px){
+ body{
+  background-size:48% 16%,auto 100vh,auto 100vh !important;
+  background-position:12% 1%,center top,center top !important;
+ }
+}
 </style>
 </head>
 
