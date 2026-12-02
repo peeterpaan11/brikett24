@@ -290,13 +290,12 @@ body::before{
   inset:0;
   z-index:-1;
   pointer-events:none;
+  background-color:#ead8c4;
   background-image:url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png');
-  background-position:center top;
+  background-position:center center;
   background-repeat:no-repeat;
-  background-size:100% auto;
-}
-@media(min-width:1200px){
-  body::before{background-size:min(100%, 1700px) auto}
+  /* Pilt tervikuna nähtav nii telefonis kui arvutis */
+  background-size:contain;
 }
 .shop-header{
   background:rgba(255,243,226,.78)!important;
