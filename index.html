@@ -228,7 +228,13 @@ input[type=checkbox]{accent-color:#8b5e3c}
  .cart-item button{padding:10px 12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-\n</style>
+\n
+/* Tootefotod ja Brikett24 soe taust */
+.shop-header{background-image:linear-gradient(90deg,rgba(255,248,238,.18),rgba(255,248,238,.45)),url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png');background-size:cover;background-position:center;border:1px solid #d5b18c;border-radius:18px;min-height:290px;padding:24px 18px;box-shadow:0 8px 25px #593b2518}
+.shop-header .brand-mark{display:none}
+.product-photo{display:block;width:100%;height:175px;object-fit:contain;background:#fff;border-radius:9px;margin:0 0 16px;padding:6px}
+
+</style>
 </head>
 
 <body>
@@ -254,7 +260,7 @@ input[type=checkbox]{accent-color:#8b5e3c}
 <div class="products">
 
     <div class="product">
-        <h3>Hele brikett</h3>
+        <img class="product-photo" src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_46%20AM.webp" alt="Hele puidubrikett pakis"><h3>Hele brikett</h3>
         <p>Hele puidubrikett</p>
         <div class="price">350 €</div>
         <button class="add-button" onclick="addToCart('Hele brikett', 350)">
@@ -263,7 +269,7 @@ input[type=checkbox]{accent-color:#8b5e3c}
     </div>
 
     <div class="product">
-        <h3>Tume brikett</h3>
+        <img class="product-photo" src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_44%20AM.jpg" alt="Tume puidubrikett pakis"><h3>Tume brikett</h3>
         <p>Tume puidubrikett</p>
         <div class="price">360 €</div>
         <button class="add-button" onclick="addToCart('Tume brikett', 360)">
@@ -272,7 +278,7 @@ input[type=checkbox]{accent-color:#8b5e3c}
     </div>
 
     <div class="product">
-        <h3>Ümar brikett</h3>
+        <img class="product-photo" src="images/9087512d-fc62-4d9a-94ab-99831848a51d.png" alt="Ümar puidubrikett"><h3>Ümar brikett</h3>
         <p>Ümar puidubrikett</p>
         <div class="price">220 €</div>
         <button class="add-button" onclick="addToCart('Ümar brikett', 220)">
