@@ -276,7 +276,7 @@ body{color:var(--text);background-color:#ead8c4;background-image:none!important;
 @media(max-width:600px){body{background-attachment:scroll;background-size:auto 100vh}}
 
 /* Väike ahjuvideo; taustal kandilised briketid, sisu jääb selgelt ette */
-#fireplaceVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.72;pointer-events:none}
+#fireplaceVideo{position:fixed;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100vw;transform:translate(-50%,-50%);border:0;z-index:0;opacity:.72;pointer-events:none}
 body::before{content:"";position:fixed;inset:0;z-index:1;background:rgba(248,235,219,.20);pointer-events:none}
 .container,#tagasiside,.site-footer{position:relative;z-index:2}
 </style>
@@ -284,10 +284,8 @@ body::before{content:"";position:fixed;inset:0;z-index:1;background:rgba(248,235
 
 <body>
 
-<!-- Vaikne korduv kaminavideo taustal; pilt jääb videole varuks -->
-<video id="fireplaceVideo" autoplay muted loop playsinline preload="auto" poster="images/fire-poster.jpg?v=2" aria-hidden="true">
-  <source src="images/brikett24-fire-loop.mp4?v=4" type="video/mp4">
-</video>
+<!-- Kasutaja valitud YouTube Shorts ahjuvideo taustal -->
+<iframe id="fireplaceVideo" src="https://www.youtube-nocookie.com/embed/9l4angbLBBA?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=9l4angbLBBA&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1" title="Ahjuvideo Brikett24 poe taustal" aria-hidden="true" tabindex="-1" allow="autoplay; encrypted-media; picture-in-picture" loading="eager"></iframe>
 
 
 <div class="container" id="top">
