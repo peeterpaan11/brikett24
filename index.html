@@ -177,16 +177,76 @@ input {
     }
 }
 .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.review-card{background:#f5e5d2;border:1px solid #d9b995;border-radius:12px;padding:16px;margin:0}.review-card strong{color:#704a2a}.review-form label{display:block;margin-top:12px}.review-form button{margin-top:14px;color:white;width:100%}.review-note{color:#765d45;font-size:14px}.product,.section{background:#fffaf2;border:1px solid #ead8c2}.product h3,.section h2,.section h3{color:#70452b}.add-button,.checkout-button,.review-form button{background:#8b5e3c}.add-button:hover,.checkout-button:hover,.review-form button:hover{background:#6f472d}input,textarea{background:#fffdf9;border-color:#d8bfa5;color:#4a3020}.suggestion{background:#fffaf2;color:#4a3020;border-color:#d8bfa5}.suggestion:hover{background:#f0dfcc}.cart-item{border-color:#d8bfa5}.cart-item button{background:#ead8c2;color:#593b25}#orderResult{background:rgba(247,239,229,.98);color:#70452b}@media(max-width:560px){.review-grid{grid-template-columns:1fr}}
-</style>
+ 
+/* Brikett24 viimistletud soojad poe stiilid */
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:linear-gradient(145deg,#ead8c4 0%,#d9b995 100%);color:#49301f}
+.container{max-width:980px}
+.shop-header{text-align:center;padding:22px 10px 6px}
+.brand-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:#70452b;color:#fff4e5;font-weight:800;letter-spacing:1px;border:3px solid #c99d70;box-shadow:0 4px 14px #593b2526}
+.shop-header h1{font-size:clamp(34px,7vw,52px);letter-spacing:-1px;margin:0 0 8px}
+.hero-copy{font-size:clamp(16px,3vw,20px);color:#67472f;margin:0 auto 18px}
+.hero-points{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.hero-points span{background:#fff8ee;border:1px solid #d5b18c;border-radius:999px;padding:8px 13px;color:#68472f;font-size:13px;font-weight:600}
+.shop-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.shop-nav a{color:#fff8ee;background:#70452b;text-decoration:none;padding:10px 15px;border-radius:999px;font-weight:600;font-size:14px}
+.shop-nav a:hover,.shop-nav a:focus{background:#4f301e;outline:2px solid #c99d70;outline-offset:2px}
+.section-heading{margin-top:8px}
+.section-heading p{margin-bottom:0;color:#76543a}
+.product,.section{box-shadow:0 6px 20px #593b2510}
+.product{transition:transform .15s ease,box-shadow .15s ease}
+.product:hover{transform:translateY(-2px);box-shadow:0 10px 24px #593b2520}
+.product h3{font-size:21px}
+.price{color:#70452b}
+button{transition:background-color .15s ease,transform .12s ease}
+button:active{transform:scale(.985)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b17a4c;outline-offset:2px}
+input,textarea{border:1px solid #cdb08f}
+input[type=checkbox]{accent-color:#8b5e3c}
+.info{color:#6b4c34}
+.error{color:#9c3025}
+.total{color:#5d3c25}
+.checkout-button{padding:15px;font-size:17px}
+.checkout-button:disabled{opacity:.65;cursor:wait}
+#tagasiside{max-width:980px;margin:25px auto}
+.review-card{box-shadow:0 3px 10px #593b2510}
+.review-form textarea{resize:vertical;min-height:110px}
+.site-footer{max-width:980px;margin:22px auto 0;padding:20px;text-align:center;color:#68472f}
+.site-footer a{color:#70452b;font-weight:700}
+@media(max-width:600px){
+ body{padding:10px}
+ .shop-header{padding-top:12px}
+ .hero-points{gap:6px}
+ .hero-points span{font-size:12px;padding:7px 10px}
+ .shop-nav{gap:6px}
+ .shop-nav a{padding:9px 11px;font-size:13px}
+ .product,.section{padding:17px}
+ .cart-item{align-items:flex-start}
+ .cart-item button{padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+\n</style>
 </head>
 
 <body>
 
 <div class="container">
 
-<h1>Brikett24</h1>
+<header class="shop-header">
+  <div class="brand-mark" aria-hidden="true">B24</div>
+  <h1>Brikett24</h1>
+  <p class="hero-copy">Hea brikett. Mugav tellimine. Tarne sinu aadressile.</p>
+  <div class="hero-points">
+    <span>✓ Kolm briketivalikut</span>
+    <span>✓ Tarne hind aadressi järgi</span>
+    <span>✓ Ladustamine soovi korral</span>
+  </div>
+  <nav class="shop-nav" aria-label="Poe menüü">
+    <a href="#tooted">Tooted</a><a href="#ostukorv">Ostukorv</a><a href="#tarne">Tarne</a><a href="#tagasiside">Tagasiside</a>
+  </nav>
+</header>
 
-<!-- TOOTED -->
+<!-- TOOTED -->\n<div id="tooted" class="section section-heading"><h2>Vali sobiv brikett</h2><p>Lisa soovitud kogus ostukorvi ja vaata tellimuse kogusummat.</p></div>
 
 <div class="products">
 
@@ -225,7 +285,7 @@ input {
 
 <h2>Ostukorv</h2>
 
-<div id="cartItems">
+<div id="cartItems" aria-live="polite">
     Ostukorv on tühi.
 </div>
 
@@ -294,7 +354,7 @@ input {
 <label for="customerEmail">E-posti aadress</label>
 <input type="email" id="customerEmail" placeholder="nimi@näide.ee" autocomplete="email">
 
-<p class="info">Tärniga (*) märgitud väljad on kohustuslikud.</p>
+<p class="info">Tärniga (*) märgitud väljad on kohustuslikud. Kontrolli enne tellimuse saatmist aadressi ja koguseid.</p>
 
 <button class="checkout-button" onclick="checkout()">
     Vormista tellimus
@@ -309,7 +369,7 @@ input {
 
 <section class="section" id="tagasiside">
 <h2>Klientide tagasiside</h2><div class="review-grid" id="reviewGrid"><div class="review-card"><strong>Kaarel</strong><p>Tarne oli väga kiire ja mugav.</p></div><div class="review-card"><strong>Mari</strong><p>Väga hea brikett. Eelmine oli küll natuke odavam, kuid selle kütteväärtus ei olnud nii hea.</p></div></div>
-<h3>Jäta tagasiside</h3><form class="review-form" onsubmit="submitReview(event)"><label for="reviewName">Nimi</label><input id="reviewName" type="text" placeholder="Sinu nimi" maxlength="60" required><label for="reviewText">Sinu tagasiside</label><textarea id="reviewText" rows="4" maxlength="600" placeholder="Kirjuta oma kogemus..." required style="width:100%;padding:14px;margin-top:8px;border:1px solid #ccc;border-radius:6px;font:inherit;"></textarea><button type="submit">Saada tagasiside</button><p id="reviewMessage" class="review-note" aria-live="polite">Tagasiside vorm on kujundusena olemas; avalikuks salvestamiseks tuleb ühendada eraldi süsteem.</p></form></section>
+<h3>Jäta tagasiside</h3><form class="review-form" onsubmit="submitReview(event)"><label for="reviewName">Nimi</label><input id="reviewName" type="text" placeholder="Sinu nimi" maxlength="60" required><label for="reviewText">Sinu tagasiside</label><textarea id="reviewText" rows="4" maxlength="600" placeholder="Kirjuta oma kogemus..." required style="width:100%;padding:14px;margin-top:8px;border:1px solid #ccc;border-radius:6px;font:inherit;"></textarea><button type="submit">Saada tagasiside</button><p id="reviewMessage" class="review-note" aria-live="polite">Tagasiside lisatakse praegu ainult selle lehe vaatesse. Püsivaks ja kõigile nähtavaks avaldamiseks tuleb ühendada ühine salvestus.</p></form></section>
 
 <script>
 const products = [
@@ -344,7 +404,7 @@ function submitReview(event){
     paragraph.textContent=reviewText;
     card.append(author,paragraph);
     document.getElementById("reviewGrid").appendChild(card);
-    document.getElementById("reviewMessage").textContent="Aitäh! Arvustus lisati lehele.";
+    document.getElementById("reviewMessage").textContent="Aitäh! Arvustus lisati praegusele lehevaatele. Pärast värskendamist see ei säili.";
     event.target.reset();
 }
 
@@ -851,5 +911,5 @@ async function checkout() {
 }
 </script>
 
-</body>
+<footer class="site-footer"><p><strong>Brikett24</strong> · Puidubriketi tellimine</p><p>Enne tellimuse saatmist kontrolli toodete kogust, tarneaadressi ja kokkuvõtet.</p><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Tagasi üles ↑</a></footer>\n</body>
 </html>
