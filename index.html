@@ -317,6 +317,27 @@ body::before{
   background:rgba(255,243,226,.58)!important;
 }
 
+
+
+/* Lõplik taustaparandus: üks fikseeritud pilt kogu lehe taustal */
+html{
+  min-height:100%;
+  background-color:#ead8c4!important;
+  background-image:url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png')!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-attachment:fixed!important;
+}
+body{
+  background:transparent!important;
+  background-image:none!important;
+}
+body::before{
+  display:none!important;
+  content:none!important;
+}
+
 </style>
 </head>
 
