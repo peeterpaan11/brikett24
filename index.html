@@ -275,8 +275,8 @@ input:focus,textarea:focus{border-color:#a66d42}
 body{color:var(--text);background-color:#ead8c4;background-image:linear-gradient(rgba(247,235,220,.76),rgba(247,235,220,.76)),url('images/ChatGPT Image Dec 2, 2026, 02_13_44 AM.jpg')!important;background-position:center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}
 @media(max-width:600px){body{background-attachment:scroll!important;background-position:center top!important;background-size:100% auto!important;background-repeat:repeat-y!important;background-image:linear-gradient(rgba(247,235,220,.62),rgba(247,235,220,.62)),url('images/ChatGPT Image Dec 2, 2026, 02_13_44 AM.jpg')!important;min-height:100vh}}
 
-/* Pidev taustapildi kiht – töökindlam ka iPhone Safari kerimisel */
-html{min-height:100%;background:#ead8c4!important}
+/* Üks terviklik taustapilt – kogu pilt nähtav nii telefonis kui arvutis */
+html{min-height:100%;background:#ead8c4}
 body{
   min-height:100vh;
   background:#ead8c4!important;
@@ -290,10 +290,13 @@ body::before{
   inset:0;
   z-index:-1;
   pointer-events:none;
-  background-image:url('images/ChatGPT Image Dec 2, 2026, 02_13_44 AM.jpg');
-  background-position:center center;
+  background-image:url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png');
+  background-position:center top;
   background-repeat:no-repeat;
-  background-size:cover;
+  background-size:100% auto;
+}
+@media(min-width:1200px){
+  body::before{background-size:min(100%, 1700px) auto}
 }
 .shop-header{
   background:rgba(255,243,226,.78)!important;
