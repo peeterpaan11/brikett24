@@ -275,33 +275,29 @@ input:focus,textarea:focus{border-color:#a66d42}
 body{color:var(--text);background-color:#ead8c4;background-image:linear-gradient(rgba(247,235,220,.76),rgba(247,235,220,.76)),url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png')!important;background-position:center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}
 @media(max-width:600px){body{background-attachment:scroll!important;background-position:center top!important;background-size:100% auto!important;background-repeat:repeat-y!important;background-image:linear-gradient(rgba(247,235,220,.62),rgba(247,235,220,.62)),url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png')!important;min-height:100vh}}
 
-/* Ühtlane mobiili- ja lauaarvuti taust ning veidi elavam, vähem tühi kujundus */
+/* Taastatud taustapilt – ilma heleda kihita, et pilt oleks selgelt nähtav */
 body{
   background-color:#ead8c4!important;
-  background-image:linear-gradient(rgba(247,235,220,.38),rgba(247,235,220,.38)),url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png')!important;
-  background-position:center center!important;
+  background-image:url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png')!important;
+  background-position:center top!important;
   background-repeat:no-repeat!important;
   background-size:cover!important;
   background-attachment:fixed!important;
-}
-.shop-header{
-  background:rgba(255,243,226,.84)!important;
-  background-image:none!important;
-  border-color:#cda77f;
-}
-.product,.section{
-  background:rgba(255,250,242,.91)!important;
 }
 @media(max-width:600px){
   body{
     background-attachment:scroll!important;
     background-position:center top!important;
-    background-size:cover!important;
-    background-repeat:no-repeat!important;
-    min-height:100vh;
+    background-size:100% auto!important;
+    background-repeat:repeat-y!important;
   }
-  .shop-header{background:rgba(255,243,226,.84)!important;padding:18px 12px}
-  .product,.section{background:rgba(255,250,242,.93)!important}
+}
+.shop-header{
+  background:rgba(255,243,226,.78)!important;
+  background-image:none!important;
+}
+.product,.section{
+  background:rgba(255,250,242,.91)!important;
 }
 </style>
 </head>
