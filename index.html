@@ -239,6 +239,31 @@ input[type=checkbox]{accent-color:#8b5e3c}
 body{background-color:#ead8c4;background-image:linear-gradient(rgba(242,222,199,.12),rgba(242,222,199,.12)),url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png') !important;background-position:center top;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}
 .shop-header{background-image:none!important;background-color:rgba(255,248,238,.35)}
 @media(max-width:600px){body{background-attachment:scroll;background-size:auto 100vh}}
+
+/* Ühtne logo ja värvipalett */
+:root{--wood-dark:#58351f;--wood:#80502f;--wood-mid:#a66d42;--wood-light:#d9b995;--cream:#fff8ee;--cream-card:#fffaf2;--text:#49301f}
+body{color:var(--text);background-color:#ead8c4;background-image:linear-gradient(rgba(247,235,220,.76),rgba(247,235,220,.76)),url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png')!important;background-position:center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}
+.brand-logo{display:block;width:min(310px,78%);max-height:125px;object-fit:contain;margin:0 auto 12px;filter:drop-shadow(0 3px 4px #593b2520)}
+.shop-header{background:rgba(255,248,238,.76)!important;border:1px solid #d5b18c;border-radius:20px;padding:24px 18px 18px;box-shadow:0 10px 28px #593b2518}
+.shop-header h1{color:var(--wood-dark);margin:0 0 8px;font-size:clamp(28px,5.5vw,43px)}
+.hero-copy{color:#65452e}
+.hero-points span{background:#fffaf2;border-color:#d8b995;color:#69472f}
+.shop-nav a{background:var(--wood-dark);color:#fff8ee}
+.shop-nav a:hover,.shop-nav a:focus{background:#382314}
+.product,.section{background:rgba(255,250,242,.97);border-color:#e0c5a6}
+.product-photo{border:1px solid #eee0ce;background:#fff}
+.price,.total{color:var(--wood-dark)}
+.add-button,.checkout-button,.review-form button,.notice-card button{background:#80502f!important;color:#fff8ee!important}
+.add-button:hover,.checkout-button:hover,.review-form button:hover,.notice-card button:hover{background:#58351f!important}
+input,textarea{border-color:#cdb08f;background:#fffdf9;color:var(--text)}
+input:focus,textarea:focus{border-color:#a66d42}
+.cart-item button{background:#ead8c2;color:#58351f}
+.review-card{background:#f4e4d1;border-color:#d9b995}
+.site-footer{color:#67472f}
+.site-footer a{color:#58351f}
+#orderResult{background:rgba(63,39,24,.76)}
+@media(max-width:600px){body{background-attachment:scroll;background-size:auto 100vh}.shop-header{padding:18px 12px}.brand-logo{max-height:95px}}
+
 </style>
 </head>
 
@@ -247,7 +272,7 @@ body{background-color:#ead8c4;background-image:linear-gradient(rgba(242,222,199,
 <div class="container" id="top">
 
 <header class="shop-header">
-  <div class="brand-mark" aria-hidden="true">B24</div>
+  <img class="brand-logo" src="images/chatgpt-image-may-24-2026-11_54_24-pm-high.webp" alt="Brikett24 logo">
   <h1>Brikett24</h1>
   <p class="hero-copy">Hea brikett. Mugav tellimine. Tarne sinu aadressile.</p>
   <div class="hero-points">
