@@ -150,28 +150,22 @@ input {
     display: none !important;
 }
 
-#orderResult {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-    margin: 0;
-    padding: 30px;
-    border: 0;
-    border-radius: 0;
-    background: rgba(231, 244, 229, 0.98);
-    color: #234b28;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    white-space: normal;
-    font-size: clamp(32px, 8vw, 52px);
-    line-height: 1.35;
-    font-weight: bold;
+#orderResult,.cart-notice{
+    position:fixed;inset:0;z-index:9999;min-height:100vh;min-height:100dvh;
+    padding:22px;background:rgba(25,20,16,.72);display:flex;
+    align-items:center;justify-content:center;text-align:center;
 }
+#orderResult[hidden],.cart-notice[hidden]{display:none!important}
+.notice-card{
+    width:min(100%,390px);padding:30px 24px;border-radius:18px;
+    background:#fff8ee;border:1px solid #d5b18c;box-shadow:0 16px 55px #0005;
+    color:#4b3020;font-size:16px;line-height:1.55;font-weight:normal;
+}
+.notice-mark{font-size:38px;color:#8b5e3c;margin-bottom:8px}
+.notice-card h2{color:#70452b;margin:0 0 12px;font-size:25px}
+.notice-card p{margin:0 0 20px}
+.notice-card button{background:#8b5e3c;color:white;width:100%;font-weight:600}
+.notice-card button:hover{background:#6f472d}
 
 @media (max-width: 500px) {
     body {
@@ -307,6 +301,7 @@ input {
 </button>
 
 <div id="orderResult" hidden></div>
+<div id="cartNotice" class="cart-notice" hidden role="status" aria-live="polite"><div class="notice-card"><div class="notice-mark">✓</div><h2>Lisatud ostukorvi!</h2><p id="cartNoticeText"></p><button type="button" onclick="closeCartNotice()">Jätka ostmist</button></div></div>
 
 </div>
 
@@ -327,6 +322,7 @@ let cart = [];
 
 let selectedAddress = null;
 let searchTimer;
+let cartNoticeTimer;
 
 const addressInput = document.getElementById("addressInput");
 const suggestions = document.getElementById("suggestions");
@@ -369,7 +365,21 @@ function addToCart(name, price) {
     }
 
     renderCart();
+    showCartNotice(name);
 }
+
+function showCartNotice(productName){
+    const notice=document.getElementById("cartNotice");
+    document.getElementById("cartNoticeText").textContent=productName+" lisati sinu ostukorvi.";
+    notice.hidden=false;
+    clearTimeout(cartNoticeTimer);
+    cartNoticeTimer=setTimeout(closeCartNotice,2200);
+}
+function closeCartNotice(){
+    document.getElementById("cartNotice").hidden=true;
+    clearTimeout(cartNoticeTimer);
+}
+function closeOrderNotice(){document.getElementById("orderResult").hidden=true;}
 
 
 // OSTUKORVI KUVAMINE
