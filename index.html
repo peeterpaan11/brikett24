@@ -272,22 +272,21 @@ input:focus,textarea:focus{border-color:#a66d42}
 .section-heading>p{margin:0;text-align:center;color:#76543a}
 
 /* Taastame algse Brikett24 taustapildi koos selle sisse kuuluva kirjaga */
-body{color:var(--text);background-color:#ead8c4;background-image:linear-gradient(rgba(247,235,220,.76),rgba(247,235,220,.76)),url('images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png')!important;background-position:center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}
+body{color:var(--text);background-color:#ead8c4;background-image:none!important;background-position:center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}
 @media(max-width:600px){body{background-attachment:scroll;background-size:auto 100vh}}
 
-/* Hubane, vaikne ahjuvideo taust */
-#fireplaceVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.62;pointer-events:none}
-body::before{content:"";position:fixed;inset:0;z-index:1;background:rgba(248,235,219,.30);pointer-events:none}
+/* Väike ahjuvideo; taustal kandilised briketid, sisu jääb selgelt ette */
+#fireplaceVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.72;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:1;background:rgba(248,235,219,.20);pointer-events:none}
 .container,#tagasiside,.site-footer{position:relative;z-index:2}
-@media(prefers-reduced-motion:reduce){#fireplaceVideo{display:none}}
 </style>
 </head>
 
 <body>
 
 <!-- Vaikne korduv kaminavideo taustal; pilt jääb videole varuks -->
-<video id="fireplaceVideo" autoplay muted loop playsinline preload="metadata" poster="images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png" aria-hidden="true">
-  <source src="images/brikett24-fire-loop.mp4" type="video/mp4">
+<video id="fireplaceVideo" autoplay muted loop playsinline preload="auto" poster="images/fire-poster.jpg?v=2" aria-hidden="true">
+  <source src="images/brikett24-fire-loop.mp4?v=4" type="video/mp4">
 </video>
 
 
