@@ -335,7 +335,22 @@ const storageCheckbox = document.getElementById("storageCheckbox");
 const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/r8o1eod2j2l9gd382pc31aey1kr2961v";
 
 
-function submitReview(event){event.preventDefault();document.getElementById("reviewMessage").textContent="Aitäh! Tagasiside avalik salvestamine pole veel ühendatud, seega teistele külastajatele see praegu ei ilmu.";}
+function submitReview(event){
+    event.preventDefault();
+    const name=document.getElementById("reviewName").value.trim();
+    const reviewText=document.getElementById("reviewText").value.trim();
+    if(!name||!reviewText)return;
+    const card=document.createElement("article");
+    card.className="review-card";
+    const author=document.createElement("strong");
+    author.textContent=name;
+    const paragraph=document.createElement("p");
+    paragraph.textContent=reviewText;
+    card.append(author,paragraph);
+    document.getElementById("reviewGrid").appendChild(card);
+    document.getElementById("reviewMessage").textContent="Aitäh! Arvustus lisati lehele.";
+    event.target.reset();
+}
 
 // OSTUKORVI LISAMINE
 
