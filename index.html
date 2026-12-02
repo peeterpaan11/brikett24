@@ -837,11 +837,10 @@ async function checkout() {
             body: formData
         });
 
-        result.textContent = "Teie tellimus on edastatud.\nTeiega võetakse ühendust.";
+        result.innerHTML = '<div class="notice-card"><div class="notice-mark">✓</div><h2>Teie tellimus on edastatud!</h2><p>Aitäh tellimuse eest. Teiega võetakse ühendust.</p><button type="button" onclick="closeOrderNotice()">Sulge</button></div>';
         result.hidden = false;
         result.setAttribute("role", "alert");
         result.setAttribute("aria-live", "assertive");
-        result.hidden = false;
     } catch (error) {
         console.error("Tellimuse saatmine ebaõnnestus:", error);
         alert("Tellimuse saatmine ebaõnnestus. Palun proovi uuesti.");
