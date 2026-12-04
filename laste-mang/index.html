@@ -1,77 +1,129 @@
 <!doctype html>
 <html lang="et">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#153d63"><title>Minu auto parandamise seiklus</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#65c8ed"><title>Väikese Automeistri Seiklus</title>
 <style>
-:root{--blue:#174b78;--sky:#a9e5ff;--yellow:#ffdb58;--green:#32a66a;--ink:#183b59}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(#b8eaff,#effaff 55%,#c9e8b6);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}.wrap{max-width:760px;margin:auto;padding:12px 13px 28px}.top{display:flex;justify-content:space-between;align-items:center;background:#153d63;color:white;border-radius:18px;padding:12px 15px;box-shadow:0 5px #0b2a46}.brand{font-size:clamp(20px,5vw,27px);font-weight:1000}.points{font-weight:900;background:#ffffff20;border-radius:20px;padding:7px 11px}.hero{text-align:center;padding:12px 4px 10px}.hero h1{font-size:clamp(27px,7vw,39px);margin:2px}.hero p{margin:3px;font-weight:650}.panel{background:#ffffffed;border:3px solid white;border-radius:23px;padding:16px;box-shadow:0 8px 20px #20507820}.hide{display:none!important}.carbig{text-align:center;font-size:70px;margin:6px}.nameform{text-align:center;max-width:460px;margin:auto}.nameform label{display:block;font-weight:900;font-size:20px;margin:6px}.nameform input{width:100%;padding:14px;border:3px solid #b9dff5;border-radius:14px;font-size:21px;text-align:center;outline:none}.primary{border:0;border-radius:15px;background:var(--yellow);color:#553900;font-weight:1000;font-size:19px;padding:14px 18px;box-shadow:0 4px #d4a92e;width:100%;margin-top:13px}.note{text-align:center;color:#506d83;font-weight:650;line-height:1.5}.stephead{display:flex;justify-content:space-between;gap:8px;font-weight:900;margin-bottom:10px}.progress{height:12px;border-radius:20px;background:#e6edf2;overflow:hidden;margin:8px 0 16px}.bar{height:100%;width:0;background:#38a86e;transition:width .3s}.flash{text-align:center;min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(145deg,#fff8d9,#e9f7ff);border-radius:20px;padding:16px}.flash .symbol{font-size:clamp(78px,22vw,120px);font-weight:1000;color:#174b78;line-height:1.2}.flash .picture{font-size:58px}.flash h2{margin:5px;font-size:25px}.flash p{font-size:19px;font-weight:750;margin:5px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.actions button{border:0;border-radius:14px;padding:13px 8px;font-weight:900;background:#e7f4ff;color:#174b78;box-shadow:0 4px #b8d9ed}.actions .go{background:var(--yellow);color:#533c00;box-shadow:0 4px #d4a92e}.actions button:disabled{opacity:.45;cursor:not-allowed}.gameintro{text-align:center;font-weight:850;font-size:19px}.roadscene{position:relative;overflow:hidden;border-radius:20px;border:3px solid #d5f1ff;background:linear-gradient(#8bd7ff 0 32%,#8bcf74 32% 100%);height:300px}.sun{position:absolute;right:20px;top:8px;font-size:32px}.road{position:absolute;left:8%;right:8%;top:0;bottom:0;background:#555e69;border-left:7px solid #fff0c8;border-right:7px solid #fff0c8}.road:after{content:"";position:absolute;left:50%;top:-20px;bottom:-20px;border-left:6px dashed white;animation:move 0.6s linear infinite}@keyframes move{to{transform:translateY(50px)}}.cararea{position:absolute;z-index:3;left:50%;bottom:8px;transform:translateX(-50%);width:190px;height:112px;display:grid;place-items:center;filter:drop-shadow(0 5px 2px #172a3a55)}.cararea svg{width:100%;height:100%;overflow:visible}.repair{opacity:0;transition:opacity .45s}.repair.on{opacity:1}.scratch{opacity:1;transition:opacity .25s}.scratch.off{opacity:0}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.choice{border:4px solid #ffdb58;border-radius:16px;background:white;min-height:72px;font-size:clamp(29px,8vw,42px);font-weight:1000;color:#174b78;box-shadow:0 4px #d4a92e}.choice:active{transform:translateY(3px);box-shadow:0 1px #d4a92e}.feedback{min-height:48px;text-align:center;padding:9px 2px;font-size:18px;font-weight:950}.repairbar{display:flex;gap:5px;justify-content:center;margin:10px 0}.repairbar span{height:10px;flex:1;max-width:55px;border-radius:10px;background:#dfe8ed}.repairbar span.on{background:#35a76d}.finish{text-align:center}.finish .trophy{font-size:76px}.finish h2{font-size:clamp(28px,7vw,38px);margin:4px}.finish p{font-size:21px;font-weight:850}.small{font-size:13px;color:#57748b;text-align:center;margin-top:12px}
-@media(min-width:600px){.roadscene{height:350px}.cararea{width:225px;height:130px}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="brand">🚗 Minu auto seiklus</div><div class="points">⭐ <span id="score">0</span></div></header>
-<div class="hero"><h1>Õpi tähti ja paranda auto!</h1><p>Väike õppimise ja sõitmise seiklus</p></div>
-<section class="panel" id="welcome"><div class="carbig">🚙🔧</div><div class="nameform"><h2>Tere tulemast!</h2><p class="note">Kõigepealt kirjuta oma nimi. Siis hakkame koos tähti ja numbreid õppima ning parandame ühe katkise auto terveks.</p><label for="playerName">Mis sinu nimi on?</label><input id="playerName" maxlength="18" autocomplete="given-name" placeholder="Kirjuta oma nimi siia"><button class="primary" id="begin">ALUSTAME! 🏁</button></div></section>
-<section class="panel hide" id="learn"><div class="stephead"><span>📚 Õpime kõigepealt</span><span id="cardCount">1 / 8</span></div><div class="progress"><div class="bar" id="learnBar"></div></div><div class="flash"><div class="picture" id="picture">🚗</div><div class="symbol" id="symbol">A</div><h2 id="cardTitle">A nagu auto</h2><p id="cardHint">A on tähe nimi. Ütleme koos: A!</p><button class="actions" style="display:block;width:auto" id="hear">🔊 Kuula eesti keeles</button></div><div class="actions"><button id="prev" disabled>⬅️ Eelmine</button><button class="go" id="cardNext">Järgmine ➜</button></div><p class="note">Vaata tähte või numbrit. Kuula sõna ja ütle see kaasa.</p><p class="small" id="voiceStatus">Kontrollin, kas eesti hääl on saadaval…</p></section>
-<section class="panel hide" id="game"><div class="stephead"><span id="gameStep">🔧 Auto parandamine</span><span id="gameCount">1 / 8</span></div><div class="repairbar" id="repairbar"></div><p class="gameintro" id="question">Leia täht A!</p><div class="roadscene"><div class="sun">☀️</div><div class="road"></div><div class="cararea"><svg viewBox="0 0 320 190" role="img" aria-label="Sinine multifilmiauto, mida laps sammhaaval parandab">
-<ellipse cx="160" cy="169" rx="128" ry="12" fill="#26394a" opacity=".22"/>
-<!-- Auto kere -->
-<path d="M25 124 L35 91 Q39 78 61 74 L94 35 Q103 25 126 25 L205 27 Q224 28 238 50 L265 82 L291 92 Q302 98 303 112 L300 143 Q298 154 283 156 L40 156 Q22 153 20 140 L20 132Z" fill="#2388d1" stroke="#14517f" stroke-width="8" stroke-linejoin="round"/>
-<path d="M100 39 Q107 33 126 33 L153 34 L153 76 L68 76Z" fill="#b9edff" stroke="#14517f" stroke-width="6" stroke-linejoin="round"/>
-<path d="M164 34 L203 36 Q217 37 229 58 L241 77 L164 77Z" fill="#b9edff" stroke="#14517f" stroke-width="6" stroke-linejoin="round"/>
-<path d="M161 38 L161 145" stroke="#14517f" stroke-width="4" opacity=".55"/>
-<path d="M164 112 L211 112" stroke="#14517f" stroke-width="4" opacity=".55"/>
-<path d="M39 112 Q58 104 79 111" stroke="#14517f" stroke-width="4" fill="none" opacity=".5"/>
-<!-- Katkine auto tunnused -->
-<path id="damageGlass" d="M126 37 L139 51 L129 61 L148 76 M138 50 L153 45 L159 58" stroke="#f8ffff" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path id="damageDent" d="M48 96 L65 91 L58 106 L76 101 M250 103 L264 97 L257 111" stroke="#8d352b" stroke-width="6" fill="none" stroke-linecap="round"/>
-<path d="M31 137 L10 141 L9 151 L40 155 M287 137 L310 141 L309 151 L281 155" fill="none" stroke="#788995" stroke-width="9" stroke-linecap="round"/>
-<g id="wheels" class="repair">
-<circle cx="78" cy="150" r="29" fill="#202c38" stroke="#101b25" stroke-width="7"/><circle cx="78" cy="150" r="14" fill="#c7d8e2" stroke="#637b8c" stroke-width="5"/><circle cx="78" cy="150" r="5" fill="#647b8a"/>
-<circle cx="246" cy="150" r="29" fill="#202c38" stroke="#101b25" stroke-width="7"/><circle cx="246" cy="150" r="14" fill="#c7d8e2" stroke="#637b8c" stroke-width="5"/><circle cx="246" cy="150" r="5" fill="#647b8a"/>
-</g>
-<g id="lights" class="repair"><path d="M28 103 Q43 95 59 101 L55 119 L29 121Z" fill="#fff2a1" stroke="#14517f" stroke-width="5"/><path d="M272 105 L292 111 L291 126 L268 120Z" fill="#fff2a1" stroke="#14517f" stroke-width="5"/></g>
-<g id="bumper" class="repair"><path d="M24 137 Q12 132 8 143 L10 157 Q28 164 49 159 M296 137 Q308 132 312 143 L310 157 Q292 164 271 159" fill="#d9e3e9" stroke="#667b89" stroke-width="6" stroke-linejoin="round"/></g>
-<g id="mirrors" class="repair"><path d="M87 73 L69 64 L56 68 L61 83 L91 84 M234 72 L252 63 L266 70 L260 85 L235 84" fill="#2388d1" stroke="#14517f" stroke-width="6" stroke-linejoin="round"/><path d="M62 71 L78 73 M247 72 L260 75" stroke="#b9edff" stroke-width="4"/></g>
-<g id="windows" class="repair"><path d="M100 39 Q107 33 126 33 L153 34 L153 76 L68 76Z" fill="#b9edff" stroke="#14517f" stroke-width="6"/><path d="M164 34 L203 36 Q217 37 229 58 L241 77 L164 77Z" fill="#b9edff" stroke="#14517f" stroke-width="6"/></g>
-<g id="shine" class="repair"><path d="M108 18 L117 7 M129 18 L138 5 M150 18 L159 7" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M43 87 Q54 80 66 83" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-<g id="smoke"><path d="M271 22 Q257 8 272 0 Q286 -5 280 -18" stroke="#8999a5" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/><path d="M291 30 Q281 19 294 11" stroke="#a9b5bd" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-<g id="roof" class="repair"><path d="M93 27 Q156 12 215 28" stroke="#f4fbff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="156" cy="21" r="7" fill="#ffdb58" stroke="#14517f" stroke-width="3"/></g>
-<g id="damageFix" class="repair"><path d="M126 37 L139 51 L129 61 L148 76 M138 50 L153 45 L159 58" stroke="#d7f6ff" stroke-width="4" fill="none" opacity=".35"/><path d="M48 96 Q58 91 69 96" stroke="#8d352b" stroke-width="2" fill="none" opacity=".35"/></g>
-</svg></div></div><div class="feedback" id="feedback">Vali õige täht või number!</div><div class="choices" id="choices"></div><p class="note">Iga õige vastusega saab auto ühe osa korda. Sina saad sellega hakkama!</p></section>
-<section class="panel finish hide" id="finish"><div class="trophy">🏆🚗✨</div><h2 id="congrats">Tubli töö!</h2><p id="finishText"></p><div style="font-size:56px">🚙💨</div><p>Auto on jälle terve, sest sina õppisid ja aitasid!</p><button class="primary" id="restart">MÄNGI UUESTI 🔄</button></section>
-<p class="small">Mäng on eesti keeles ja töötab telefonis ning arvutis.</p>
+:root{--navy:#173b59;--blue:#278ed0;--yellow:#ffcf4b;--green:#43b978;--cream:#fffaf0;--pink:#ff8c9d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#73ccec;color:var(--navy);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+.sky{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(180deg,#65c8ed 0%,#b5edfa 65%,#8dd77c 65%,#6ac66e 100%)}
+.cloud{position:absolute;background:#fff;border-radius:60px;width:115px;height:34px;opacity:.8}.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}.cloud:before{width:48px;height:48px;left:17px;top:-23px}.cloud:after{width:58px;height:58px;right:13px;top:-29px}.c1{top:12%;left:5%;transform:scale(.8)}.c2{top:21%;right:5%;transform:scale(1.05)}.c3{top:5%;left:48%;transform:scale(.55)}
+.wrap{max-width:780px;margin:auto;padding:12px 14px 30px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#173b59;color:white;border:3px solid #fff;border-radius:22px;padding:10px 15px;box-shadow:0 6px 0 #0f2c43}
+.logo{font-size:clamp(17px,4.7vw,25px);font-weight:1000;letter-spacing:.2px}.stars{background:#ffffff20;border-radius:30px;padding:7px 12px;font-size:17px;font-weight:1000;white-space:nowrap}
+h1{font-size:clamp(27px,7vw,40px);line-height:1.05;text-align:center;margin:20px 4px 5px;color:#143a59;text-shadow:0 2px #fff}.subtitle{text-align:center;font-weight:800;margin:0 0 15px;color:#214f6c}
+.panel{background:var(--cream);border:4px solid white;border-radius:27px;padding:clamp(14px,4vw,24px);box-shadow:0 8px 0 #347c8d55,0 15px 28px #17425b20}
+.hidden{display:none!important}.welcome{text-align:center}.welcome-art{height:170px;display:grid;place-items:center;position:relative}.welcome-art .sun{position:absolute;right:8%;top:0;font-size:50px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.mini-car{width:min(320px,80%);filter:drop-shadow(0 8px 2px #183e5530);animation:bob 2.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.welcome h2{font-size:27px;margin:6px 0}.welcome p{font-size:17px;line-height:1.45;font-weight:700;max-width:510px;margin:8px auto 16px}
+.name-input{width:100%;max-width:420px;display:block;margin:10px auto 0;border:3px solid #b5dce9;border-radius:17px;padding:15px;text-align:center;font-size:22px;font-weight:800;color:var(--navy);background:white;outline:none}.name-input:focus{border-color:var(--blue)}
+.bigbtn{border:0;border-radius:17px;background:var(--yellow);color:#553d08;font-size:20px;font-weight:1000;padding:15px 22px;box-shadow:0 5px 0 #d9a62e;width:100%;max-width:420px;margin-top:14px}.bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a62e}
+.progressline{display:flex;justify-content:space-between;align-items:center;font-weight:1000;font-size:15px;gap:8px}.track{height:14px;background:#e4edf0;border-radius:30px;overflow:hidden;margin:10px 0 17px}.fill{height:100%;width:0;background:linear-gradient(90deg,#43c47b,#9be46e);border-radius:30px;transition:width .35s}
+.lesson-card{background:linear-gradient(145deg,#fff1bf,#fffdf4 55%,#dff6ff);border:3px solid #f5df9b;border-radius:23px;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:15px}
+.lesson-icon{font-size:66px;line-height:1.2;min-height:78px}.lesson-symbol{font-size:clamp(76px,20vw,112px);font-weight:1000;color:#207eb8;line-height:1.08;text-shadow:0 4px #b4e5f7}.lesson-card h2{font-size:26px;margin:8px 0 3px}.lesson-card p{font-size:18px;font-weight:750;margin:4px 0}.pill{display:inline-block;background:#e0f3ff;color:#17618d;border-radius:30px;padding:7px 13px;font-weight:900;margin-top:9px}
+.rowbtn{display:flex;gap:11px;margin-top:14px}.rowbtn button{flex:1;min-width:0;border:0;border-radius:15px;padding:14px 7px;font-size:16px;font-weight:1000;background:#e4f3fc;color:#19577d;box-shadow:0 4px #bddce9}.rowbtn .next{background:var(--yellow);color:#563e05;box-shadow:0 4px #d9a62e}.rowbtn button:disabled{opacity:.4}
+.tiny-note{text-align:center;font-weight:750;color:#527184;line-height:1.4;margin:13px 0 0}.voice{display:block;margin:10px auto 0;border:0;background:#e8f5fb;color:#225c7a;border-radius:20px;padding:9px 14px;font-weight:900}.voice:disabled{opacity:.5}
+.game-top{display:flex;align-items:center;justify-content:space-between;font-weight:1000;gap:8px}.repair-meter{display:flex;gap:5px;margin:10px 0}.repair-meter i{height:11px;flex:1;background:#e4ebed;border-radius:20px}.repair-meter i.done{background:#4bc17e}
+.scene{height:290px;position:relative;overflow:hidden;border-radius:23px;border:3px solid #fff;background:linear-gradient(#8ee0ff 0 55%,#8ed46e 55% 100%);box-shadow:inset 0 -7px #62b65e}
+.hill{position:absolute;bottom:40%;width:75%;height:90px;background:#7cc96f;border-radius:50% 50% 0 0}.hill.left{left:-20%;}.hill.right{right:-22%;height:115px;background:#70c36a}
+.cloudscene{position:absolute;top:17px;left:9%;font-size:31px;opacity:.85}.sunscene{position:absolute;right:7%;top:12px;font-size:36px}
+.road{position:absolute;bottom:-18px;left:0;width:100%;height:105px;background:#596574;transform:skewY(-3deg);border-top:6px solid #fff0c3}.road:after{content:"";position:absolute;left:0;right:0;top:48px;border-top:5px dashed #fff}
+.car-svg{position:absolute;z-index:2;bottom:21px;left:50%;width:min(92%,440px);height:205px;transform:translateX(-50%);filter:drop-shadow(0 8px 3px #183b5938);overflow:visible}
+.part{opacity:0;transition:opacity .4s,transform .4s}.part.fixed{opacity:1}.smoke{animation:puff 1.8s ease-in-out infinite;transform-origin:center}@keyframes puff{50%{transform:translateY(-7px);opacity:.45}}
+.question{text-align:center;font-size:clamp(22px,6vw,29px);font-weight:1000;margin:13px 0 8px}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.answer{border:3px solid white;border-radius:19px;background:#fff5d5;color:#1c5d85;min-height:77px;font-size:clamp(34px,9vw,48px);font-weight:1000;box-shadow:0 5px 0 #d9b75c}.answer:nth-child(2){background:#e5f5ff;box-shadow:0 5px 0 #b6dce9}.answer:nth-child(3){background:#e8f8e9;box-shadow:0 5px 0 #b8d9b6}.answer:active{transform:translateY(3px);box-shadow:0 2px #b6dce9}.answer:disabled{opacity:.65}
+.feedback{min-height:45px;text-align:center;padding:9px 0 0;font-weight:1000;font-size:18px}
+.finish{text-align:center;padding:24px 12px}.finish .celebrate{font-size:70px;animation:bob 1.8s infinite}.finish h2{font-size:clamp(30px,8vw,42px);margin:7px 0;color:#218b57}.finish p{font-size:20px;font-weight:850;line-height:1.4}
+.footer{text-align:center;color:#24546b;font-size:12px;font-weight:750;margin-top:16px}
+@media(min-width:600px){.scene{height:340px}.car-svg{height:245px;width:450px}.lesson-card{min-height:325px}}
+@media(max-width:370px){.wrap{padding:9px}.scene{height:260px}.car-svg{height:180px}.answers{gap:7px}.answer{min-height:67px}}
+</style>
+</head>
+<body>
+<div class="sky"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
+<main class="wrap">
+<header><div class="logo">🧰 VÄIKE AUTOMEISTER</div><div class="stars">⭐ <span id="score">0</span></div></header>
+<h1 id="mainTitle">Suur auto-seiklus!</h1><p class="subtitle" id="subTitle">Õpime koos tähti ja numbreid</p>
+<section class="panel welcome" id="welcome">
+<div class="welcome-art"><span class="sun">☀️</span>
+<svg class="mini-car" viewBox="0 0 360 180" aria-label="Sinine multifilmiauto">
+<ellipse cx="180" cy="158" rx="145" ry="12" fill="#204b5c" opacity=".18"/>
+<path d="M34 113 48 78Q53 67 77 63L111 28Q119 19 143 19h76q21 0 35 20l28 30 28 11q12 4 14 18l-3 36q-1 12-17 14H47q-17-2-17-16z" fill="#268fd1" stroke="#15527e" stroke-width="8" stroke-linejoin="round"/>
+<path d="M120 32q7-7 24-7h34v42H82z" fill="#b9efff" stroke="#15527e" stroke-width="6"/><path d="M190 25h27q19 0 30 18l16 24h-73z" fill="#b9efff" stroke="#15527e" stroke-width="6"/>
+<path d="M178 28v91" stroke="#15527e" stroke-width="4"/><path d="M51 92q17-9 30-2" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M33 115 12 121v16l35 2m276-24 19 6v16l-35 2" stroke="#d7e3eb" stroke-width="10" stroke-linecap="round" fill="none"/>
+<circle cx="92" cy="139" r="27" fill="#253340" stroke="#14212b" stroke-width="6"/><circle cx="92" cy="139" r="12" fill="#dce8ee"/><circle cx="269" cy="139" r="27" fill="#253340" stroke="#14212b" stroke-width="6"/><circle cx="269" cy="139" r="12" fill="#dce8ee"/>
+<path d="M42 96q-13-3-15 9l2 11 22-3m246-17q13-3 15 9l-2 11-22-3" fill="#ffe98c" stroke="#15527e" stroke-width="4"/>
+<circle cx="167" cy="90" r="5" fill="#fff"/><circle cx="183" cy="90" r="5" fill="#fff"/><path d="M166 103q9 9 18 0" stroke="#163e5a" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg></div>
+<h2>Tere, väike meister! 👋</h2><p>Üks tore auto vajab sinu abi. Kõigepealt õpime tähti ja numbreid. Siis parandame auto koos terveks!</p>
+<label for="playerName"><b>Mis sinu nimi on?</b></label><input class="name-input" id="playerName" maxlength="18" placeholder="Kirjuta oma nimi" autocomplete="given-name">
+<button class="bigbtn" id="begin">ALUSTAME! 🏁</button>
+</section>
+<section class="panel hidden" id="learn">
+<div class="progressline"><span>📖 ÕPIME ENNE</span><span id="cardCount">1 / 8</span></div><div class="track"><div class="fill" id="learnBar"></div></div>
+<div class="lesson-card"><div class="lesson-icon" id="picture">🚗</div><div class="lesson-symbol" id="symbol">A</div><h2 id="cardTitle">A nagu auto</h2><p id="cardHint">Auto algab A-tähega.</p><span class="pill" id="kindPill">TÄHT</span></div>
+<button class="voice" id="hear">🔊 Kuula</button><div class="rowbtn"><button id="prev" disabled>⬅ EELMINE</button><button class="next" id="cardNext">JÄRGMINE ➜</button></div>
+<p class="tiny-note">Vaata pilti, ütle täht või number valjusti kaasa.</p><p class="tiny-note" id="voiceStatus">Kontrollin eesti häält…</p>
+</section>
+<section class="panel hidden" id="game">
+<div class="game-top"><span>🔧 AUTOPARANDUS</span><span id="gameCount">1 / 8</span></div><div class="repair-meter" id="repairbar"></div>
+<div class="scene"><div class="hill left"></div><div class="hill right"></div><div class="cloudscene">☁️</div><div class="sunscene">☀️</div><div class="road"></div>
+<svg class="car-svg" viewBox="0 0 400 230" role="img" aria-label="Katkine sinine multifilmiauto">
+<ellipse cx="200" cy="208" rx="155" ry="13" fill="#1e3e52" opacity=".2"/>
+<!-- kere ja kabiin -->
+<path d="M39 150 51 108q4-14 28-20l44-54q9-11 31-11h105q22 0 38 22l37 45 30 12q14 6 16 22l-3 47q-1 16-19 18H52q-18-2-18-20z" fill="#258ed0" stroke="#154d78" stroke-width="9" stroke-linejoin="round"/>
+<path d="M133 45q8-11 26-11h48v58H89z" fill="#b9efff" stroke="#154d78" stroke-width="7" stroke-linejoin="round"/>
+<path d="M220 34h39q19 0 32 21l27 37H220z" fill="#b9efff" stroke="#154d78" stroke-width="7" stroke-linejoin="round"/>
+<path d="M214 39v107" stroke="#154d78" stroke-width="5"/><path d="M224 127h51" stroke="#15527e" stroke-width="4" opacity=".5"/>
+<path d="M52 128q18-10 35-5m222-1q17-8 32 3" stroke="#15527e" stroke-width="4" fill="none" opacity=".5"/>
+<path d="M47 164q-19-4-25 7l2 18q18 8 39 2m294-27q19-4 25 7l-2 18q-18 8-39 2" fill="#dbe6ed" stroke="#6b8393" stroke-width="7" stroke-linejoin="round"/>
+<!-- parandatavad rattad -->
+<g id="wheels" class="part"><circle cx="105" cy="181" r="36" fill="#202c38" stroke="#101b25" stroke-width="7"/><circle cx="105" cy="181" r="18" fill="#cddde5" stroke="#6b8291" stroke-width="6"/><circle cx="105" cy="181" r="6" fill="#6b8291"/><circle cx="300" cy="181" r="36" fill="#202c38" stroke="#101b25" stroke-width="7"/><circle cx="300" cy="181" r="18" fill="#cddde5" stroke="#6b8291" stroke-width="6"/><circle cx="300" cy="181" r="6" fill="#6b8291"/></g>
+<g id="lights" class="part"><path d="M39 120q15-9 31-2l-5 24-26-1z" fill="#fff2a1" stroke="#154d78" stroke-width="5"/><path d="m335 119 26 9-4 23-26-8z" fill="#fff2a1" stroke="#154d78" stroke-width="5"/></g>
+<g id="mirrors" class="part"><path d="m111 90-26-18-17 5 5 22 38 5m190-14 25-18 17 5-5 22-38 5" fill="#258ed0" stroke="#154d78" stroke-width="7" stroke-linejoin="round"/></g>
+<g id="bumper" class="part"><path d="M37 163q-20-10-28 4l4 19q18 10 45 3m306-26q20-10 28 4l-4 19q-18 10-45 3" fill="#e1eaf0" stroke="#657f90" stroke-width="7" stroke-linejoin="round"/></g>
+<g id="roof" class="part"><path d="M116 28q80-19 171 2" stroke="#eafaff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="m180 19 7-12 8 12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g id="shine" class="part"><path d="m58 91 8-14m12 13 8-15m-38 35 10-3" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+<g id="smoke" class="smoke"><path d="M344 48q-19-18 0-30 15-10 5-24m16 53q-13-13 0-22" fill="none" stroke="#91a2ae" stroke-width="9" stroke-linecap="round"/></g>
+<path id="crack" d="m172 43 14 16-11 13 17 14" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g id="smile" class="part"><path d="M173 116q16 17 33 0" stroke="#143d5b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="171" cy="103" r="5" fill="#fff"/><circle cx="207" cy="103" r="5" fill="#fff"/></g>
+</svg></div>
+<div class="question" id="question">Leia täht A!</div><div class="answers" id="choices"></div><div class="feedback" id="feedback">Vali õige vastus!</div>
+<p class="tiny-note">Iga õige vastus parandab ühe autoosa. Sina oledki automeister! 🧑‍🔧</p>
+</section>
+<section class="panel finish hidden" id="finish"><div class="celebrate">🏆🎉🚗</div><h2 id="congrats">Tubli töö!</h2><p id="finishText"></p><svg viewBox="0 0 360 160" style="width:min(100%,360px)" aria-label="Terve ja rõõmus auto"><ellipse cx="180" cy="145" rx="140" ry="9" fill="#204b5c" opacity=".15"/><path d="M30 105 45 73q5-13 25-18l35-33q9-8 27-8h88q20 0 33 19l30 32 28 10q13 5 14 18l-3 34H35z" fill="#258ed0" stroke="#15527e" stroke-width="7" stroke-linejoin="round"/><path d="M115 29h55v39H74zM181 29h39q16 0 26 17l17 22h-82z" fill="#b9efff" stroke="#15527e" stroke-width="5"/><circle cx="91" cy="126" r="24" fill="#202c38" stroke="#101b25" stroke-width="5"/><circle cx="91" cy="126" r="11" fill="#dce8ee"/><circle cx="267" cy="126" r="24" fill="#202c38" stroke="#101b25" stroke-width="5"/><circle cx="267" cy="126" r="11" fill="#dce8ee"/><path d="M171 92q12 12 25 0" stroke="#143d5b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="168" cy="81" r="4" fill="#fff"/><circle cx="200" cy="81" r="4" fill="#fff"/></svg><p id="finishText2">Sa parandasid auto täiesti terveks!</p><button class="bigbtn" id="restart">MÄNGI UUESTI 🔄</button></section>
+<div class="footer">Väikese automeistri seiklus · Õpime mängides 💛</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let name='',index=0,score=0,deck=[],quiz=[],repair=0,locked=false;
-const lessons=[
-{v:'A',kind:'letter',word:'Auto',emoji:'🚗',line:'A nagu auto'},
-{v:'B',kind:'letter',word:'Buss',emoji:'🚌',line:'B nagu buss'},
-{v:'M',kind:'letter',word:'Muna',emoji:'🥚',line:'M nagu muna'},
-{v:'S',kind:'letter',word:'Siil',emoji:'🦔',line:'S nagu siil'},
-{v:'1',kind:'number',word:'üks',emoji:'🍎',line:'Üks õun'},
-{v:'2',kind:'number',word:'kaks',emoji:'🍎🍎',line:'Kaks õuna'},
-{v:'3',kind:'number',word:'kolm',emoji:'🍎🍎🍎',line:'Kolm õuna'},
-{v:'4',kind:'number',word:'neli',emoji:'🍎🍎🍎🍎',line:'Neli õuna'}
+let player='',cards=[],cardIndex=0,questions=[],step=0,points=0,locked=false,etVoice=null;
+const material=[
+{v:'A',type:'letter',pic:'🚗',name:'Auto',say:'A nagu auto',hint:'Auto algab A-tähega.'},
+{v:'B',type:'letter',pic:'🚌',name:'Buss',say:'B nagu buss',hint:'Buss algab B-tähega.'},
+{v:'M',type:'letter',pic:'🐱',name:'Mjäu',say:'M nagu mjäu',hint:'Mjäu algab M-tähega.'},
+{v:'S',type:'letter',pic:'☀️',name:'Päike',say:'S nagu päike',hint:'Päike algab P-tähega.'},
+{v:'1',type:'number',pic:'🍎',name:'Üks',say:'Üks õun',hint:'Üks õun.'},
+{v:'2',type:'number',pic:'🍎 🍎',name:'Kaks',say:'Kaks õuna',hint:'Kaks õuna.'},
+{v:'3',type:'number',pic:'🍎 🍎 🍎',name:'Kolm',say:'Kolm õuna',hint:'Kolm õuna.'},
+{v:'4',type:'number',pic:'🍎 🍎 🍎 🍎',name:'Neli',say:'Neli õuna',hint:'Neli õuna.'}
 ];
-let estonianVoice=null;
-function findEstonianVoice(){if(!('speechSynthesis' in window))return null;const voices=speechSynthesis.getVoices();return voices.find(v=>/^et(-|$)/i.test(v.lang))||null}
-function refreshVoice(){estonianVoice=findEstonianVoice();const status=$('voiceStatus');if(status)status.textContent=estonianVoice?'🔊 Eesti hääl on valmis.':'Selle seadme kõnevalikus pole eesti häält. Teksti saad ise lugeda.';const btn=$('hear');if(btn)btn.disabled=!estonianVoice}
-function say(t){if(!('speechSynthesis' in window))return;estonianVoice=findEstonianVoice();if(!estonianVoice){refreshVoice();return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=estonianVoice;u.lang=estonianVoice.lang;u.rate=.88;u.pitch=1.02;speechSynthesis.speak(u)}
-if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=refreshVoice;setTimeout(refreshVoice,300);setTimeout(refreshVoice,1200)}else{window.addEventListener('load',refreshVoice)}
-function show(id){['welcome','learn','game','finish'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-$('begin').onclick=()=>{let n=$('playerName').value.trim();if(!n){$('playerName').focus();$('playerName').placeholder='Kirjuta palun oma nimi!';return}name=n;deck=shuffle(lessons);index=0;score=0;$('score').textContent=0;show('learn');showCard()};
+function show(which){['welcome','learn','game','finish'].forEach(id=>$(id).classList.toggle('hidden',id!==which));}
+function voiceRefresh(){if(!('speechSynthesis'in window))return;const vs=speechSynthesis.getVoices();etVoice=vs.find(v=>/^et(-|$)/i.test(v.lang))||null;const status=$('voiceStatus');if(status)status.textContent=etVoice?'Eesti keele hääl on olemas. Vajuta „Kuula”.':'Selles seadmes pole eesti kõnehäält. Saad tähti ja sõnu ise lugeda.';$('hear').disabled=!etVoice}
+function speak(t){if(!('speechSynthesis'in window))return;voiceRefresh();if(!etVoice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=etVoice;u.lang=etVoice.lang;u.rate=.84;u.pitch=1.05;speechSynthesis.speak(u)}
+if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=voiceRefresh;setTimeout(voiceRefresh,400);setTimeout(voiceRefresh,1300)}
+$('begin').onclick=()=>{const n=$('playerName').value.trim();if(!n){$('playerName').focus();$('playerName').placeholder='Kirjuta kõigepealt oma nimi';return}player=n;cards=shuffle(material);cardIndex=0;points=0;$('score').textContent='0';$('mainTitle').textContent='Tere, '+player+'!';$('subTitle').textContent='Kõigepealt õpime, siis parandame auto';show('learn');drawCard()};
 $('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')$('begin').click()});
-function cardSpeech(c){return c.kind==='letter'?'See on täht '+c.v+'. '+c.word+' algab selle tähega. Ütleme koos: '+c.v+'.':'See on number '+c.v+'. Seda loeme nii: '+c.word+'. '+c.line+'.'}
-function showCard(){let c=deck[index];$('cardCount').textContent=(index+1)+' / '+deck.length;$('learnBar').style.width=((index+1)/deck.length*100)+'%';$('symbol').textContent=c.v;$('picture').textContent=c.emoji;$('cardTitle').textContent=c.line;$('cardHint').textContent=c.kind==='letter'?'See on täht '+c.v+'. Sõna '+c.word+' algab selle tähega.':'See on number '+c.v+'. Loeme koos: '+c.word+'.';$('prev').disabled=index===0;$('cardNext').textContent=index===deck.length-1?'LÄHME AUTOT PARANDAMA! 🚗':'Järgmine ➜';say(cardSpeech(c))}
-$('hear').onclick=()=>say(cardSpeech(deck[index]));
-$('prev').onclick=()=>{if(index>0){index--;showCard()}};
-$('cardNext').onclick=()=>{if(index<deck.length-1){index++;showCard()}else startRepair()};
-function startRepair(){quiz=shuffle(deck);repair=0;score=0;$('score').textContent=0;['wheels','bumper','lights','mirrors','windows','shine','roof','damageFix'].forEach(id=>$(id).classList.remove('on'));$('smoke').style.opacity='1';$('damageGlass').style.opacity='1';$('damageDent').style.opacity='1';$('repairbar').innerHTML='';quiz.forEach(()=>{let s=document.createElement('span');$('repairbar').appendChild(s)});show('game');nextQuestion()}
-function nextQuestion(){if(repair>=quiz.length){finish();return}locked=false;let c=quiz[repair];$('gameCount').textContent=(repair+1)+' / '+quiz.length;$('question').textContent=c.kind==='letter'?'Leia täht '+c.v+'!':'Leia number '+c.v+'!';$('feedback').textContent='Leia õige täht või number!';let pool=quiz.map(x=>x.v).filter(v=>v!==c.v);let opts=shuffle([c.v,...shuffle(pool).slice(0,2)]);$('choices').innerHTML='';opts.forEach(v=>{let b=document.createElement('button');b.className='choice';b.textContent=v;b.onclick=()=>answer(v,c);$('choices').appendChild(b)});say($('question').textContent)}
-function answer(v,c){if(locked)return;if(v!==c.v){$('feedback').textContent='See pole õige. Proovi uuesti ja leia '+c.v+'.';say('Proovi veel. Otsi '+c.v);return}locked=true;score++;$('score').textContent=score;$('feedback').textContent='Tubli! '+c.line+'. Parandasid jälle autot! 🎉';$('repairbar').children[repair].classList.add('on');let parts=['wheels','bumper','lights','mirrors','windows','shine','roof','damageFix'];if(parts[repair])$(parts[repair]).classList.add('on');if(repair>=1){$('smoke').style.opacity='0';$('damageDent').style.opacity='.35'}if(repair>=4){$('damageGlass').style.opacity='.25'}say('Tubli! '+c.line+'. Üks autoosa sai korda!');repair++;setTimeout(()=>nextQuestion(),1150)}
-function finish(){show('finish');$('smoke').style.opacity='0';$('damageGlass').style.opacity='0';$('damageDent').style.opacity='0';['wheels','bumper','lights','mirrors','windows','shine','roof','damageFix'].forEach(id=>$(id).classList.add('on'));$('congrats').textContent='Tubli töö, '+name+'!';$('finishText').textContent=name+', said kõik ülesanded õigesti tehtud ja parandasid auto täiesti terveks!';say('Tubli töö, '+name+'! Auto on terve!')}
-$('restart').onclick=()=>{show('welcome');$('playerName').value=name};
-</script></body></html>
+function drawCard(){const c=cards[cardIndex];$('cardCount').textContent=(cardIndex+1)+' / '+cards.length;$('learnBar').style.width=((cardIndex+1)/cards.length*100)+'%';$('picture').textContent=c.pic;$('symbol').textContent=c.v;$('cardTitle').textContent=c.say;$('cardHint').textContent=c.hint;$('kindPill').textContent=c.type==='letter'?'TÄHT':'NUMBER';$('prev').disabled=cardIndex===0;$('cardNext').textContent=cardIndex===cards.length-1?'LÄHME AUTOT PARANDAMA! 🚗':'JÄRGMINE ➜';speak(c.type==='letter'?'See on täht '+c.v+'. '+c.say+'. '+c.hint:'See on number '+c.v+'. '+c.say+'.')}
+$('hear').onclick=()=>{const c=cards[cardIndex];speak(c.type==='letter'?'See on täht '+c.v+'. '+c.say+'. '+c.hint:'See on number '+c.v+'. '+c.say+'.')};
+$('prev').onclick=()=>{if(cardIndex>0){cardIndex--;drawCard()}};
+$('cardNext').onclick=()=>{if(cardIndex<cards.length-1){cardIndex++;drawCard()}else beginRepair()};
+function beginRepair(){questions=shuffle(cards);step=0;points=0;$('score').textContent='0';['wheels','lights','mirrors','bumper','roof','shine','smile'].forEach(id=>$(id).classList.remove('fixed'));$('smoke').style.display='block';$('crack').style.display='block';$('repairbar').innerHTML='';questions.forEach(()=>{const i=document.createElement('i');$('repairbar').appendChild(i)});show('game');ask()}
+function ask(){if(step>=questions.length){complete();return}locked=false;const c=questions[step];$('gameCount').textContent=(step+1)+' / '+questions.length;$('question').textContent=c.type==='letter'?'Leia täht '+c.v+'!':'Leia number '+c.v+'!';$('feedback').textContent='Millist vastust otsime?';$('choices').innerHTML='';const alternatives=shuffle(questions.filter(x=>x.v!==c.v).map(x=>x.v)).slice(0,2);shuffle([c.v,...alternatives]).forEach(v=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>check(v,c);$('choices').appendChild(b)});speak($('question').textContent)}
+function check(value,c){if(locked)return;if(value!==c.v){$('feedback').textContent='Proovi veel! Otsi '+c.v+'.';speak('Proovi veel. Otsi '+c.v);return}locked=true;points++;$('score').textContent=points;$('feedback').textContent='ÕIGE! Väga tubli! 🎉';$('repairbar').children[step].classList.add('done');const parts=['wheels','lights','mirrors','bumper','roof','shine','smile'];if(parts[step])$(parts[step]).classList.add('fixed');if(step===0){$('smoke').style.display='none'}if(step===2){$('crack').style.display='none'}speak('Tubli! Auto sai jälle natuke tervemaks.');step++;setTimeout(ask,1050)}
+function complete(){show('finish');$('mainTitle').textContent='Seiklus sai läbi!';$('subTitle').textContent='Auto on terve ja sina oled meister!';$('congrats').textContent='Tubli, '+player+'!';$('finishText').textContent=player+', sa õppisid tähti ja numbreid ning parandasid auto täiesti terveks!';speak('Tubli töö, '+player+'! Sa oled väga tubli automeister!')}
+$('restart').onclick=()=>{show('welcome');$('mainTitle').textContent='Suur auto-seiklus!';$('subTitle').textContent='Õpime koos tähti ja numbreid';$('playerName').value=player};
+</script>
+</body></html>
