@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b67">
+<title>Väike liikleja – tähe- ja numbriseiklus</title>
+<style>
+:root{--navy:#123b67;--blue:#2879c7;--yellow:#ffd34e;--green:#32a66a;--ink:#18334d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(#b8e8ff,#effaff 48%,#c9efbd);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.wrap{max-width:760px;margin:auto;padding:14px 14px 30px}
+header{display:flex;align-items:center;justify-content:space-between;color:white;background:var(--navy);padding:14px 17px;border-radius:20px;box-shadow:0 5px 0 #092849}
+.brand{font-size:clamp(20px,5vw,29px);font-weight:900;letter-spacing:-.5px}.stats{display:flex;gap:8px}.pill{background:#ffffff20;border:1px solid #ffffff50;border-radius:99px;padding:7px 11px;font-weight:800;white-space:nowrap}
+.intro{text-align:center;padding:18px 8px 8px}.intro h1{font-size:clamp(27px,7vw,42px);margin:6px 0;color:#123b67}.intro p{margin:4px 0 12px;font-weight:600}
+.panel{background:#ffffffed;border:3px solid white;border-radius:24px;padding:16px;box-shadow:0 8px 20px #20507820}
+.mode{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 15px}.mode button,.mainbtn{border:0;border-radius:15px;padding:12px 18px;font-weight:900;background:var(--yellow);color:#553900;box-shadow:0 4px 0 #d9a928}.mode button.active{background:#b8e7ff;color:#12446e;box-shadow:0 4px 0 #70b9e8}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:900}.progress{height:10px;background:#e4edf4;border-radius:99px;overflow:hidden;margin-bottom:12px}.bar{height:100%;width:0;background:var(--green);transition:width .25s}
+.scene{position:relative;height:310px;overflow:hidden;border-radius:20px;background:linear-gradient(#8ed7ff 0 25%,#8bcf74 25% 100%);border:3px solid #d5f1ff}
+.sun{position:absolute;right:25px;top:15px;font-size:35px}.cloud{position:absolute;left:25px;top:18px;font-size:30px}
+.road{position:absolute;left:13%;right:13%;top:0;bottom:0;background:#555e69;border-left:7px solid #fff3d4;border-right:7px solid #fff3d4}
+.road:before{content:"";position:absolute;left:50%;top:-30px;bottom:-30px;border-left:6px dashed #fff;transform:translateX(-50%);animation:dash .65s linear infinite}
+@keyframes dash{to{background-position:0 42px}}
+.lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:3px;padding:15px 3px}
+.choice{z-index:2;justify-self:center;display:flex;align-items:center;justify-content:center;width:min(78px,21vw);height:min(78px,21vw);border-radius:18px;background:#fff;border:4px solid var(--yellow);font-size:clamp(28px,8vw,42px);font-weight:1000;color:#173c60;box-shadow:0 5px 0 #d8a82b}
+.choice:active{transform:translateY(3px);box-shadow:0 2px 0 #d8a82b}
+.car{position:absolute;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);font-size:60px;filter:drop-shadow(0 4px 2px #172a3a55);transition:left .2s}
+.question{text-align:center;margin:14px 0 5px}.question .big{font-size:clamp(28px,7vw,40px);font-weight:1000;color:#123b67}.question .small{font-weight:700;color:#47637b}
+.feedback{min-height:48px;text-align:center;font-size:19px;font-weight:900;padding:8px 2px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.controls button{border:0;border-radius:15px;padding:13px 4px;background:#e7f4ff;color:#15466d;font-weight:900;font-size:17px;box-shadow:0 4px 0 #b5d8ef}
+.mainbtn{display:block;width:100%;font-size:19px;margin-top:10px;padding:14px}
+.hide{display:none!important}.foot{text-align:center;font-size:12px;color:#52728b;margin:14px 0 0}
+@media(min-width:600px){.scene{height:350px}.car{font-size:70px}.choice{width:88px;height:88px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">🚦 Väike liikleja</div><div class="stats"><div class="pill">⭐ <span id="score">0</span></div><div class="pill">🏁 <span id="round">0</span>/10</div></div></header>
+<div class="intro"><h1>Valmis, start, õppima! 🏎️</h1><p>Aita autol õiged tähed ja numbrid üles leida!</p></div>
+<section class="panel" id="start">
+ <div style="text-align:center;font-size:62px">🚗 🚙 🚕</div>
+ <h2 style="text-align:center;margin:5px 0">Vali oma rada</h2>
+ <div class="mode"><button class="active" data-mode="mix">🔤🔢 Mõlemad</button><button data-mode="letters">🔤 Tähed</button><button data-mode="numbers">🔢 Numbrid</button></div>
+ <p style="text-align:center;font-weight:650">Sõida kolme raja vahel ja vali see märk, mida ülesanne küsib. Iga õige vastus annab tähe või tähekujulise tähekese! Kui eksid, saad uuesti proovida.</p>
+ <button class="mainbtn" id="startBtn">ALUSTA SÕITU! 🏁</button>
+</section>
+<section class="panel hide" id="game">
+ <div class="gamehead"><span id="level">1. ülesanne</span><span id="kind">TÄHED</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="question"><div class="small" id="prompt">Leia täht...</div><div class="big" id="target">A</div></div>
+ <div class="scene">
+  <div class="sun">☀️</div><div class="cloud">☁️</div><div class="road"></div>
+  <div class="lanes" id="lanes"></div>
+  <div class="car" id="car">🚗</div>
+ </div>
+ <div class="feedback" id="feedback" aria-live="polite">Puuduta õiget rada!</div>
+ <div class="controls"><button data-lane="0">⬅️ Vasak</button><button data-lane="1">⬆️ Keskmine</button><button data-lane="2">Parem ➡️</button></div>
+ <button class="mainbtn hide" id="nextBtn">JÄRGMINE SÕIT ➜</button>
+</section>
+<section class="panel hide" id="finish" style="text-align:center">
+ <div style="font-size:75px">🏆</div><h2 style="font-size:30px;margin:0">Tubli töö, väike liikleja!</h2>
+ <p style="font-size:20px;font-weight:900" id="result"></p>
+ <div style="font-size:52px;margin:12px">🚒 🚓 🚌</div>
+ <p>Sa harjutasid tähti ja numbreid. Iga kord läheb veel paremini!</p>
+ <button class="mainbtn" id="againBtn">SÕIDA VEEL! 🔄</button>
+</section>
+<p class="foot">Mäng on mõeldud õppimiseks ja mängimiseks koos täiskasvanuga ❤️</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let mode='mix',round=0,score=0,current=null,locked=false,carLane=1;
+const letters=['A','B','E','K','M','R','S','T'],numbers=['1','2','3','4','5','6'];
+const cars=['🚗','🚙','🚕','🚓','🚑','🚒'];
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));}));
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function makeQuestion(){
+ let kind=mode==='mix'?(Math.random()<.5?'letters':'numbers'):mode;
+ let pool=kind==='letters'?letters:numbers;
+ let answer=pool[Math.floor(Math.random()*pool.length)];
+ let opts=shuffle([answer,...shuffle(pool.filter(x=>x!==answer)).slice(0,2)]);
+ return {kind,answer,opts};
+}
+function begin(){round=0;score=0;$('score').textContent=0;$('round').textContent=0;$('start').classList.add('hide');$('finish').classList.add('hide');$('game').classList.remove('hide');nextQuestion();}
+function nextQuestion(){
+ if(round>=10){finish();return}
+ round++;locked=false;current=makeQuestion();carLane=1;
+ $('round').textContent=round;$('level').textContent=round+'. ülesanne';$('kind').textContent=current.kind==='letters'?'🔤 TÄHED':'🔢 NUMBRID';
+ $('prompt').textContent=current.kind==='letters'?'Leia täht:':'Leia number:';
+ $('target').textContent=current.answer;$('bar').style.width=((round-1)*10)+'%';
+ $('feedback').textContent='Vali õige rada!';$('nextBtn').classList.add('hide');
+ $('lanes').innerHTML='';
+ current.opts.forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=v;b.setAttribute('aria-label','Vali '+v);b.addEventListener('click',()=>choose(i));$('lanes').appendChild(b)});
+ $('car').textContent=cars[Math.floor(Math.random()*cars.length)];moveCar(1);
+}
+function moveCar(lane){carLane=lane;$('car').style.left=(lane===0?'29%':lane===1?'50%':'71%')}
+function choose(lane){
+ if(locked)return;moveCar(lane);
+ const val=current.opts[lane];
+ if(val===current.answer){locked=true;score++;$('score').textContent=score;$('feedback').textContent='🎉 Õige! Väga tubli! ⭐';$('bar').style.width=(round*10)+'%';$('nextBtn').classList.remove('hide');}
+ else{$('feedback').textContent='🙂 Proovi veel! Otsi märki '+current.answer;}
+}
+function finish(){$('game').classList.add('hide');$('finish').classList.remove('hide');$('result').textContent='Said '+score+' tähte! ⭐';}
+document.querySelectorAll('[data-lane]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.lane))));
+$('startBtn').addEventListener('click',begin);$('nextBtn').addEventListener('click',nextQuestion);$('againBtn').addEventListener('click',()=>{$('finish').classList.add('hide');$('start').classList.remove('hide')});
+document.addEventListener('keydown',e=>{if($('game').classList.contains('hide'))return;if(e.key==='ArrowLeft')choose(0);if(e.key==='ArrowUp')choose(1);if(e.key==='ArrowRight')choose(2)});
+</script>
+</body></html>
