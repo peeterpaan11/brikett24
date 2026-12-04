@@ -62,7 +62,7 @@ h1{font-size:clamp(27px,7vw,40px);line-height:1.05;text-align:center;margin:20px
 <button class="bigbtn" id="begin">ALUSTAME! 🏁</button>
 </section>
 <section class="panel hidden" id="learn">
-<div class="progressline"><span>📖 ÕPIME ENNE</span><span id="cardCount">1 / 8</span></div><div class="track"><div class="fill" id="learnBar"></div></div>
+<div class="progressline"><span id="levelLabel">🏁 TASE 1</span><span id="cardCount">1 / 10</span></div><p class="tiny-note" id="levelRange">Numbrid 1–5 ja tähed A–E</p><div class="track"><div class="fill" id="learnBar"></div></div>
 <div class="lesson-card"><div class="lesson-icon" id="picture">🚗</div><div class="lesson-symbol" id="symbol">A</div><h2 id="cardTitle">A nagu auto</h2><p id="cardHint">Auto algab A-tähega.</p><span class="pill" id="kindPill">TÄHT</span></div>
 <button class="voice" id="hear">🔊 Kuula</button><div class="rowbtn"><button id="prev" disabled>⬅ EELMINE</button><button class="next" id="cardNext">JÄRGMINE ➜</button></div>
 <p class="tiny-note">Vaata pilti, ütle täht või number valjusti kaasa.</p><p class="tiny-note" id="voiceStatus">Kontrollin eesti häält…</p>
@@ -93,37 +93,46 @@ h1{font-size:clamp(27px,7vw,40px);line-height:1.05;text-align:center;margin:20px
 <div class="question" id="question">Leia täht A!</div><div class="answers" id="choices"></div><div class="feedback" id="feedback">Vali õige vastus!</div>
 <p class="tiny-note">Iga õige vastus parandab ühe autoosa. Sina oledki automeister! 🧑‍🔧</p>
 </section>
-<section class="panel finish hidden" id="finish"><div class="celebrate">🏆🎉🚗</div><h2 id="congrats">Tubli töö!</h2><p id="finishText"></p><svg viewBox="0 0 360 160" style="width:min(100%,360px)" aria-label="Terve ja rõõmus auto"><ellipse cx="180" cy="145" rx="140" ry="9" fill="#204b5c" opacity=".15"/><path d="M30 105 45 73q5-13 25-18l35-33q9-8 27-8h88q20 0 33 19l30 32 28 10q13 5 14 18l-3 34H35z" fill="#258ed0" stroke="#15527e" stroke-width="7" stroke-linejoin="round"/><path d="M115 29h55v39H74zM181 29h39q16 0 26 17l17 22h-82z" fill="#b9efff" stroke="#15527e" stroke-width="5"/><circle cx="91" cy="126" r="24" fill="#202c38" stroke="#101b25" stroke-width="5"/><circle cx="91" cy="126" r="11" fill="#dce8ee"/><circle cx="267" cy="126" r="24" fill="#202c38" stroke="#101b25" stroke-width="5"/><circle cx="267" cy="126" r="11" fill="#dce8ee"/><path d="M171 92q12 12 25 0" stroke="#143d5b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="168" cy="81" r="4" fill="#fff"/><circle cx="200" cy="81" r="4" fill="#fff"/></svg><p id="finishText2">Sa parandasid auto täiesti terveks!</p><button class="bigbtn" id="restart">MÄNGI UUESTI 🔄</button></section>
+<section class="panel finish hidden" id="finish"><div class="celebrate">🏆🎉🚗</div><h2 id="congrats">Tubli töö!</h2><p id="finishText"></p><svg viewBox="0 0 360 160" style="width:min(100%,360px)" aria-label="Terve ja rõõmus auto"><ellipse cx="180" cy="145" rx="140" ry="9" fill="#204b5c" opacity=".15"/><path d="M30 105 45 73q5-13 25-18l35-33q9-8 27-8h88q20 0 33 19l30 32 28 10q13 5 14 18l-3 34H35z" fill="#258ed0" stroke="#15527e" stroke-width="7" stroke-linejoin="round"/><path d="M115 29h55v39H74zM181 29h39q16 0 26 17l17 22h-82z" fill="#b9efff" stroke="#15527e" stroke-width="5"/><circle cx="91" cy="126" r="24" fill="#202c38" stroke="#101b25" stroke-width="5"/><circle cx="91" cy="126" r="11" fill="#dce8ee"/><circle cx="267" cy="126" r="24" fill="#202c38" stroke="#101b25" stroke-width="5"/><circle cx="267" cy="126" r="11" fill="#dce8ee"/><path d="M171 92q12 12 25 0" stroke="#143d5b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="168" cy="81" r="4" fill="#fff"/><circle cx="200" cy="81" r="4" fill="#fff"/></svg><p id="finishText2">Sa parandasid auto täiesti terveks!</p><button class="bigbtn" id="nextLevel">JÄRGMINE TASE 🔓</button><button class="voice" id="replayLevel">MÄNGI SEDA TASET UUESTI</button><button class="voice" id="restart">ALGUSESSE</button></section>
 <div class="footer">Väikese automeistri seiklus · Õpime mängides 💛</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let player='',cards=[],cardIndex=0,questions=[],step=0,points=0,locked=false,etVoice=null;
-const material=[
-{v:'A',type:'letter',pic:'🚗',name:'Auto',say:'A nagu auto',hint:'Auto algab A-tähega.'},
-{v:'B',type:'letter',pic:'🚌',name:'Buss',say:'B nagu buss',hint:'Buss algab B-tähega.'},
-{v:'M',type:'letter',pic:'🏠',name:'Maja',say:'M nagu maja',hint:'Maja algab M-tähega.'},
-{v:'S',type:'letter',pic:'🦔',name:'Siil',say:'S nagu siil',hint:'Siil algab S-tähega.'},
-{v:'1',type:'number',pic:'🍎',name:'Üks',say:'Üks õun',hint:'Üks õun.'},
-{v:'2',type:'number',pic:'🍎 🍎',name:'Kaks',say:'Kaks õuna',hint:'Kaks õuna.'},
-{v:'3',type:'number',pic:'🍎 🍎 🍎',name:'Kolm',say:'Kolm õuna',hint:'Kolm õuna.'},
-{v:'4',type:'number',pic:'🍎 🍎 🍎 🍎',name:'Neli',say:'Neli õuna',hint:'Neli õuna.'}
+let player='',cards=[],cardIndex=0,questions=[],step=0,points=0,locked=false,etVoice=null,level=1;
+const alphabet=[
+['A','🚗','auto'],['B','🚌','buss'],['C','💿','CD'],['D','🦕','dinosaurus'],['E','🐘','elevant'],
+['F','📷','foto'],['G','🦍','gorilla'],['H','🐴','hobune'],['I','👨','isa'],['J','🐰','jänes'],
+['K','🐱','kass'],['L','🐑','lammas'],['M','🏠','maja'],['N','👃','nina'],['O','🐿️','orav'],
+['P','⚽','pall'],['Q','❓','Q-täht'],['R','🚀','rakett'],['S','🦔','siil'],['T','🏠','tuba'],
+['U','🚪','uks'],['V','💧','vesi'],['W','🌐','W-täht'],['X','❌','X-märk'],['Y','🪀','Y-täht'],['Z','🦓','sebra']
 ];
+const levelMax=6;
+function levelCards(n){
+ const first=(n-1)*5+1;
+ const nums=Array.from({length:5},(_,i)=>{const v=first+i;return {v:String(v),type:'number',pic:Array(Math.min(v,5)).fill('🍎').join(' '),say:v+' — '+numberWord(v),hint:v+' õuna.'}});
+ const letters=alphabet.slice((n-1)*5,n*5).map(([v,pic,word])=>({v,type:'letter',pic,say:v+' nagu '+word,hint:word.charAt(0).toUpperCase()+word.slice(1)+' algab '+v+'-tähega.'}));
+ return [...nums,...letters];
+}
+function numberWord(n){const words=['','üks','kaks','kolm','neli','viis','kuus','seitse','kaheksa','üheksa','kümme','üksteist','kaksteist','kolmteist','neliteist','viisteist','kuusteist','seitseteist','kaheksateist','üheksateist','kakskümmend'];return words[n]||String(n)}
+function levelInfo(n){const a=(n-1)*5+1,b=a+4,letters=alphabet.slice((n-1)*5,n*5);return 'Numbrid '+a+'–'+b+' ja tähed '+(letters[0]?.[0]||'')+'–'+(letters.at(-1)?.[0]||'')+'.'}
+function loadLevel(n){level=n;cards=levelCards(level);cardIndex=0;points=0;$('score').textContent='0';$('levelLabel').textContent='🏁 TASE '+level+' / '+levelMax;$('levelRange').textContent=levelInfo(level);$('mainTitle').textContent='Tase '+level+' — '+player;$('subTitle').textContent='Õpi viis uut numbrit ja viis uut tähte';show('learn');drawCard()}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function show(which){['welcome','learn','game','finish'].forEach(id=>$(id).classList.toggle('hidden',id!==which));}
 function voiceRefresh(){if(!('speechSynthesis'in window)){ $('voiceStatus').textContent='Selle brauseri kõne ettelugemine pole toetatud.'; $('hear').disabled=true; return;}const vs=speechSynthesis.getVoices();etVoice=vs.find(v=>/^et(-|$)/i.test(v.lang))||null;const status=$('voiceStatus');if(status)status.textContent=etVoice?'Eesti hääl leitud — vajuta „Kuula”.':'Proovin telefoni enda häält eesti keeles. Hääldus sõltub telefoni seadetest.';$('hear').disabled=false}
 function speak(t){if(!('speechSynthesis'in window)){ $('voiceStatus').textContent='Sinu brauser ei toeta ettelugemist.'; return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const voices=speechSynthesis.getVoices();etVoice=voices.find(v=>/^et(-|$)/i.test(v.lang))||null;if(etVoice)u.voice=etVoice;u.lang='et-EE';u.rate=.82;u.pitch=1.08;u.onerror=()=>{$('voiceStatus').textContent='Telefon ei saanud teksti ette lugeda. Kontrolli heli ja proovi uuesti.'};speechSynthesis.speak(u)}
 if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=voiceRefresh;setTimeout(voiceRefresh,400);setTimeout(voiceRefresh,1300)}
-$('begin').onclick=()=>{const n=$('playerName').value.trim();if(!n){$('playerName').focus();$('playerName').placeholder='Kirjuta kõigepealt oma nimi';return}player=n;cards=shuffle(material);cardIndex=0;points=0;$('score').textContent='0';$('mainTitle').textContent='Tere, '+player+'!';$('subTitle').textContent='Kõigepealt õpime, siis parandame auto';show('learn');drawCard()};
+$('begin').onclick=()=>{const n=$('playerName').value.trim();if(!n){$('playerName').focus();$('playerName').placeholder='Kirjuta kõigepealt oma nimi';return}player=n;level=Math.max(1,Math.min(levelMax,Number(localStorage.getItem('automeisterLevel')||1)));loadLevel(level)};
 $('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')$('begin').click()});
 function drawCard(){const c=cards[cardIndex];$('cardCount').textContent=(cardIndex+1)+' / '+cards.length;$('learnBar').style.width=((cardIndex+1)/cards.length*100)+'%';$('picture').textContent=c.pic;$('symbol').textContent=c.v;$('cardTitle').textContent=c.say;$('cardHint').textContent=c.hint;$('kindPill').textContent=c.type==='letter'?'TÄHT':'NUMBER';$('prev').disabled=cardIndex===0;$('cardNext').textContent=cardIndex===cards.length-1?'LÄHME AUTOT PARANDAMA! 🚗':'JÄRGMINE ➜';speak(c.type==='letter'?'See on täht '+c.v+'. '+c.say+'. '+c.hint:'See on number '+c.v+'. '+c.say+'.')}
 $('hear').onclick=()=>{const c=cards[cardIndex];speak(c.type==='letter'?'See on täht '+c.v+'. '+c.say+'. '+c.hint:'See on number '+c.v+'. '+c.say+'.');$('hear').textContent='🔊 LOEN ETTE…';setTimeout(()=>$('hear').textContent='🔊 KUULA',1600)};
 $('prev').onclick=()=>{if(cardIndex>0){cardIndex--;drawCard()}};
 $('cardNext').onclick=()=>{if(cardIndex<cards.length-1){cardIndex++;drawCard()}else beginRepair()};
 function beginRepair(){questions=shuffle(cards);step=0;points=0;$('score').textContent='0';['wheels','lights','mirrors','bumper','roof','shine','smile'].forEach(id=>$(id).classList.remove('fixed'));$('smoke').style.display='block';$('crack').style.display='block';$('repairbar').innerHTML='';questions.forEach(()=>{const i=document.createElement('i');$('repairbar').appendChild(i)});show('game');ask()}
-function ask(){if(step>=questions.length){complete();return}locked=false;const c=questions[step];$('gameCount').textContent=(step+1)+' / '+questions.length;$('question').textContent=c.type==='letter'?'Leia täht '+c.v+'!':'Leia number '+c.v+'!';$('feedback').textContent='Millist vastust otsime?';$('choices').innerHTML='';const alternatives=shuffle(questions.filter(x=>x.v!==c.v).map(x=>x.v)).slice(0,2);shuffle([c.v,...alternatives]).forEach(v=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>check(v,c);$('choices').appendChild(b)});speak($('question').textContent)}
+function ask(){if(step>=questions.length){complete();return}locked=false;const c=questions[step];$('gameCount').textContent='TASE '+level+' · '+(step+1)+' / '+questions.length;$('question').textContent=c.type==='letter'?'Leia täht '+c.v+'!':'Leia number '+c.v+'!';$('feedback').textContent='Millist vastust otsime?';$('choices').innerHTML='';const alternatives=shuffle(questions.filter(x=>x.v!==c.v).map(x=>x.v)).slice(0,2);shuffle([c.v,...alternatives]).forEach(v=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>check(v,c);$('choices').appendChild(b)});speak($('question').textContent)}
 function check(value,c){if(locked)return;if(value!==c.v){$('feedback').textContent='Proovi veel! Otsi '+c.v+'.';speak('Proovi veel. Otsi '+c.v);return}locked=true;points++;$('score').textContent=points;$('feedback').textContent='ÕIGE! Väga tubli! 🎉';$('repairbar').children[step].classList.add('done');const parts=['wheels','lights','mirrors','bumper','roof','shine','smile'];if(parts[step])$(parts[step]).classList.add('fixed');if(step===0){$('smoke').style.display='none'}if(step===2){$('crack').style.display='none'}speak('Tubli! Auto sai jälle natuke tervemaks.');step++;setTimeout(ask,1050)}
-function complete(){show('finish');$('mainTitle').textContent='Seiklus sai läbi!';$('subTitle').textContent='Auto on terve ja sina oled meister!';$('congrats').textContent='Tubli, '+player+'!';$('finishText').textContent=player+', sa õppisid tähti ja numbreid ning parandasid auto täiesti terveks!';speak('Tubli töö, '+player+'! Sa oled väga tubli automeister!')}
+function complete(){show('finish');$('mainTitle').textContent='Tase '+level+' tehtud!';$('subTitle').textContent='Auto on terve ja sina oled meister!';$('congrats').textContent='Tubli, '+player+'!';$('finishText').textContent=player+', õppisid '+levelInfo(level)+' ja parandasid auto täiesti terveks!';const next=$('nextLevel');if(level<levelMax){next.classList.remove('hidden');next.textContent='JÄRGMINE TASE '+(level+1)+' 🔓'}else{next.classList.add('hidden');$('finishText').textContent+=' Kõik tasemed on läbitud!';}speak('Tubli töö, '+player+'! Tase '+level+' on tehtud!')}
+$('nextLevel').onclick=()=>{if(level<levelMax){level++;localStorage.setItem('automeisterLevel',String(level));loadLevel(level)}};
+$('replayLevel').onclick=()=>loadLevel(level);
 $('restart').onclick=()=>{show('welcome');$('mainTitle').textContent='Suur auto-seiklus!';$('subTitle').textContent='Õpime koos tähti ja numbreid';$('playerName').value=player};
 </script>
 </body></html>
