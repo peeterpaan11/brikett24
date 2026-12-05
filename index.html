@@ -1013,6 +1013,7 @@ async function checkout() {
             unitPrice: item.price,
             lineTotal: item.price * item.quantity
         })),
+        productsSummary: cart.map(item => item.quantity + " × " + item.name).join(", "),
         productTotal: getProductTotal(),
         address: selectedAddress.label,
         county: selectedAddress.county,
