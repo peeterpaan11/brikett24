@@ -56,6 +56,7 @@ h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,25
  .next{padding:18px 16px;font-size:12px}
 }
 .address-label{display:block;font-weight:700;margin:4px 0 8px}.address-input{display:block;width:100%;min-height:52px;padding:14px 15px;border-radius:6px;border:1px solid rgba(232,201,154,.3);background:#171b18;color:#fff;font-size:16px}.address-input::placeholder{color:rgba(255,255,255,.45)}#contactPanel .next{border:0;cursor:pointer;font-family:inherit}#contactPanel .next:disabled{opacity:.42;cursor:not-allowed}
+#confirmationArea{margin:18px 0 0}#confirmationArea .next{border:0;cursor:pointer;font-family:inherit}#confirmationArea .next:disabled{opacity:.45;cursor:not-allowed}#orderResult{margin-top:18px;padding:24px;background:#202720;border:1px solid rgba(232,201,154,.3);border-radius:12px;text-align:center}#orderResult h2{color:#e8c99a;margin:0 0 10px}#orderResult p{color:rgba(255,255,255,.78);margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -87,8 +88,19 @@ h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,25
  <div class="total"><span>Transport</span><strong><span id="deliveryPrice">0</span> €</strong></div>
 </section>
 
+<section class="panel" id="contactPanel">
+ <div class="panel-title"><span class="number">04</span><div><h2>Kontaktandmed</h2><p class="sub">Lisa andmed, et saaksime tellimuse kinnitada.</p></div></div>
+ <label class="address-label" for="customerName">Ees- ja perekonnanimi *</label>
+ <input class="address-input" id="customerName" type="text" placeholder="Sinu nimi" autocomplete="name" required>
+ <label class="address-label" for="customerPhone" style="margin-top:16px">Telefoninumber *</label>
+ <input class="address-input" id="customerPhone" type="tel" placeholder="+372 ..." autocomplete="tel" required>
+ <label class="address-label" for="customerEmail" style="margin-top:16px">E-posti aadress</label>
+ <input class="address-input" id="customerEmail" type="email" placeholder="nimi@näide.ee" autocomplete="email">
+ <p class="note">Tärniga (*) märgitud väljad on kohustuslikud.</p>
+ 
+</section>
 <section class="panel">
- <div class="panel-title"><span class="number">04</span><div><h2>Tellimuse kokkuvõte</h2><p class="sub">Kogu summa koos transpordi ja lisateenusega.</p></div></div>
+ <div class="panel-title"><span class="number">05</span><div><h2>Tellimuse kokkuvõte</h2><p class="sub">Kogu summa koos transpordi ja lisateenusega.</p></div></div>
  <div class="summary">
   <div class="total"><span>Tooted</span><strong><span id="summaryProducts">0</span> €</strong></div>
   <div class="total"><span>Ladustamine</span><strong><span id="summaryStorage">0</span> €</strong></div>
@@ -97,16 +109,9 @@ h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,25
  </div>
  <p class="note" id="totalNote">Vali tarneaadress, et näha lõplikku kogusummat.</p>
 </section>
-<section class="panel" id="contactPanel">
- <div class="panel-title"><span class="number">05</span><div><h2>Kontaktandmed</h2><p class="sub">Lisa andmed, et saaksime tellimuse kinnitada.</p></div></div>
- <label class="address-label" for="customerName">Ees- ja perekonnanimi *</label>
- <input class="address-input" id="customerName" type="text" placeholder="Sinu nimi" autocomplete="name" required>
- <label class="address-label" for="customerPhone" style="margin-top:16px">Telefoninumber *</label>
- <input class="address-input" id="customerPhone" type="tel" placeholder="+372 ..." autocomplete="tel" required>
- <label class="address-label" for="customerEmail" style="margin-top:16px">E-posti aadress</label>
- <input class="address-input" id="customerEmail" type="email" placeholder="nimi@näide.ee" autocomplete="email">
- <p class="note">Tärniga (*) märgitud väljad on kohustuslikud.</p>
- <button class="next" id="next" type="button" disabled><span>EDASI TELLIMUST KINNITAMA</span><span>→</span></button>
+<section id="confirmationArea">
+ <button class="next" id="next" type="button" disabled><span>KINNITA TELLIMUS</span><span>→</span></button>
+ <div id="orderResult" hidden></div>
 </section>
 <a class="back" href="tooted.html">← Tagasi tootevalikusse</a>
 </main>
@@ -213,9 +218,10 @@ addressInput.addEventListener("input",()=>{
  clearTimeout(searchTimer);selectedAddress=null;save();totals();
  const q=addressInput.value;searchTimer=setTimeout(()=>searchAddress(q),400);
 });
-nextButton.addEventListener("click",()=>{
+nextButton.addEventListener("click",async()=>{
  if(!cart.length){alert("Lisa kõigepealt tooted ostukorvi.");return;}
  if(!selectedAddress||typeof selectedAddress.deliveryPrice!=="number"){alert("Palun vali tarneaadress ja oota transpordi hinna arvutamist.");return;}
+ if(!selectedAddress.county){alert("Maakonda ei õnnestunud tuvastada. Vali täpsem aadress.");return;}
  const customerName=document.getElementById("customerName").value.trim();
  const customerPhone=document.getElementById("customerPhone").value.trim();
  const emailInput=document.getElementById("customerEmail");
@@ -223,8 +229,26 @@ nextButton.addEventListener("click",()=>{
  if(!customerName){alert("Palun sisesta ees- ja perekonnanimi.");document.getElementById("customerName").focus();return;}
  if(!customerPhone){alert("Palun sisesta telefoninumber.");document.getElementById("customerPhone").focus();return;}
  if(customerEmail&&!emailInput.checkValidity()){alert("Palun kontrolli e-posti aadressi.");emailInput.focus();return;}
- localStorage.setItem("b24_contact",JSON.stringify({customerName,customerPhone,customerEmail}));
- save();location.href="tellimine.html";
+ const productsTotal=cart.reduce((s,x)=>s+x.price*x.quantity,0);
+ const palletCount=cart.reduce((s,x)=>s+x.quantity,0);
+ const storageCost=storage.checked?palletCount*20:0;
+ const deliveryPrice=selectedAddress.deliveryPrice;
+ const payload={customerName,customerPhone,customerEmail,products:cart.map(x=>({name:x.name,quantity:x.quantity,unitPrice:x.price,lineTotal:x.price*x.quantity})),productsSummary:cart.map(x=>x.quantity+" × "+x.name).join(", "),productTotal:productsTotal,address:selectedAddress.label,county:selectedAddress.county,storage:storage.checked,palletCount,storagePrice:storageCost,routeDistanceKm:selectedAddress.routeDistanceKm,deliveryPrice,grandTotal:productsTotal+storageCost+deliveryPrice,orderDate:new Date().toISOString()};
+ nextButton.disabled=true;nextButton.querySelector("span").textContent="SAADAN TELLIMUST...";
+ try{
+  const endpoint=["https://hook.eu1.make.com/","z5mjl9gj9liegysc6w6ql9ktjij5ozj9"].join("");
+  const formData=new URLSearchParams();formData.append("order",JSON.stringify(payload));
+  await fetch(endpoint,{method:"POST",mode:"no-cors",body:formData});
+  localStorage.removeItem("b24_cart");localStorage.removeItem("b24_storage");localStorage.removeItem("b24_delivery_address");localStorage.removeItem("b24_contact");
+  cart=[];render();
+  const result=document.getElementById("orderResult");
+  result.hidden=false;result.innerHTML="<h2>Aitäh tellimuse eest!</h2><p>Sinu tellimus on edastatud. Võtame sinuga peagi ühendust.</p>";
+  result.setAttribute("role","status");result.scrollIntoView({behavior:"smooth",block:"center"});
+  nextButton.hidden=true;
+ }catch(error){
+  alert("Tellimuse saatmine ebaõnnestus. Palun proovi uuesti.");
+  nextButton.disabled=false;nextButton.querySelector("span").textContent="KINNITA TELLIMUS";
+ }
 });
 if(selectedAddress && typeof selectedAddress.deliveryPrice!=="number" && selectedAddress.latitude && selectedAddress.longitude){calculateDelivery(selectedAddress);}
 else if(selectedAddress){regionStatus.textContent="Tarneaadress: "+selectedAddress.label+" · "+selectedAddress.county+". Transpordi hind arvutatud.";}
