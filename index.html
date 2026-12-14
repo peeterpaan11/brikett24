@@ -1,71 +1,171 @@
 <!DOCTYPE html>
-<html lang="et"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171b18"><title>Brikett24 – Kvaliteetne brikett</title>
+<html lang="et">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b18">
+<title>Brikett24 – Kvaliteetne brikett</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;font-family:Arial,Helvetica,sans-serif}body{background:#171b18;color:#fff}
-.landing{position:relative;display:flex;align-items:center;min-height:100vh;min-height:100svh;width:100%;overflow:hidden;padding:clamp(28px,7vw,100px);isolation:isolate}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#171b18;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.site-nav{position:absolute;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px clamp(20px,5vw,70px);background:linear-gradient(180deg,rgba(10,14,11,.72),rgba(10,14,11,0))}
+.brand{color:#e8c99a;text-decoration:none;font-size:20px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px)}
+.nav-links a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.1em;transition:color .2s}
+.nav-links a:hover{color:#e8c99a}
+.nav-links .nav-cart{padding:11px 15px;border:1px solid rgba(232,201,154,.55);border-radius:4px;color:#e8c99a}
+.landing{position:relative;display:flex;align-items:center;min-height:100vh;min-height:100svh;width:100%;overflow:hidden;padding:clamp(100px,13vw,150px) clamp(24px,7vw,100px) 60px;isolation:isolate}
 .landing-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
 .landing-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,13,10,.78),rgba(8,13,10,.48) 55%,rgba(8,13,10,.12))}
-.landing-content{width:min(720px,100%)}.eyebrow{display:block;margin-bottom:22px;color:#f2d4a3;font-size:12px;font-weight:800;letter-spacing:.22em}
-h1{margin:0;color:#fff;font-size:clamp(42px,8vw,88px);line-height:1.02;letter-spacing:-.055em;font-weight:900}h1 em{font-style:normal;color:#f2d4a3}
-p{max-width:550px;margin:22px 0 30px;color:#fff;font-size:clamp(16px,2vw,20px);line-height:1.65}
-.cta{display:inline-flex;align-items:center;gap:28px;padding:16px 21px;background:#f2d4a3;color:#202720;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.1em}.cta:hover{background:#fff}.cta b{font-size:18px}
-@media(max-width:600px){.landing{padding:32px 23px;align-items:center}.landing-photo{object-position:center}.landing-shade{background:linear-gradient(0deg,rgba(8,13,10,.78),rgba(8,13,10,.30))}h1{font-size:clamp(40px,11vw,62px)}p{font-size:16px}.eyebrow{font-size:10px;letter-spacing:.17em}}
-
-/* Pehmem ja päriselt täisekraaniline mobiili avaleht */
-html,body{width:100%;height:100%;min-height:100%;margin:0;padding:0;overflow-x:hidden;background:#171b18}
-.landing{width:100%;height:100vh;height:100svh;height:100dvh;min-height:620px;min-height:100dvh;padding:clamp(28px,7vw,100px);align-items:center}
-.landing-photo{width:100%;height:100%;object-fit:cover;object-position:center center}
-.landing-shade{background:linear-gradient(90deg,rgba(13,17,14,.62),rgba(13,17,14,.27) 72%,rgba(13,17,14,.12))}
-.landing-content{max-width:680px}
-.eyebrow{font-size:11px;letter-spacing:.24em;color:#e8c99a;margin-bottom:24px}
-h1{font-size:clamp(42px,7.5vw,82px);font-weight:750;line-height:1.04;letter-spacing:-.045em}
-h1 em{color:#e8c99a}
-p{max-width:470px;margin:20px 0 28px;font-size:clamp(16px,1.8vw,19px);line-height:1.55;color:rgba(255,255,255,.92)}
-.cta{border-radius:4px;padding:17px 22px;gap:32px;background:#e8c99a;color:#29271f;font-size:11px;letter-spacing:.14em;box-shadow:0 8px 25px rgba(0,0,0,.15)}
-.cta:hover{background:#f3dfbd}
+.landing-content{width:min(720px,100%)}
+.eyebrow{display:block;margin-bottom:22px;color:#e8c99a;font-size:11px;font-weight:800;letter-spacing:.24em}
+h1{margin:0;color:#fff;font-size:clamp(42px,8vw,88px);line-height:1.02;letter-spacing:-.055em;font-weight:800}
+h1 em{font-style:normal;color:#e8c99a}
+.hero-copy{max-width:470px;margin:20px 0 28px;color:rgba(255,255,255,.92);font-size:clamp(16px,1.8vw,19px);line-height:1.55}
+.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-width:245px;padding:17px 20px;border-radius:4px;background:#e8c99a;color:#29271f;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.13em;box-shadow:0 8px 25px #0002;transition:background .2s,transform .2s}
+.cta:hover{background:#f5dfbd;transform:translateY(-2px)}
+.section{max-width:1200px;margin:0 auto;padding:86px clamp(20px,5vw,64px)}
+.section-kicker{display:block;color:#e8c99a;font-size:11px;font-weight:900;letter-spacing:.22em;margin-bottom:14px}
+.section h2{margin:0;color:#fff;font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.04em}
+.section h2 em{font-style:normal;color:#e8c99a}
+.section-intro{max-width:620px;color:rgba(255,255,255,.7);font-size:17px;line-height:1.6;margin:16px 0 32px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gallery-item{position:relative;display:block;width:100%;padding:0;overflow:hidden;border:1px solid rgba(232,201,154,.2);border-radius:9px;background:#202720;cursor:zoom-in;aspect-ratio:4/3}
+.gallery-item:nth-child(5n+2){grid-row:span 2;aspect-ratio:auto}
+.gallery-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.gallery-item:hover img{transform:scale(1.045)}
+.gallery-item:focus-visible{outline:2px solid #e8c99a;outline-offset:3px}
+.feedback-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:clamp(24px,4vw,44px);border:1px solid rgba(232,201,154,.24);border-radius:14px;background:#202720}
+.feedback-note{color:rgba(255,255,255,.72);font-size:17px;line-height:1.65;margin:15px 0 0}
+.feedback-action{display:flex;justify-content:flex-end}
+.feedback-action a{display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:17px 22px;background:#e8c99a;color:#202720;text-decoration:none;border-radius:5px;font-weight:900;font-size:11px;letter-spacing:.12em}
+.site-footer{border-top:1px solid rgba(232,201,154,.2);background:#121612;padding:42px clamp(20px,5vw,64px)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-brand{color:#e8c99a;font-size:22px;font-weight:900;letter-spacing:.04em}
+.footer-company{color:rgba(255,255,255,.7);font-size:13px;margin-top:8px}
+.footer-contact{display:flex;flex-direction:column;gap:10px}
+.footer-contact a{color:#fff;text-decoration:none;font-size:15px}
+.footer-contact a:hover{color:#e8c99a}
+.copyright{max-width:1200px;margin:30px auto 0;color:rgba(255,255,255,.42);font-size:11px}
+.lightbox{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.92)}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,94vw);max-height:86vh;object-fit:contain;border-radius:8px}
+.lightbox-close{position:absolute;top:18px;right:22px;width:46px;height:46px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:#202720;color:#fff;font-size:28px;cursor:pointer}
+@media(max-width:800px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feedback-wrap{grid-template-columns:1fr}.feedback-action{justify-content:flex-start}}
 @media(max-width:600px){
- .landing{height:100svh;height:100dvh;min-height:620px;padding:28px 24px;align-items:center}
- .landing-photo{object-fit:cover;object-position:center center;transform:scale(1.48)}
- .landing-shade{background:linear-gradient(0deg,rgba(10,14,11,.74),rgba(10,14,11,.23) 78%)}
- .landing-content{max-width:100%;transform:translateY(4px)}
- .eyebrow{font-size:10px;margin-bottom:19px}
- h1{font-size:clamp(43px,11.8vw,56px);line-height:1.04;letter-spacing:-.045em}
- p{font-size:16px;line-height:1.5;margin:17px 0 25px;max-width:330px}
- .cta{font-size:10px;padding:16px 18px;gap:25px}
-}
-
-
-/* Brikett24 avalehe lõplik mobiilivaade */
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;padding:0;overflow-x:hidden;background:#171b18}
-body{font-family:Arial,Helvetica,sans-serif}
-.landing{
- position:relative;display:flex;align-items:center;justify-content:flex-start;
- width:100%;height:100vh;height:100svh;height:100dvh;min-height:560px;
- margin:0;padding:clamp(28px,7vw,96px);overflow:hidden;isolation:isolate
-}
-.landing-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
-.landing-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,18,14,.62),rgba(13,18,14,.28) 68%,rgba(13,18,14,.12))}
-.landing-content{width:min(650px,100%);max-width:100%}
-.eyebrow{display:block;margin:0 0 20px;color:#e8c99a;font-size:11px;font-weight:800;letter-spacing:.22em}
-.landing h1{margin:0;color:#fff;font-size:clamp(44px,8vw,82px);font-weight:750;line-height:1.02;letter-spacing:-.05em}
-.landing h1 em{font-style:normal;color:#e8c99a}
-.landing p{max-width:440px;margin:20px 0 27px;color:rgba(255,255,255,.92);font-size:clamp(16px,1.8vw,19px);line-height:1.55}
-.landing .cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-width:245px;padding:17px 20px;border-radius:4px;background:#e8c99a;color:#29271f;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.13em;box-shadow:0 8px 25px #0002;transition:background .2s,transform .2s}
-.landing .cta:hover{background:#f5dfbd;transform:translateY(-2px)}
-@media(max-width:600px){
- .landing{height:100vh;height:100svh;height:100dvh;min-height:560px;padding:28px 24px;align-items:center}
+ .site-nav{padding:13px 15px;align-items:center;gap:10px;background:rgba(15,20,16,.82);backdrop-filter:blur(10px)}
+ .brand{font-size:16px}
+ .nav-links{gap:9px}
+ .nav-links a{font-size:9px;letter-spacing:.04em}
+ .nav-links .nav-cart{padding:8px 9px}
+ .landing{height:100svh;min-height:600px;padding:100px 24px 35px;align-items:center}
  .landing-photo{object-position:center center}
- .landing-shade{background:linear-gradient(0deg,rgba(11,16,12,.76),rgba(11,16,12,.34) 68%,rgba(11,16,12,.16))}
- .landing-content{transform:translateY(8px)}
- .eyebrow{font-size:10px;margin-bottom:17px}
- .landing h1{font-size:clamp(43px,11.8vw,58px);line-height:1.04}
- .landing p{font-size:16px;line-height:1.5;margin:16px 0 23px;max-width:330px}
- .landing .cta{min-width:225px;padding:16px 18px;font-size:10px}
+ .landing-shade{background:linear-gradient(0deg,rgba(10,14,11,.78),rgba(10,14,11,.28) 75%)}
+ h1{font-size:clamp(43px,11.8vw,58px);line-height:1.04}
+ .hero-copy{font-size:16px;line-height:1.5;margin:16px 0 23px;max-width:330px}
+ .cta{min-width:225px;padding:16px 18px;font-size:10px}
+ .section{padding:62px 18px}
+ .section-intro{font-size:15px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .gallery-item{border-radius:7px}
+ .feedback-wrap{padding:23px 19px}
+ .feedback-note{font-size:15px}
+ .feedback-action a{width:100%;justify-content:space-between}
+ .footer-inner{flex-direction:column}
+ .footer-contact a{font-size:14px}
 }
-
-</style></head><body><main class="landing">
-<img class="landing-photo" src="att.10SOhyVdO9G0uEujQHcOKWP_YOBD8iRhufy6dVbjefo.jpeg" alt="Brikett24 kaminaga kaanefoto"><div class="landing-shade"></div>
-<div class="landing-content"><span class="eyebrow">BRIKETT24</span><h1>Kvaliteetne brikett.<br><em>Soe kodu.</em></h1>
-<p>Hea kütteväärtus. Kiire transport. Kvaliteetne brikett mugavalt koju.</p>
-<a class="cta" href="tooted.html">TUTVU TOODETEGA <b>→</b></a></div></main></body></html>
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Peamenüü">
+ <a class="brand" href="index.html">BRIKETT24</a>
+ <div class="nav-links">
+  <a href="tooted.html">TOOTED</a>
+  <a href="#galerii">GALERII</a>
+  <a href="#tagasiside">TAGASISIDE</a>
+  <a class="nav-cart" href="ostukorv.html">OSTUKORV</a>
+ </div>
+</nav>
+<main>
+<section class="landing">
+ <img class="landing-photo" src="att.10SOhyVdO9G0uEujQHcOKWP_YOBD8iRhufy6dVbjefo.jpeg" alt="Brikett24 kaminaga kaanefoto">
+ <div class="landing-shade"></div>
+ <div class="landing-content">
+  <span class="eyebrow">BRIKETT24</span>
+  <h1>Kvaliteetne brikett.<br><em>Soe kodu.</em></h1>
+  <p class="hero-copy">Hea kütteväärtus. Kiire transport. Kvaliteetne brikett mugavalt koju.</p>
+  <a class="cta" href="tooted.html">TUTVU TOODETEGA <b>→</b></a>
+ </div>
+</section>
+<section class="section" id="galerii">
+ <span class="section-kicker">BRIKETT24 PILDID</span>
+ <h2>Meie <em>galerii.</em></h2>
+ <p class="section-intro">Valik meie toodetest ja kütmisega seotud piltidest. Pildi suuremalt vaatamiseks vajuta sellele.</p>
+ <div class="gallery-grid">
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 1"><img src="att.0tpqDhHpBWcb6fCjkHEWjQomVhnBE4cvo1HXq2BwITI.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 2"><img src="att.1sIG6ruepeHLRjCB7VBdlCoEcs1fntH0rWf3_LzNRjg.png" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 3"><img src="att.320eNbZxzXgGn4ThL7CCc-9LW9QwQVRl3KFyNfefXR4.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 4"><img src="att.DrTMwWrfH85tU7R1oR5YVwI5-lf4gMbC6WJAhKgZdx4.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 5"><img src="att.EkbWYksTuQN0l9gNdOK9xXiJKO91HdXavwgqWWwRw-g.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 6"><img src="att.GOJnNfR2fmSPvRJsVMPxrJ1DOzWqFQWYjzgSD7lGAR8.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 7"><img src="att.JJfX69ONvgdnx7pSaKfcnWYZcu0wIB6m97Q1G5GUByw.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 8"><img src="att.Kj82xEyrJsLELlTkZBPVZwGdthBqQYCQGm2cJNMgIYw.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 9"><img src="att.NlD6e3ZmO4O8UFa1mpsC2tFP8MIEAf1p2vT1L6o7ZmI.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 10"><img src="att.Q6jos8gKm7BW9cUR8h46XpkbUbRQa8jjvBiZUEFrFww.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 11"><img src="att.RrEo4JbUPqZv0WFmZZQ2Rj4lx_B1R7Yo8yiHKEgimp4.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 12"><img src="att.TOkcEoh7siHAzP6WxXEsgPuHlCEsz4YA5BEAYX5fr5o.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 13"><img src="att.TpBrosSKgGOjkn-ZWfbwKKTaJv5euaGkvlIKcaJnDCw.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 14"><img src="att.bQ34IM4Of6CA2Zy_7xQnXkBRnSljvwWbzo512WB2vnM.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 15"><img src="att.dC4zBpZiEWa6uBAlcfaciE0dhm8TmKmfVyJYUM07QDc.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 16"><img src="att.rtnPtmfQn517bX5gNHBUhotE9ArlWAZ3pVHYpToTceA.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 17"><img src="att.xv8_dWeokMl-1-Roz68kIdCGWq8GjbXIvx0qjUZUFMw.jpeg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 18"><img src="images/704b6d4b-89d3-490d-a35a-b68f1f54d943.png" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 19"><img src="images/9087512d-fc62-4d9a-94ab-99831848a51d.png" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 20"><img src="images/ChatGPT Image Dec 2, 2026, 02_13_44 AM.jpg" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 21"><img src="images/ChatGPT Image Dec 2, 2026, 02_13_46 AM.webp" alt="Brikett24 galerii pilt" loading="lazy"></button>
+  <button class="gallery-item" type="button" aria-label="Ava galerii pilt 22"><img src="images/chatgpt-image-may-24-2026-11_54_24-pm-high.webp" alt="Brikett24 galerii pilt" loading="lazy"></button>
+ </div>
+</section>
+<section class="section" id="tagasiside">
+ <span class="section-kicker">KLIENTIDE KOGEMUS</span>
+ <div class="feedback-wrap">
+  <div>
+   <span class="section-kicker">TAGASISIDE</span>
+   <h2>Teie arvamus <em>loeb.</em></h2>
+   <p class="feedback-note">Oleme tänulikud iga tagasiside eest. Kirjutage meile oma kogemusest Brikett24 toodete ja teenindusega.</p>
+  </div>
+  <div class="feedback-action"><a href="mailto:brikett24@gmail.com?subject=Brikett24%20tagasiside">SAADA TAGASISIDE <span aria-hidden="true">→</span></a></div>
+ </div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="footer-inner">
+  <div><div class="footer-brand">BRIKETT24</div><div class="footer-company">Estveod OÜ</div></div>
+  <div class="footer-contact">
+   <a href="tel:56281006">Telefon: 5628 1006</a>
+   <a href="mailto:brikett24@gmail.com">brikett24@gmail.com</a>
+  </div>
+ </div>
+ <div class="copyright">© Brikett24 · Estveod OÜ</div>
+</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerii pilt">
+ <button class="lightbox-close" type="button" aria-label="Sulge">×</button>
+ <img src="" alt="Suurendatud galerii pilt">
+</div>
+<script>
+const lightbox=document.getElementById("lightbox");
+const lightboxImage=lightbox.querySelector("img");
+document.querySelectorAll(".gallery-item").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const image=button.querySelector("img");
+  lightboxImage.src=image.src;lightboxImage.alt=image.alt;
+  lightbox.classList.add("open");document.body.style.overflow="hidden";
+ });
+});
+function closeLightbox(){lightbox.classList.remove("open");lightboxImage.src="";document.body.style.overflow="";}
+lightbox.querySelector(".lightbox-close").addEventListener("click",closeLightbox);
+lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLightbox();});
+</script>
+</body></html>
