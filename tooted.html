@@ -847,6 +847,108 @@ body.b24-storefront{margin:0!important;padding:0!important}
 }
 
 html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}body.b24-storefront{margin:0!important;padding:0!important}.store-shell,.store-main,body.b24-storefront main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}.products-page-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px clamp(18px,5vw,70px);background:#202a25;color:#f5f1e8;font-size:11px;font-weight:800;letter-spacing:.12em}.products-page-top a{color:#f2d4a3;text-decoration:none}@media(max-width:600px){.products-page-top{font-size:9px;padding:15px 16px}}
+
+/* Brikett24 tootelehe mobiili- ja töölauakujunduse lõplik korrastus */
+:root{--b24-ink:#222720;--b24-paper:#f7f5ef;--b24-accent:#d9bd91;--b24-green:#294637}
+html,body{margin:0!important;padding:0!important;width:100%;max-width:100%;overflow-x:hidden;background:#f7f5ef;color:var(--b24-ink)}
+main{display:block;width:100%;max-width:100%;margin:0 auto}
+.products-page-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px clamp(18px,5vw,72px);background:#202923;color:#f8f5ed;font-size:11px;letter-spacing:.15em}
+.products-page-top a{color:#e6c99c;text-decoration:none;font-weight:800}
+.product-browser{max-width:1200px;margin:0 auto;padding:58px 28px 72px}
+.browser-title{display:flex;justify-content:space-between;align-items:end;margin:0 0 30px}
+.browser-title .eyebrow{font-size:11px;letter-spacing:.18em;color:#887b68}
+.browser-title h2{margin:8px 0 0;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.045em;color:#252b25}
+.browser-title h2 span{color:#b48e5e}
+.browser-count{display:flex;align-items:center;gap:10px;color:#7a766c}
+.browser-count b{font-size:34px;color:#293d31}
+.browser-count small{font-size:10px;line-height:1.35;letter-spacing:.12em}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.shop-product{min-width:0;background:#fff;border:1px solid #e8e2d7;border-radius:12px;overflow:hidden;box-shadow:0 8px 26px rgba(40,38,30,.055);padding:0 0 20px;display:flex;flex-direction:column}
+.product-visual{position:relative;width:100%;aspect-ratio:4/3;background:#f0eee8;overflow:hidden;padding:14px}
+.product-visual img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.product-index{position:absolute;z-index:1;top:14px;left:15px;background:rgba(255,255,255,.88);padding:6px 8px;border-radius:3px;color:#57584f;font-size:10px;letter-spacing:.12em}
+.product-tag{position:absolute;bottom:13px;right:15px;color:#655b4c;font-size:10px;letter-spacing:.18em;font-weight:800}
+.product-meta{display:flex;justify-content:space-between;padding:18px 20px 0;color:#918878;font-size:10px;letter-spacing:.14em}
+.shop-product h3{margin:10px 20px 6px;font-size:22px;line-height:1.2;color:#272d27}
+.shop-product>p{margin:0 20px;color:#77766e;font-size:14px;line-height:1.55;flex:1}
+.product-action{display:flex;justify-content:space-between;align-items:center;margin:20px 20px 0;padding-top:15px;border-top:1px solid #eee9e0}
+.product-action strong{font-size:25px;color:#2c4737}
+.product-action small{font-size:15px}
+.product-action .add-button{width:48px;height:44px;padding:0;border:0;border-radius:5px;background:#294637;color:white;font-size:23px}
+.product-action .add-button:hover{background:#1b3327}
+.service-band{max-width:1200px;margin:0 auto;padding:54px 28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;background:#eae6dc}
+.service-big{font-size:clamp(30px,5vw,54px);line-height:1.04;font-weight:800;letter-spacing:-.05em;color:#29352c}
+.service-big em{font-style:normal;color:#a78356}
+.service-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-facts>div{border-left:1px solid #cfc7b8;padding-left:17px}
+.service-facts b{display:block;color:#a78356;font-size:12px;margin-bottom:14px}
+.service-facts span{font-weight:800;color:#30372f}
+.service-facts p{margin:7px 0 0;color:#77746b;font-size:13px;line-height:1.5}
+.photo-strip{max-width:1200px;margin:0 auto;padding:68px 28px}
+.photo-head .eyebrow{color:#887b68;font-size:10px;letter-spacing:.18em}
+.photo-head h2{margin:7px 0;font-size:clamp(30px,4vw,44px);color:#29332b}
+.photo-head p{margin:0 0 24px;color:#77746b;font-size:14px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.photo-grid figure{margin:0;background:#eeece5;border-radius:8px;overflow:hidden}
+.photo-grid img{display:block;width:100%;height:240px;object-fit:contain;padding:12px}
+.photo-grid figcaption{padding:0 14px 14px;color:#77746b;font-size:10px;letter-spacing:.14em}
+.checkout-area{background:#ece9e1;padding:65px 28px}
+.checkout-head,.checkout-grid{max-width:1144px;margin:0 auto}
+.checkout-head .eyebrow{color:#887b68;font-size:10px;letter-spacing:.18em}
+.checkout-head h2{font-size:clamp(34px,5vw,52px);line-height:1.05;color:#29332b;margin:8px 0 28px;letter-spacing:-.045em}
+.checkout-head h2 em{font-style:normal;color:#a78356}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.checkout-column{display:grid;gap:18px;align-content:start}
+.checkout-box{background:#fff;border:1px solid #e3ded4;border-radius:9px;padding:23px}
+.checkout-box h2{font-size:20px;color:#29332b;margin:0}
+.checkout-box p{font-size:14px;line-height:1.5;color:#77746b}
+.box-title{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.box-title>span{font-size:12px;color:#b18b5d;font-weight:800}
+.box-title p{margin:3px 0 0}
+.checkout-box input:not([type=checkbox]){width:100%;padding:13px;border:1px solid #dcd7cd;border-radius:5px;background:#fff;font-size:16px;margin:7px 0 14px}
+.storage-choice{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45}
+.total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eee9e0;padding-top:14px;margin-top:16px;font-size:14px;color:#69695f}
+.total b{color:#293d31}
+.grand-total{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid #e8e2d8;font-weight:800}
+.grand-total strong{font-size:25px;color:#294637}
+.checkout-button{width:100%;margin-top:16px;padding:15px;background:#294637;color:#fff;border:0;border-radius:5px;font-weight:800;letter-spacing:.08em}
+.customer-zone{max-width:1144px;margin:0 auto;padding:65px 28px}
+.customer-title .eyebrow{font-size:10px;color:#887b68;letter-spacing:.18em}
+.customer-title h2{font-size:clamp(32px,4vw,46px);line-height:1.05;color:#29332b;margin:8px 0 25px}
+.customer-title h2 em{font-style:normal;color:#a78356}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.review-card{background:#fff;border:1px solid #e5dfd4;border-radius:8px;padding:18px}
+.review-card p{color:#77746b;font-size:14px}
+.review-form{max-width:600px;margin-top:25px}
+.review-form label{display:block;margin:12px 0 5px;color:#4f514a}
+.review-form input,.review-form textarea,.review-form select{width:100%;padding:12px;border:1px solid #dcd7cd;border-radius:5px;background:#fff;font:inherit}
+.review-form button{margin-top:14px;padding:13px 20px;border:0;border-radius:5px;background:#294637;color:white;font-weight:800}
+@media(max-width:760px){
+ .products-page-top{padding:15px 16px;font-size:9px;letter-spacing:.1em}
+ .product-browser{padding:38px 16px 44px}
+ .browser-title{margin-bottom:20px}
+ .browser-title h2{font-size:35px}
+ .browser-count b{font-size:28px}
+ .product-grid{grid-template-columns:1fr;gap:16px}
+ .shop-product{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;padding:0 0 16px}
+ .product-visual{aspect-ratio:16/10;max-height:250px;padding:12px}
+ .shop-product h3{font-size:21px;margin:9px 16px 5px}
+ .product-meta{padding:14px 16px 0}
+ .shop-product>p{margin:0 16px;font-size:13px}
+ .product-action{margin:15px 16px 0;padding-top:12px}
+ .service-band{padding:38px 18px;grid-template-columns:1fr;gap:25px}
+ .service-facts{grid-template-columns:1fr;gap:18px}
+ .service-facts>div{padding-left:14px}
+ .photo-strip{padding:45px 16px}
+ .photo-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .photo-grid img{height:160px;padding:8px}
+ .checkout-area{padding:45px 16px}
+ .checkout-grid{grid-template-columns:1fr}
+ .checkout-box{padding:18px}
+ .customer-zone{padding:45px 16px}
+ .review-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body class="b24-storefront">
@@ -855,11 +957,11 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
 <div class="store-main"><header class="top-nav" id="top"><div class="mobile-brand">B24 <span>BRIKETT SUPPLY</span></div><div class="breadcrumb">PÕHILEHT <b>/</b> TOOTEVALIK</div><nav><a href="#meist">Meist</a><a href="#galerii">Tooted lähemalt</a><a href="#tagasiside">Kliendid</a></nav><a class="cart-pill" href="#ostukorv">OSTUKORV <span>↓</span></a></header>
 <main><div class="products-page-top"><a href="index.html">← TAGASI AVALEHELE</a><span>BRIKETT24 / TOOTEVALIK</span></div>
 <section class="product-browser" id="tooted"><div class="browser-title"><div><span class="eyebrow">VALI JA TELL I</span><h2>Tootevalik<span>.</span></h2></div><div class="browser-count"><b>03</b><small>TOODET<br>VALIKUS</small></div></div><div class="product-grid">
-<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 001</span><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_46%20AM.webp" alt="Hele brikett"><span class="product-tag">HELE</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>01 / 03</span></div><h3>Hele brikett</h3><p>Heledat tooni puidubrikett igapäevaseks kütmiseks. Lisa vajalik kogus ostukorvi.</p><div class="product-action"><strong>350 <small>€</small></strong><button class="add-button" onclick="addToCart('Hele brikett',350)">＋</button></div></article>
-<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 002</span><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_44%20AM.jpg" alt="Tume brikett"><span class="product-tag">TUME</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>02 / 03</span></div><h3>Tume brikett</h3><p>Tumedat tooni puidubrikett neile, kes eelistavad teistsuguse välimusega briketti.</p><div class="product-action"><strong>360 <small>€</small></strong><button class="add-button" onclick="addToCart('Tume brikett',360)">＋</button></div></article>
-<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 003</span><img src="images/9087512d-fc62-4d9a-94ab-99831848a51d.png" alt="Ümar brikett"><span class="product-tag">ÜMAR</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>03 / 03</span></div><h3>Ümar brikett</h3><p>Ümara kujuga puidubrikett meie valikus. Tutvu tootega ja vali kogus.</p><div class="product-action"><strong>220 <small>€</small></strong><button class="add-button" onclick="addToCart('Ümar brikett',220)">＋</button></div></article></div></section>
+<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 001</span><img src="att.1sIG6ruepeHLRjCB7VBdlCoEcs1fntH0rWf3_LzNRjg.png" alt="Hele brikett"><span class="product-tag">HELE</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>01 / 03</span></div><h3>Hele brikett</h3><p>Heledat tooni puidubrikett igapäevaseks kütmiseks. Lisa vajalik kogus ostukorvi.</p><div class="product-action"><strong>350 <small>€</small></strong><button class="add-button" onclick="addToCart('Hele brikett',350)">＋</button></div></article>
+<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 002</span><img src="att.0tpqDhHpBWcb6fCjkHEWjQomVhnBE4cvo1HXq2BwITI.jpeg" alt="Tume brikett"><span class="product-tag">TUME</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>02 / 03</span></div><h3>Tume brikett</h3><p>Tumedat tooni puidubrikett neile, kes eelistavad teistsuguse välimusega briketti.</p><div class="product-action"><strong>360 <small>€</small></strong><button class="add-button" onclick="addToCart('Tume brikett',360)">＋</button></div></article>
+<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 003</span><img src="att.NlD6e3ZmO4O8UFa1mpsC2tFP8MIEAf1p2vT1L6o7ZmI.jpeg" alt="Ümar brikett"><span class="product-tag">ÜMAR</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>03 / 03</span></div><h3>Ümar brikett</h3><p>Ümara kujuga puidubrikett meie valikus. Tutvu tootega ja vali kogus.</p><div class="product-action"><strong>220 <small>€</small></strong><button class="add-button" onclick="addToCart('Ümar brikett',220)">＋</button></div></article></div></section>
 <section class="service-band"><div class="service-big">OSTMINE<br><em>TEHTUD</em><br>LIHTSAKS.</div><div class="service-facts"><div><b>01</b><span>Vali toode</span><p>Lisa ostukorvi sobiv brikett ja kogus.</p></div><div><b>02</b><span>Sisesta aadress</span><p>Tarnehind arvutatakse aadressi alusel.</p></div><div><b>03</b><span>Vormista tellimus</span><p>Lisa kontaktandmed ja saada tellimus.</p></div></div></section>
-<section class="photo-strip" id="galerii"><div class="photo-head"><span class="eyebrow">MATERJAL / LÄHEMALT</span><h2>Tooted päriselt.</h2><p>Vaata meie briketivalikut lähemalt.</p></div><div class="photo-grid"><figure><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_46%20AM.webp" alt="Hele brikett"><figcaption>HELE / 001</figcaption></figure><figure><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_44%20AM.jpg" alt="Tume brikett"><figcaption>TUME / 002</figcaption></figure><figure><img src="images/9087512d-fc62-4d9a-94ab-99831848a51d.png" alt="Ümar brikett"><figcaption>ÜMAR / 003</figcaption></figure></div></section>
+<section class="photo-strip" id="galerii"><div class="photo-head"><span class="eyebrow">MATERJAL / LÄHEMALT</span><h2>Tooted päriselt.</h2><p>Vaata meie briketivalikut lähemalt.</p></div><div class="photo-grid"><figure><img src="att.1sIG6ruepeHLRjCB7VBdlCoEcs1fntH0rWf3_LzNRjg.png" alt="Hele brikett"><figcaption>HELE / 001</figcaption></figure><figure><img src="att.0tpqDhHpBWcb6fCjkHEWjQomVhnBE4cvo1HXq2BwITI.jpeg" alt="Tume brikett"><figcaption>TUME / 002</figcaption></figure><figure><img src="att.NlD6e3ZmO4O8UFa1mpsC2tFP8MIEAf1p2vT1L6o7ZmI.jpeg" alt="Ümar brikett"><figcaption>ÜMAR / 003</figcaption></figure></div></section>
 <section class="checkout-area" id="tellimine"><div class="checkout-head"><span class="eyebrow">TELLIMUSE VORMISTAMINE</span><h2>Viimane samm.<br><em>Sinu tellimus.</em></h2></div><div class="checkout-grid"><div class="checkout-column"><section class="checkout-box" id="ostukorv"><div class="box-title"><span>01</span><div><h2>Ostukorv</h2><p>Valitud tooted</p></div></div><div id="cartItems" aria-live="polite">Ostukorv on tühi.</div><div class="total">Toodete summa <b><span id="productTotal">0</span> €</b></div></section><section class="checkout-box"><div class="box-title"><span>02</span><div><h2>Ladustamine</h2><p>Soovi korral lisa teenus</p></div></div><label class="storage-choice"><input type="checkbox" id="storageCheckbox" style="width:auto;margin:0"> <span>Soovin briketi ladustamist (20 € ühe aluse kohta)</span></label><p class="info">Hind arvestatakse tellitud aluste koguse järgi.</p><div class="total">Ladustamine <b><span id="storagePrice">0</span> €</b></div></section></div><div class="checkout-column"><section class="checkout-box" id="tarne"><div class="box-title"><span>03</span><div><h2>Tarne</h2><p>Tarneaadressi järgi</p></div></div><label for="addressInput">Tarneaadress</label><input type="text" id="addressInput" placeholder="Näiteks Tartu, Riia tänav 10" autocomplete="off"><div id="regionStatus" class="info"></div><div id="suggestions" hidden></div><p id="deliveryInfo">Tarne hind arvutatakse aadressi valimisel.</p><div class="total">Tarne <b><span id="deliveryPrice">0</span> €</b></div><div class="grand-total"><span>KOKKU</span><strong><span id="grandTotal">0</span> €</strong></div></section><section class="checkout-box"><div class="box-title"><span>04</span><div><h2>Kontaktandmed</h2><p>Tellimuse kinnitamiseks</p></div></div><label for="customerName">Ees- ja perekonnanimi *</label><input type="text" id="customerName" placeholder="Sinu nimi" autocomplete="name" required><label for="customerPhone">Telefoninumber *</label><input type="tel" id="customerPhone" placeholder="+372 ..." autocomplete="tel" required><label for="customerEmail">E-posti aadress</label><input type="email" id="customerEmail" placeholder="nimi@näide.ee" autocomplete="email"><p class="info">Tärniga (*) märgitud väljad on kohustuslikud.</p><button class="checkout-button" onclick="checkout()">KINNITA TELLIMUS ↗</button><div id="orderResult" hidden></div><div id="cartNotice" class="cart-notice" hidden role="status" aria-live="polite"><div class="notice-card"><div class="notice-mark">✓</div><h2>Lisatud ostukorvi!</h2><p id="cartNoticeText"></p><button type="button" onclick="closeCartNotice()">Jätka ostmist</button></div></div></section></div></div></section>
 <section class="customer-zone" id="tagasiside"><div class="customer-title"><span class="eyebrow">KLIENDID / ARVAMUSED</span><h2>Hea kogemus<br><em>räägib ise.</em></h2></div><div class="customer-content"><div class="review-grid" id="reviewGrid"><article class="review-card"><strong>Kaarel</strong><p>Tarne oli väga kiire ja mugav.</p></article><article class="review-card"><strong>Mari</strong><p>Väga hea brikett. Eelmine oli küll natuke odavam, kuid selle kütteväärtus ei olnud nii hea.</p></article></div><button type="button" id="showMoreReviews" class="show-more-reviews" hidden onclick="toggleReviews()">Kuva rohkem</button><h3>Lisa oma tagasiside</h3><form class="review-form" id="reviewForm" onsubmit="submitReview(event)"><label for="reviewName">Nimi</label><input id="reviewName" type="text" placeholder="Sinu nimi" maxlength="60" required><label for="reviewRating">Hinnang</label><select id="reviewRating" required><option value="5">★★★★★ – Väga hea</option><option value="4">★★★★☆ – Hea</option><option value="3">★★★☆☆ – Keskmine</option><option value="2">★★☆☆☆ – Halb</option><option value="1">★☆☆☆☆ – Väga halb</option></select><label for="reviewText">Sinu tagasiside</label><textarea id="reviewText" rows="4" maxlength="600" placeholder="Kirjuta oma kogemus..." required></textarea><label for="reviewImage">Lisa soovi korral pilt</label><input id="reviewImage" type="file" accept="image/jpeg,image/png,image/webp"><p class="review-note">Pilt vähendatakse automaatselt, et see mahuks andmebaasi salvestusse. Vali JPG, PNG või WEBP.</p><button type="submit">Saada tagasiside</button><p id="reviewMessage" class="review-note" aria-live="polite">Sinu tagasiside salvestatakse ja on pärast lehe värskendamist kõigile nähtav.</p></form></div></section></main>
 <footer class="new-footer"><a href="#top">B24 / BRIKETT SUPPLY</a><p>Küttematerjal koju. Mugav tellimine ühest e-poest.</p><div><a href="#tooted">Tooted</a><a href="#ostukorv">Ostukorv</a><a href="#tagasiside">Tagasiside</a></div><small>© BRIKETT24</small></footer></div></div>
