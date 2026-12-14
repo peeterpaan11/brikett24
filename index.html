@@ -765,13 +765,58 @@ body{margin:0!important;padding:0!important;background:var(--b24-bg)!important;c
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 
+
+/* Brikett24 uus kaanepilt: esimesel avamisel ainult foto ja selge sõnum */
+html{scroll-behavior:smooth}
+body.b24-storefront{margin:0!important;padding:0!important}
+.top-ribbon,.side-rail,.top-nav{display:none!important}
+.store-shell{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+.store-main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.cover-hero{
+ position:relative;display:flex;align-items:center;justify-content:flex-start;
+ width:100%;min-height:100vh;min-height:100svh;overflow:hidden;
+ padding:clamp(34px,8vw,110px);background:#262a25;color:#fff;
+ isolation:isolate;
+}
+.cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.cover-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,19,15,.76) 0%,rgba(13,19,15,.45) 46%,rgba(13,19,15,.08) 100%)}
+.cover-content{width:min(650px,100%);position:relative;z-index:1}
+.cover-kicker{display:inline-block;margin-bottom:22px;color:#f2d4a3;font-size:12px;font-weight:800;letter-spacing:.22em}
+.cover-content h1{margin:0;color:#fff;font-size:clamp(54px,9vw,112px);line-height:.94;letter-spacing:-.065em;font-weight:900;text-align:left}
+.cover-content h1 em{font-style:normal;color:#f2d4a3}
+.cover-content p{max-width:470px;margin:25px 0 30px;color:#f4f1e9;font-size:clamp(16px,2vw,20px);line-height:1.6}
+.cover-cta{display:inline-flex;align-items:center;gap:35px;padding:16px 21px;background:#f2d4a3;color:#202720;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.1em;transition:background .2s ease}
+.cover-cta:hover{background:#fff}
+.cover-cta b{font-size:18px}
+.cover-scroll{position:absolute;right:clamp(24px,5vw,70px);bottom:34px;display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.2em}
+.cover-scroll span{display:block;width:34px;height:1px;background:#f2d4a3}
+@media(max-width:600px){
+ .cover-hero{min-height:100svh;padding:34px 23px 85px;align-items:center}
+ .cover-image{object-position:center}
+ .cover-shade{background:linear-gradient(0deg,rgba(13,19,15,.78),rgba(13,19,15,.36))}
+ .cover-content h1{font-size:clamp(54px,15vw,82px)}
+ .cover-content p{font-size:16px;max-width:340px}
+ .cover-kicker{font-size:10px;letter-spacing:.16em}
+ .cover-scroll{right:23px;bottom:25px}
+}
+
 </style>
 </head>
 <body class="b24-storefront">
 <div class="top-ribbon"><span>BRIKETT24 / KÜTTEKAUBAD</span><span>VALI TOODE · LISA KORVI · TELL I KOJU</span><span>ESTONIA <b>↗</b></span></div>
 <div class="store-shell"><aside class="side-rail"><a class="rail-logo" href="#top"><b>B24</b><span>BRIKETT<br>SUPPLY</span></a><div class="rail-label">AVASTA</div><nav class="rail-nav"><a class="active" href="#tooted"><i>01</i>Kõik tooted</a><a href="#tooted"><i>02</i>Hele brikett</a><a href="#tooted"><i>03</i>Tume brikett</a><a href="#tooted"><i>04</i>Ümar brikett</a></nav><div class="rail-bottom"><span class="rail-dot"></span><p>Küttematerjal<br>lihtsalt tellitav.</p><a href="#ostukorv">AVA OSTUKORV ↗</a></div></aside>
 <div class="store-main"><header class="top-nav" id="top"><div class="mobile-brand">B24 <span>BRIKETT SUPPLY</span></div><div class="breadcrumb">PÕHILEHT <b>/</b> TOOTEVALIK</div><nav><a href="#meist">Meist</a><a href="#galerii">Tooted lähemalt</a><a href="#tagasiside">Kliendid</a></nav><a class="cart-pill" href="#ostukorv">OSTUKORV <span>↓</span></a></header>
-<main><section class="shop-intro" id="meist"><div class="intro-overline"><span>01 — BRIKETT24 E-POOD</span><span>VALIK 2026</span></div><div class="intro-layout"><div><h1>Küte.<br><em>Ilma liigse jututa.</em></h1><p>Vali sobiv puidubrikett, lisa kogus ostukorvi ja vormista tellimus. Kõik vajalik ühest kohast.</p><a href="#tooted" class="intro-link">SIRVI TOOTEID <b>↘</b></a></div><div class="intro-visual"><div class="visual-stamp">B24<br><small>HEATING GOODS</small></div><img src="images/9087512d-fc62-4d9a-94ab-99831848a51d.png" alt="Brikett24 tootevalik"><span class="visual-caption">KÜTTEMATERJAL / TOOTEVALIK</span></div></div><div class="intro-footer"><span>3 TOODET</span><span>LIHTNE OSTUKORV</span><span>TRANSPORT ARVUTATAKSE AADRESSI JÄRGI</span></div></section>
+<main><section class="cover-hero" id="meist" aria-label="Brikett24 avaleht">
+  <img class="cover-image" src="att.10SOhyVdO9G0uEujQHcOKWP_YOBD8iRhufy6dVbjefo.jpeg" alt="Brikett24 kaanefoto">
+  <div class="cover-shade"></div>
+  <div class="cover-content">
+    <span class="cover-kicker">BRIKETT24 · KÜTTEMATERJAL</span>
+    <h1>Kvaliteetne<br><em>brikett.</em></h1>
+    <p>Hea küte algab õigetest valikutest. Tutvu meie toodetega ja telli mugavalt otse e-poest.</p>
+    <a href="#tooted" class="cover-cta">VAATA TOOTEID <b>↓</b></a>
+  </div>
+  <a class="cover-scroll" href="#tooted"><span></span> KERI EDASI</a>
+</section>
 <section class="product-browser" id="tooted"><div class="browser-title"><div><span class="eyebrow">VALI JA TELL I</span><h2>Tootevalik<span>.</span></h2></div><div class="browser-count"><b>03</b><small>TOODET<br>VALIKUS</small></div></div><div class="product-grid">
 <article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 001</span><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_46%20AM.webp" alt="Hele brikett"><span class="product-tag">HELE</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>01 / 03</span></div><h3>Hele brikett</h3><p>Heledat tooni puidubrikett igapäevaseks kütmiseks. Lisa vajalik kogus ostukorvi.</p><div class="product-action"><strong>350 <small>€</small></strong><button class="add-button" onclick="addToCart('Hele brikett',350)">＋</button></div></article>
 <article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 002</span><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_44%20AM.jpg" alt="Tume brikett"><span class="product-tag">TUME</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>02 / 03</span></div><h3>Tume brikett</h3><p>Tumedat tooni puidubrikett neile, kes eelistavad teistsuguse välimusega briketti.</p><div class="product-action"><strong>360 <small>€</small></strong><button class="add-button" onclick="addToCart('Tume brikett',360)">＋</button></div></article>
