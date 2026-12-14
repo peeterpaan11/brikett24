@@ -1263,6 +1263,15 @@ let selectedAddress = JSON.parse(localStorage.getItem("b24_delivery_address") ||
 let searchTimer;
 let cartNoticeTimer;
 
+const savedContact = JSON.parse(localStorage.getItem("b24_contact") || "null");
+if (savedContact) {
+  const nameField = document.getElementById("customerName");
+  const phoneField = document.getElementById("customerPhone");
+  const emailField = document.getElementById("customerEmail");
+  if (nameField) nameField.value = savedContact.customerName || "";
+  if (phoneField) phoneField.value = savedContact.customerPhone || "";
+  if (emailField) emailField.value = savedContact.customerEmail || "";
+}
 const addressInput = document.getElementById("addressInput");
 const suggestions = document.getElementById("suggestions");
 const regionStatus = document.getElementById("regionStatus");
