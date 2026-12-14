@@ -800,6 +800,52 @@ body.b24-storefront{margin:0!important;padding:0!important}
  .cover-scroll{right:23px;bottom:25px}
 }
 
+
+/* Avaleht: täislaiuses kaminapilt, lühike tutvustus ja üks tegevusnupp */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+body.b24-storefront{margin:0!important;padding:0!important}
+.store-shell,.store-main,body.b24-storefront main{
+ display:block!important;width:100%!important;max-width:none!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+}
+.cover-hero{
+ position:relative!important;display:flex!important;align-items:center!important;
+ justify-content:flex-start!important;width:100vw!important;max-width:100vw!important;
+ min-width:100vw!important;min-height:100vh!important;min-height:100svh!important;
+ margin:0!important;padding:clamp(28px,7vw,100px)!important;
+ box-sizing:border-box!important;overflow:hidden!important;background:#20251f!important;
+ isolation:isolate!important;
+}
+.cover-image{position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:cover!important;object-position:center center!important;z-index:-2!important}
+.cover-shade{position:absolute!important;inset:0!important;z-index:-1!important;
+ background:linear-gradient(90deg,rgba(10,15,12,.78),rgba(10,15,12,.48) 52%,rgba(10,15,12,.12))!important}
+.cover-content{position:relative!important;z-index:1!important;width:min(720px,100%)!important;max-width:100%!important}
+.cover-kicker{display:block!important;margin:0 0 22px!important;color:#f2d4a3!important;
+ font-size:12px!important;font-weight:800!important;letter-spacing:.22em!important}
+.cover-content h1{margin:0!important;color:#fff!important;text-align:left!important;
+ font-size:clamp(42px,8vw,88px)!important;line-height:1.02!important;
+ letter-spacing:-.055em!important;font-weight:900!important}
+.cover-content h1 em{font-style:normal!important;color:#f2d4a3!important}
+.cover-content p{max-width:550px!important;margin:22px 0 30px!important;
+ color:#fff!important;font-size:clamp(16px,2vw,20px)!important;line-height:1.65!important}
+.cover-cta{display:inline-flex!important;align-items:center!important;gap:28px!important;
+ padding:16px 21px!important;background:#f2d4a3!important;color:#202720!important;
+ text-decoration:none!important;font-size:12px!important;font-weight:900!important;letter-spacing:.1em!important}
+.cover-cta b{font-size:18px!important}
+.cover-cta:hover{background:#fff!important}
+/* Esimene ekraan on ainult kaanefoto, tutvustus ja nupp. Tooted algavad allpool. */
+@media(max-width:600px){
+ .cover-hero{width:100vw!important;min-width:100vw!important;min-height:100svh!important;
+  padding:32px 23px 48px!important;align-items:center!important}
+ .cover-image{object-position:center center!important}
+ .cover-shade{background:linear-gradient(0deg,rgba(10,15,12,.78),rgba(10,15,12,.3))!important}
+ .cover-content h1{font-size:clamp(40px,11vw,62px)!important}
+ .cover-content p{font-size:16px!important;max-width:100%!important}
+ .cover-kicker{font-size:10px!important;letter-spacing:.17em!important}
+}
+
 </style>
 </head>
 <body class="b24-storefront">
@@ -807,15 +853,14 @@ body.b24-storefront{margin:0!important;padding:0!important}
 <div class="store-shell"><aside class="side-rail"><a class="rail-logo" href="#top"><b>B24</b><span>BRIKETT<br>SUPPLY</span></a><div class="rail-label">AVASTA</div><nav class="rail-nav"><a class="active" href="#tooted"><i>01</i>Kõik tooted</a><a href="#tooted"><i>02</i>Hele brikett</a><a href="#tooted"><i>03</i>Tume brikett</a><a href="#tooted"><i>04</i>Ümar brikett</a></nav><div class="rail-bottom"><span class="rail-dot"></span><p>Küttematerjal<br>lihtsalt tellitav.</p><a href="#ostukorv">AVA OSTUKORV ↗</a></div></aside>
 <div class="store-main"><header class="top-nav" id="top"><div class="mobile-brand">B24 <span>BRIKETT SUPPLY</span></div><div class="breadcrumb">PÕHILEHT <b>/</b> TOOTEVALIK</div><nav><a href="#meist">Meist</a><a href="#galerii">Tooted lähemalt</a><a href="#tagasiside">Kliendid</a></nav><a class="cart-pill" href="#ostukorv">OSTUKORV <span>↓</span></a></header>
 <main><section class="cover-hero" id="meist" aria-label="Brikett24 avaleht">
-  <img class="cover-image" src="att.10SOhyVdO9G0uEujQHcOKWP_YOBD8iRhufy6dVbjefo.jpeg" alt="Brikett24 kaanefoto">
+  <img class="cover-image" src="att.10SOhyVdO9G0uEujQHcOKWP_YOBD8iRhufy6dVbjefo.jpeg" alt="Brikett24 kaminaga kaanefoto">
   <div class="cover-shade"></div>
   <div class="cover-content">
-    <span class="cover-kicker">BRIKETT24 · KÜTTEMATERJAL</span>
-    <h1>Kvaliteetne<br><em>brikett.</em></h1>
-    <p>Hea küte algab õigetest valikutest. Tutvu meie toodetega ja telli mugavalt otse e-poest.</p>
-    <a href="#tooted" class="cover-cta">VAATA TOOTEID <b>↓</b></a>
+    <span class="cover-kicker">BRIKETT24</span>
+    <h1>Kvaliteetne brikett<br><em>mugavalt koju.</em></h1>
+    <p>Hea kütteväärtusega brikett ja kiire transport. Brikett24 aitab sul valida sobiva küttematerjali ning toob selle mugavalt kohale.</p>
+    <a href="#tooted" class="cover-cta">TUTVU TOODETEGA <b>↓</b></a>
   </div>
-  <a class="cover-scroll" href="#tooted"><span></span> KERI EDASI</a>
 </section>
 <section class="product-browser" id="tooted"><div class="browser-title"><div><span class="eyebrow">VALI JA TELL I</span><h2>Tootevalik<span>.</span></h2></div><div class="browser-count"><b>03</b><small>TOODET<br>VALIKUS</small></div></div><div class="product-grid">
 <article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 001</span><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_46%20AM.webp" alt="Hele brikett"><span class="product-tag">HELE</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>01 / 03</span></div><h3>Hele brikett</h3><p>Heledat tooni puidubrikett igapäevaseks kütmiseks. Lisa vajalik kogus ostukorvi.</p><div class="product-action"><strong>350 <small>€</small></strong><button class="add-button" onclick="addToCart('Hele brikett',350)">＋</button></div></article>
