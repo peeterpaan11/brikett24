@@ -216,6 +216,14 @@ addressInput.addEventListener("input",()=>{
 nextButton.addEventListener("click",()=>{
  if(!cart.length){alert("Lisa kõigepealt tooted ostukorvi.");return;}
  if(!selectedAddress||typeof selectedAddress.deliveryPrice!=="number"){alert("Palun vali tarneaadress ja oota transpordi hinna arvutamist.");return;}
+ const customerName=document.getElementById("customerName").value.trim();
+ const customerPhone=document.getElementById("customerPhone").value.trim();
+ const emailInput=document.getElementById("customerEmail");
+ const customerEmail=emailInput.value.trim();
+ if(!customerName){alert("Palun sisesta ees- ja perekonnanimi.");document.getElementById("customerName").focus();return;}
+ if(!customerPhone){alert("Palun sisesta telefoninumber.");document.getElementById("customerPhone").focus();return;}
+ if(customerEmail&&!emailInput.checkValidity()){alert("Palun kontrolli e-posti aadressi.");emailInput.focus();return;}
+ localStorage.setItem("b24_contact",JSON.stringify({customerName,customerPhone,customerEmail}));
  save();location.href="tellimine.html";
 });
 if(selectedAddress && typeof selectedAddress.deliveryPrice!=="number" && selectedAddress.latitude && selectedAddress.longitude){calculateDelivery(selectedAddress);}
