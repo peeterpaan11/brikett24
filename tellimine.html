@@ -1259,13 +1259,15 @@ const products = [
 
 let cart = JSON.parse(localStorage.getItem("b24_cart") || "[]");
 
-let selectedAddress = null;
+let selectedAddress = JSON.parse(localStorage.getItem("b24_delivery_address") || "null");
 let searchTimer;
 let cartNoticeTimer;
 
 const addressInput = document.getElementById("addressInput");
 const suggestions = document.getElementById("suggestions");
 const regionStatus = document.getElementById("regionStatus");
+if (selectedAddress && selectedAddress.label && addressInput) addressInput.value = selectedAddress.label;
+if (selectedAddress && selectedAddress.county && regionStatus) regionStatus.textContent = "Maakond: " + selectedAddress.county + ". Transpordi hind arvutati ostukorvis.";
 const storageCheckbox = document.getElementById("storageCheckbox");
 if (storageCheckbox) storageCheckbox.checked = localStorage.getItem("b24_storage") === "true";
 const storageSummary = document.getElementById("storageSummary");
@@ -1680,6 +1682,7 @@ async function searchAddress(query) {
                     longitude: feature.geometry.coordinates[0],
                     routeDistanceKm: null
                 };
+                localStorage.setItem("b24_delivery_address", JSON.stringify(selectedAddress));
 
                 suggestions.hidden = true;
 
@@ -1737,6 +1740,7 @@ if (addressInput) addressInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
 
     selectedAddress = null;
+    localStorage.removeItem("b24_delivery_address");
 
     updateTotals();
 
