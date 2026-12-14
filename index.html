@@ -34,6 +34,36 @@ p{max-width:470px;margin:20px 0 28px;font-size:clamp(16px,1.8vw,19px);line-heigh
  .cta{font-size:10px;padding:16px 18px;gap:25px}
 }
 
+
+/* Brikett24 avalehe lõplik mobiilivaade */
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;padding:0;overflow-x:hidden;background:#171b18}
+body{font-family:Arial,Helvetica,sans-serif}
+.landing{
+ position:relative;display:flex;align-items:center;justify-content:flex-start;
+ width:100%;height:100vh;height:100svh;height:100dvh;min-height:560px;
+ margin:0;padding:clamp(28px,7vw,96px);overflow:hidden;isolation:isolate
+}
+.landing-photo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
+.landing-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,18,14,.62),rgba(13,18,14,.28) 68%,rgba(13,18,14,.12))}
+.landing-content{width:min(650px,100%);max-width:100%}
+.eyebrow{display:block;margin:0 0 20px;color:#e8c99a;font-size:11px;font-weight:800;letter-spacing:.22em}
+.landing h1{margin:0;color:#fff;font-size:clamp(44px,8vw,82px);font-weight:750;line-height:1.02;letter-spacing:-.05em}
+.landing h1 em{font-style:normal;color:#e8c99a}
+.landing p{max-width:440px;margin:20px 0 27px;color:rgba(255,255,255,.92);font-size:clamp(16px,1.8vw,19px);line-height:1.55}
+.landing .cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-width:245px;padding:17px 20px;border-radius:4px;background:#e8c99a;color:#29271f;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.13em;box-shadow:0 8px 25px #0002;transition:background .2s,transform .2s}
+.landing .cta:hover{background:#f5dfbd;transform:translateY(-2px)}
+@media(max-width:600px){
+ .landing{height:100vh;height:100svh;height:100dvh;min-height:560px;padding:28px 24px;align-items:center}
+ .landing-photo{object-position:center center}
+ .landing-shade{background:linear-gradient(0deg,rgba(11,16,12,.76),rgba(11,16,12,.34) 68%,rgba(11,16,12,.16))}
+ .landing-content{transform:translateY(8px)}
+ .eyebrow{font-size:10px;margin-bottom:17px}
+ .landing h1{font-size:clamp(43px,11.8vw,58px);line-height:1.04}
+ .landing p{font-size:16px;line-height:1.5;margin:16px 0 23px;max-width:330px}
+ .landing .cta{min-width:225px;padding:16px 18px;font-size:10px}
+}
+
 </style></head><body><main class="landing">
 <img class="landing-photo" src="att.10SOhyVdO9G0uEujQHcOKWP_YOBD8iRhufy6dVbjefo.jpeg" alt="Brikett24 kaminaga kaanefoto"><div class="landing-shade"></div>
 <div class="landing-content"><span class="eyebrow">BRIKETT24</span><h1>Kvaliteetne brikett.<br><em>Soe kodu.</em></h1>
