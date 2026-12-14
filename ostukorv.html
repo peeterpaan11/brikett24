@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brikett24 – Ostukorv</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#171b18;color:#fff;font-family:Arial,Helvetica,sans-serif}
+a{color:#e8c99a;text-decoration:none}
+.header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,76px);border-bottom:1px solid rgba(232,201,154,.22)}
+.header a{font-weight:800}.header span{font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.68)}
+main{max-width:980px;margin:0 auto;padding:52px 22px 70px}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:#e8c99a;font-weight:800}
+h1{font-size:clamp(38px,7vw,62px);line-height:1.04;letter-spacing:-.04em;margin:14px 0 10px}
+h1 em{font-style:normal;color:#e8c99a}
+.intro{color:rgba(255,255,255,.72);margin:0 0 28px;line-height:1.6}
+.panel{background:#202720;border:1px solid rgba(232,201,154,.22);border-radius:8px;padding:24px;margin:16px 0;box-shadow:0 8px 26px #0003}
+.panel-title{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.number{color:#e8c99a;font-weight:900;font-size:13px}
+h2{font-size:24px;margin:0;color:#fff}.sub{color:rgba(255,255,255,.62);font-size:13px;margin:4px 0 0}
+.empty{padding:10px 0;color:rgba(255,255,255,.72)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid rgba(232,201,154,.18)}
+.item-name{font-weight:700}.item-price{color:#e8c99a;font-weight:800;white-space:nowrap}
+.controls{display:flex;align-items:center;gap:7px}.controls button{border:0;border-radius:4px;padding:8px 11px;background:#343d35;color:#fff;font-size:16px}.controls .remove{font-size:12px}
+.total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(232,201,154,.2);padding-top:17px;margin-top:18px;font-weight:800}
+.total strong{color:#e8c99a}
+.storage{display:flex;align-items:flex-start;gap:13px;padding:16px;background:#252d26;border:1px solid rgba(232,201,154,.2);border-radius:5px;line-height:1.5}
+.storage input{width:20px;height:20px;accent-color:#e8c99a;margin:2px 0 0}
+.note{font-size:13px;color:rgba(255,255,255,.65);margin:12px 0 0}
+.next{display:flex;justify-content:center;align-items:center;gap:22px;width:100%;margin-top:20px;padding:17px 20px;background:#e8c99a;color:#202720;font-size:12px;font-weight:900;letter-spacing:.14em;border-radius:4px}
+.next:hover{background:#f3dfbd}
+.next span{font-size:18px}
+.back{display:inline-block;margin-top:18px;font-size:13px;color:#e8c99a}
+[hidden]{display:none!important}
+@media(max-width:600px){main{padding:35px 16px 48px}.panel{padding:18px}.header{padding:15px 16px}.header span{font-size:9px}.item{align-items:flex-start;flex-wrap:wrap}.controls{margin-left:auto}}
+</style>
+</head>
+<body>
+<header class="header"><a href="tooted.html">← BRIKETT24</a><span>02 / OSTUKORV</span></header>
+<main>
+<span class="eyebrow">SINU VALITUD TOOTED</span>
+<h1>Ostukorv<em>.</em></h1>
+<p class="intro">Vaata valitud tooted üle, muuda koguseid ja lisa soovi korral ladustamisteenus.</p>
+<section class="panel">
+<div class="panel-title"><span class="number">01</span><div><h2>Valitud tooted</h2><p class="sub">Muuda koguseid või eemalda toode.</p></div></div>
+<div id="items" aria-live="polite"></div>
+<div class="total"><span>Toodete summa</span><strong><span id="productTotal">0</span> €</strong></div>
+</section>
+<section class="panel">
+<div class="panel-title"><span class="number">02</span><div><h2>Ladustamine</h2><p class="sub">Soovi korral lisa teenus.</p></div></div>
+<label class="storage"><input type="checkbox" id="storage"><span>Soovin briketi ladustamist – <b>20 € ühe aluse kohta</b></span></label>
+<p class="note">Ladustamise hind arvestatakse tellitud aluste koguse järgi.</p>
+<div class="total"><span>Ladustamine</span><strong><span id="storageTotal">0</span> €</strong></div>
+</section>
+<a class="next" id="next" href="tellimine.html">EDASI TARNEANDMETE JUURDE <span>→</span></a>
+<a class="back" href="tooted.html">← Tagasi tootevalikusse</a>
+</main>
+<script>
+let cart=JSON.parse(localStorage.getItem("b24_cart")||"[]");
+const storage=document.getElementById("storage");
+storage.checked=localStorage.getItem("b24_storage")==="true";
+function save(){localStorage.setItem("b24_cart",JSON.stringify(cart));localStorage.setItem("b24_storage",String(storage.checked));}
+function totals(){
+ const products=cart.reduce((s,x)=>s+x.price*x.quantity,0);
+ const pallets=cart.reduce((s,x)=>s+x.quantity,0);
+ document.getElementById("productTotal").textContent=products;
+ document.getElementById("storageTotal").textContent=storage.checked?pallets*20:0;
+ document.getElementById("next").style.opacity=cart.length?"1":".45";
+ document.getElementById("next").style.pointerEvents=cart.length?"auto":"none";
+}
+function render(){
+ const root=document.getElementById("items");root.innerHTML="";
+ if(!cart.length){root.innerHTML='<p class="empty">Ostukorv on tühi. Mine tootevalikusse ja lisa sobivad tooted.</p>';}
+ cart.forEach((item,i)=>{
+  const row=document.createElement("div");row.className="item";
+  const name=document.createElement("span");name.className="item-name";name.textContent=item.name;
+  const price=document.createElement("span");price.className="item-price";price.textContent=(item.price*item.quantity)+" €";
+  const controls=document.createElement("div");controls.className="controls";
+  const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>change(i,-1);
+  const qty=document.createElement("span");qty.textContent=item.quantity;
+  const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>change(i,1);
+  const remove=document.createElement("button");remove.className="remove";remove.textContent="Eemalda";remove.onclick=()=>{cart.splice(i,1);save();render();};
+  controls.append(minus,qty,plus,remove);row.append(name,price,controls);root.appendChild(row);
+ });
+ totals();
+}
+function change(i,n){cart[i].quantity+=n;if(cart[i].quantity<1)cart.splice(i,1);save();render();}
+storage.addEventListener("change",()=>{save();totals();});
+document.getElementById("next").addEventListener("click",e=>{if(!cart.length){e.preventDefault();alert("Ostukorv on tühi. Lisa kõigepealt tooted.");return;}save();});
+render();
+</script>
+</body></html>
