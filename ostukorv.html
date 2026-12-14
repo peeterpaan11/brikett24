@@ -55,6 +55,7 @@ h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,25
  .storage{font-size:15px;padding:15px}
  .next{padding:18px 16px;font-size:12px}
 }
+.address-label{display:block;font-weight:700;margin:4px 0 8px}.address-input{display:block;width:100%;min-height:52px;padding:14px 15px;border-radius:6px;border:1px solid rgba(232,201,154,.3);background:#171b18;color:#fff;font-size:16px}.address-input::placeholder{color:rgba(255,255,255,.45)}#contactPanel .next{border:0;cursor:pointer;font-family:inherit}#contactPanel .next:disabled{opacity:.42;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -96,8 +97,17 @@ h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,25
  </div>
  <p class="note" id="totalNote">Vali tarneaadress, et näha lõplikku kogusummat.</p>
 </section>
-
-<button class="next" id="next" type="button" disabled><span>EDASI KONTAKTANDMETE JUURDE</span><span>→</span></button>
+<section class="panel" id="contactPanel">
+ <div class="panel-title"><span class="number">05</span><div><h2>Kontaktandmed</h2><p class="sub">Lisa andmed, et saaksime tellimuse kinnitada.</p></div></div>
+ <label class="address-label" for="customerName">Ees- ja perekonnanimi *</label>
+ <input class="address-input" id="customerName" type="text" placeholder="Sinu nimi" autocomplete="name" required>
+ <label class="address-label" for="customerPhone" style="margin-top:16px">Telefoninumber *</label>
+ <input class="address-input" id="customerPhone" type="tel" placeholder="+372 ..." autocomplete="tel" required>
+ <label class="address-label" for="customerEmail" style="margin-top:16px">E-posti aadress</label>
+ <input class="address-input" id="customerEmail" type="email" placeholder="nimi@näide.ee" autocomplete="email">
+ <p class="note">Tärniga (*) märgitud väljad on kohustuslikud.</p>
+ <button class="next" id="next" type="button" disabled><span>EDASI TELLIMUST KINNITAMA</span><span>→</span></button>
+</section>
 <a class="back" href="tooted.html">← Tagasi tootevalikusse</a>
 </main>
 <script>
