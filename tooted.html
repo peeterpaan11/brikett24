@@ -1106,30 +1106,53 @@ body.b24-storefront .new-footer a{color:#e8c99a!important;text-decoration:none!i
  .back-to-cart{width:100%;padding:15px 18px}
 }
 
+
+/* Ühtne tellimisvoog: kreemikas taust, metsaroheline ja kuldsed detailid */
+:root{--forest:#17251d;--forest2:#263b2d;--cream:#f4f0e7;--paper:#fffdf8;--gold:#e0b66f;--ink:#252a24;--muted:#697168;--line:#e4ded2}
+html,body{background:var(--cream)!important;color:var(--ink)!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+body.b24-storefront{margin:0!important;padding:0!important}
+.order-page-header{background:#fff;padding:18px clamp(18px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line)}
+.order-page-header a{color:var(--forest);font-weight:850;text-decoration:none}
+.order-page-header span{color:var(--muted);font-size:11px;letter-spacing:.14em;font-weight:800}
+.order-page{max-width:1120px;margin:0 auto;padding:54px 24px 70px}
+.order-page h1{font:500 clamp(36px,5vw,54px)/1.05 Georgia,serif;color:var(--forest);margin:10px 0 12px}
+.order-page h1 em{font-style:normal;color:#a78356}
+.order-page .eyebrow{font-size:10px;letter-spacing:.18em;font-weight:900;color:#a78356}
+.order-page .intro{color:var(--muted);margin:0 0 28px}
+.order-page .checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.order-page .checkout-column{display:grid;gap:16px;align-content:start}
+.order-page .checkout-box{padding:24px!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:0 5px 18px #17251d08!important}
+.order-page .box-title{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.order-page .box-title>span{display:grid;place-items:center;width:36px;height:36px;background:#f0e9dc;color:#9a7541;font-weight:900}
+.order-page .box-title h2{margin:0!important;color:var(--forest)!important;font:600 21px Georgia,serif!important}
+.order-page .box-title p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.order-page .checkout-box label{display:block;color:#343b35;font-size:13px;font-weight:800;margin:14px 0 6px}
+.order-page .checkout-box input:not([type=checkbox]){width:100%;padding:13px!important;border:1px solid #d8d5cc!important;border-radius:4px!important;background:#fff!important;color:var(--ink)!important}
+.order-page .checkout-box .info,.order-page #deliveryInfo{color:var(--muted)!important;font-size:12px}
+.order-page .total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;color:#596258;font-size:14px}
+.order-page .total b{color:var(--forest)}
+.order-page .grand-total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:17px;background:var(--forest);color:#fff;font-size:11px;font-weight:900;letter-spacing:.13em}
+.order-page .grand-total strong{font-size:25px;color:var(--gold);letter-spacing:0}
+.order-page .checkout-button{width:100%;margin-top:16px;padding:16px;background:var(--forest)!important;color:#fff!important;border:0;border-radius:4px!important;font-weight:900!important}
+.order-page .checkout-button:hover{background:#31513d!important}
+.order-page .continue-button{display:flex;justify-content:center;align-items:center;gap:22px;width:100%;margin-top:18px;padding:16px 20px;background:var(--forest);color:#fff;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.12em;border-radius:4px}
+.order-page .continue-button span{color:var(--gold);font-size:18px}
+.order-page .checkout-end{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+.order-page .cart-item{border-color:var(--line)!important;color:var(--ink)}
+.order-page .cart-item button{background:#f0f1ec!important;color:var(--forest)!important;border-radius:4px!important}
+.order-page .storage-choice{display:flex!important;align-items:center;gap:10px;padding:14px;background:#f0f1ec;border:1px solid #dce1d8;color:var(--ink)}
+.order-page .storage-choice input{accent-color:var(--forest)}
+@media(max-width:700px){.order-page{padding:34px 16px 50px}.order-page .checkout-grid{grid-template-columns:1fr}.order-page .checkout-box{padding:18px!important}.order-page-header span{font-size:9px}.order-page-header{padding:15px 16px}}
 </style>
 </head>
-<body class="b24-storefront">
-<div class="top-ribbon"><span>BRIKETT24 / KÜTTEKAUBAD</span><span>VALI TOODE · LISA KORVI · TELL I KOJU</span><span>ESTONIA <b>↗</b></span></div>
-<div class="store-shell"><aside class="side-rail"><a class="rail-logo" href="#top"><b>B24</b><span>BRIKETT<br>SUPPLY</span></a><div class="rail-label">AVASTA</div><nav class="rail-nav"><a class="active" href="#tooted"><i>01</i>Kõik tooted</a><a href="#tooted"><i>02</i>Hele brikett</a><a href="#tooted"><i>03</i>Tume brikett</a><a href="#tooted"><i>04</i>Ümar brikett</a></nav><div class="rail-bottom"><span class="rail-dot"></span><p>Küttematerjal<br>lihtsalt tellitav.</p><a href="#ostukorv">AVA OSTUKORV ↗</a></div></aside>
-<div class="store-main"><header class="top-nav" id="top"><div class="mobile-brand">B24 <span>BRIKETT SUPPLY</span></div><div class="breadcrumb">PÕHILEHT <b>/</b> TOOTEVALIK</div><nav><a href="#meist">Meist</a></nav><a class="cart-pill" href="#ostukorv">OSTUKORV <span>↓</span></a></header>
-<main><div class="products-page-top"><a href="index.html">← TAGASI AVALEHELE</a><span>BRIKETT24 / TOOTEVALIK</span></div>
-<section class="product-browser" id="tooted"><div class="browser-title"><div><span class="eyebrow">VALI JA TELL I</span><h2>Tootevalik<span>.</span></h2></div><div class="browser-count"><b>03</b><small>TOODET<br>VALIKUS</small></div></div><div class="product-grid">
-<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 001</span><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_46%20AM.webp" alt="Hele brikett"><span class="product-tag">HELE</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>01 / 03</span></div><h3>Hele brikett</h3><p>Heledat tooni puidubrikett igapäevaseks kütmiseks. Lisa vajalik kogus ostukorvi.</p><div class="product-action"><strong>350 <small>€</small></strong><button class="add-button" onclick="addToCart('Hele brikett',350)">＋</button></div></article>
-<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 002</span><img src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_44%20AM.jpg" alt="Tume brikett"><span class="product-tag">TUME</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>02 / 03</span></div><h3>Tume brikett</h3><p>Tumedat tooni puidubrikett neile, kes eelistavad teistsuguse välimusega briketti.</p><div class="product-action"><strong>360 <small>€</small></strong><button class="add-button" onclick="addToCart('Tume brikett',360)">＋</button></div></article>
-<article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 003</span><img src="images/9087512d-fc62-4d9a-94ab-99831848a51d.png" alt="Ümar brikett"><span class="product-tag">ÜMAR</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>03 / 03</span></div><h3>Ümar brikett</h3><p>Ümara kujuga puidubrikett meie valikus. Tutvu tootega ja vali kogus.</p><div class="product-action"><strong>220 <small>€</small></strong><button class="add-button" onclick="addToCart('Ümar brikett',220)">＋</button></div></article></div></section>
-
-
-<section class="checkout-area" id="tellimine"><div class="checkout-head"><span class="eyebrow">TELLIMUSE VORMISTAMINE</span><h2>Viimane samm.<br><em>Sinu tellimus.</em></h2></div><div class="service-band order-service"><div class="service-big">OSTMINE<br><em>TEHTUD</em><br>LIHTSAKS.</div><div class="service-facts"><div><b>01</b><span>Vali toode</span><p>Lisa ostukorvi sobiv brikett ja kogus.</p></div><div><b>02</b><span>Sisesta aadress</span><p>Tarnehind arvutatakse aadressi alusel.</p></div><div><b>03</b><span>Vormista tellimus</span><p>Lisa kontaktandmed ja saada tellimus.</p></div></div></div><div class="checkout-grid"><div class="checkout-column"><section class="checkout-box" id="ostukorv"><div class="box-title"><span>01</span><div><h2>Ostukorv</h2><p>Valitud tooted</p></div></div><div id="cartItems" aria-live="polite">Ostukorv on tühi.</div><div class="total">Toodete summa <b><span id="productTotal">0</span> €</b></div></section><section class="checkout-box"><div class="box-title"><span>02</span><div><h2>Ladustamine</h2><p>Soovi korral lisa teenus</p></div></div><label class="storage-choice"><input type="checkbox" id="storageCheckbox" style="width:auto;margin:0"> <span>Soovin briketi ladustamist (20 € ühe aluse kohta)</span></label><p class="info">Hind arvestatakse tellitud aluste koguse järgi.</p><div class="total">Ladustamine <b><span id="storagePrice">0</span> €</b></div></section></div><div class="checkout-column"><section class="checkout-box" id="tarne"><div class="box-title"><span>03</span><div><h2>Tarne</h2><p>Tarneaadressi järgi</p></div></div><label for="addressInput">Tarneaadress</label><input type="text" id="addressInput" placeholder="Näiteks Tartu, Riia tänav 10" autocomplete="off"><div id="regionStatus" class="info"></div><div id="suggestions" hidden></div><p id="deliveryInfo">Tarne hind arvutatakse aadressi valimisel.</p><div class="total">Tarne <b><span id="deliveryPrice">0</span> €</b></div><div class="grand-total"><span>KOKKU</span><strong><span id="grandTotal">0</span> €</strong></div></section><section class="checkout-box"><div class="box-title"><span>04</span><div><h2>Kontaktandmed</h2><p>Tellimuse kinnitamiseks</p></div></div><label for="customerName">Ees- ja perekonnanimi *</label><input type="text" id="customerName" placeholder="Sinu nimi" autocomplete="name" required><label for="customerPhone">Telefoninumber *</label><input type="tel" id="customerPhone" placeholder="+372 ..." autocomplete="tel" required><label for="customerEmail">E-posti aadress</label><input type="email" id="customerEmail" placeholder="nimi@näide.ee" autocomplete="email"><p class="info">Tärniga (*) märgitud väljad on kohustuslikud.</p><button class="checkout-button" onclick="checkout()">KINNITA TELLIMUS ↗</button><div id="orderResult" hidden></div><div id="cartNotice" class="cart-notice" hidden role="status" aria-live="polite"><div class="notice-card"><div class="notice-mark">✓</div><h2>Lisatud ostukorvi!</h2><p id="cartNoticeText"></p><button type="button" onclick="closeCartNotice()">Jätka ostmist</button></div></div></section></div></div><div class="checkout-end"><p>Pärast tellimuse saatmist võtame teiega ühendust ja täpsustame vajadusel tellimuse üksikasjad.</p><a href="#ostukorv" class="back-to-cart">TAGASI OSTUKORVI <span>↑</span></a></div></section>
-</main>
-</div></div>
-<script>
+<body class="b24-storefront"><header class="order-page-header"><a href="index.html">← BRIKETT24</a><span>TOOTED / OSTUKORV</span></header><main class="order-page"><span class="eyebrow">01 / OSTUKORV</span><h1>Sinu valitud <em>tooted.</em></h1><p class="intro">Kontrolli koguseid ja soovi korral lisa ladustamisteenus.</p><div class="checkout-grid"><div class="checkout-column"><section class="checkout-box" id="ostukorv"><div class="box-title"><span>01</span><div><h2>Ostukorv</h2><p>Valitud tooted</p></div></div><div id="cartItems" aria-live="polite">Ostukorv on tühi.</div><div class="total">Toodete summa <b><span id="productTotal">0</span> €</b></div></section><section class="checkout-box"><div class="box-title"><span>02</span><div><h2>Ladustamine</h2><p>Soovi korral lisa teenus</p></div></div><label class="storage-choice"><input type="checkbox" id="storageCheckbox" style="width:auto;margin:0"> <span>Soovin briketi ladustamist (20 € ühe aluse kohta)</span></label><p class="info">Hind arvestatakse tellitud aluste koguse järgi.</p><div class="total">Ladustamine <b><span id="storagePrice">0</span> €</b></div></section><a class="continue-button" href="tellimine.html" onclick="localStorage.setItem('b24_cart', JSON.stringify(cart)); localStorage.setItem('b24_storage', String(storageCheckbox.checked));">EDASI TARNEANDMETE JUURDE <span>→</span></a></div></div></main></body><script>
 const products = [
     { name: "Hele brikett", price: 350 },
     { name: "Tume brikett", price: 360 },
     { name: "Ümar brikett", price: 220 }
 ];
 
-let cart = [];
+let cart = JSON.parse(localStorage.getItem("b24_cart") || "[]");
 
 let selectedAddress = null;
 let searchTimer;
@@ -1139,6 +1162,7 @@ const addressInput = document.getElementById("addressInput");
 const suggestions = document.getElementById("suggestions");
 const regionStatus = document.getElementById("regionStatus");
 const storageCheckbox = document.getElementById("storageCheckbox");
+if (storageCheckbox) storageCheckbox.checked = localStorage.getItem("b24_storage") === "true";
 const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/z5mjl9gj9liegysc6w6ql9ktjij5ozj9";
 
 
@@ -1292,8 +1316,11 @@ function closeOrderNotice(){document.getElementById("orderResult").hidden=true;}
 // OSTUKORVI KUVAMINE
 
 function renderCart() {
+    localStorage.setItem("b24_cart", JSON.stringify(cart));
+    if (storageCheckbox) localStorage.setItem("b24_storage", String(storageCheckbox.checked));
 
     const cartItems = document.getElementById("cartItems");
+    if (!cartItems) { updateTotals(); return; }
 
     cartItems.innerHTML = "";
 
@@ -1379,7 +1406,7 @@ function getPalletCount() {
 }
 
 function getStoragePrice() {
-    return storageCheckbox.checked ? getPalletCount() * 20 : 0;
+    return storageCheckbox && storageCheckbox.checked ? getPalletCount() * 20 : (localStorage.getItem("b24_storage") === "true" ? getPalletCount() * 20 : 0);
 }
 
 
@@ -1436,34 +1463,28 @@ function updateTotals() {
     const deliveryPrice = getDeliveryPrice();
     const storagePrice = getStoragePrice();
 
-    document.getElementById("storagePrice").textContent = storagePrice;
-
-    document.getElementById("productTotal").textContent =
-        productTotal;
+    const storagePriceEl = document.getElementById("storagePrice");
+    const productTotalEl = document.getElementById("productTotal");
+    if (storagePriceEl) storagePriceEl.textContent = storagePrice;
+    if (productTotalEl) productTotalEl.textContent = productTotal;
 
     if (deliveryPrice === null) {
 
-        document.getElementById("deliveryPrice").textContent =
-            selectedAddress ? "Arvutan..." : "0";
-
-        document.getElementById("grandTotal").textContent =
-            selectedAddress ? "Arvutan..." : productTotal + storagePrice;
-
-        document.getElementById("deliveryInfo").textContent =
-            selectedAddress
-                ? "Arvutan tarnehinda..."
-                : "Tarnehind arvutatakse aadressi valimisel.";
+        const deliveryEl = document.getElementById("deliveryPrice");
+        const grandEl = document.getElementById("grandTotal");
+        const deliveryInfoEl = document.getElementById("deliveryInfo");
+        if (deliveryEl) deliveryEl.textContent = selectedAddress ? "Arvutan..." : "0";
+        if (grandEl) grandEl.textContent = selectedAddress ? "Arvutan..." : productTotal + storagePrice;
+        if (deliveryInfoEl) deliveryInfoEl.textContent = selectedAddress ? "Arvutan tarnehinda..." : "Tarnehind arvutatakse aadressi valimisel.";
 
     } else {
 
-        document.getElementById("deliveryPrice").textContent =
-            deliveryPrice;
-
-        document.getElementById("grandTotal").textContent =
-            productTotal + deliveryPrice + storagePrice;
-
-        document.getElementById("deliveryInfo").textContent =
-            "Tarnehind on arvutatud.";
+        const deliveryEl = document.getElementById("deliveryPrice");
+        const grandEl = document.getElementById("grandTotal");
+        const deliveryInfoEl = document.getElementById("deliveryInfo");
+        if (deliveryEl) deliveryEl.textContent = deliveryPrice;
+        if (grandEl) grandEl.textContent = productTotal + deliveryPrice + storagePrice;
+        if (deliveryInfoEl) deliveryInfoEl.textContent = "Tarnehind on arvutatud.";
     }
 }
 
@@ -1602,9 +1623,9 @@ async function searchAddress(query) {
 
 // AADRESSI SISestamine
 
-storageCheckbox.addEventListener("change", updateTotals);
+if (storageCheckbox) storageCheckbox.addEventListener("change", () => { localStorage.setItem("b24_storage", String(storageCheckbox.checked)); updateTotals(); });
 
-addressInput.addEventListener("input", () => {
+if (addressInput) addressInput.addEventListener("input", () => {
 
     clearTimeout(searchTimer);
 
@@ -1745,6 +1766,8 @@ async function checkout() {
             body: formData
         });
 
+        localStorage.removeItem("b24_cart");
+        localStorage.removeItem("b24_storage");
         result.innerHTML = '<div class="notice-card"><div class="notice-mark">✓</div><h2>Teie tellimus on edastatud!</h2><p>Aitäh tellimuse eest. Teiega võetakse ühendust.</p><button type="button" onclick="closeOrderNotice()">Sulge</button></div>';
         result.hidden = false;
         result.setAttribute("role", "alert");
@@ -1758,4 +1781,3 @@ async function checkout() {
     }
 }
 </script>
-</body>
