@@ -1195,6 +1195,8 @@ const suggestions = document.getElementById("suggestions");
 const regionStatus = document.getElementById("regionStatus");
 const storageCheckbox = document.getElementById("storageCheckbox");
 if (storageCheckbox) storageCheckbox.checked = localStorage.getItem("b24_storage") === "true";
+const storageSummary = document.getElementById("storageSummary");
+if (storageSummary) storageSummary.textContent = storageCheckbox && storageCheckbox.checked ? "Ladustamine: " + getPalletCount() + " alust × 20 €." : "Ladustamisteenust ei valitud.";
 const ORDER_WEBHOOK_URL = "https://hook.eu1.make.com/z5mjl9gj9liegysc6w6ql9ktjij5ozj9";
 
 
