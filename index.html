@@ -98,34 +98,6 @@ h1 em{font-style:normal;color:#e8c99a}
  .landing-photo{object-position:center center!important}
 }
 
-/* Arvutivaade: sama kaminapilt katab kogu avalehe tausta */
-@media(min-width:1000px){
- .landing{
-   min-height:100vh!important;
-   min-height:100svh!important;
-   padding:150px clamp(60px,8.5vw,140px) 70px!important;
-   background:#171b18!important;
-   isolation:isolate!important;
- }
- .landing::before{display:none!important;content:none!important}
- .landing-photo{
-   position:absolute!important;
-   inset:0!important;
-   width:100%!important;
-   height:100%!important;
-   object-fit:cover!important;
-   object-position:center 52%!important;
-   z-index:-2!important;
- }
- .landing-shade{
-   position:absolute!important;
-   inset:0!important;
-   z-index:-1!important;
-   background:linear-gradient(90deg,rgba(8,13,10,.78) 0%,rgba(8,13,10,.60) 38%,rgba(8,13,10,.24) 72%,rgba(8,13,10,.12) 100%)!important;
- }
- .landing-content{position:relative;z-index:1;width:min(620px,48vw)!important}
-}
-
 .nav-phone{color:#e8c99a!important;text-decoration:none!important;font-size:13px!important;font-weight:800!important;letter-spacing:.04em!important;white-space:nowrap!important}
 .nav-phone:hover{color:#fff!important}
 @media(max-width:700px){.nav-phone{display:none!important}}
@@ -137,57 +109,44 @@ h1 em{font-style:normal;color:#e8c99a}
 @media(max-width:700px){.site-nav .nav-links{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:7px!important}.site-nav .nav-links .nav-phone{display:inline-flex!important;font-size:10px!important;gap:4px!important}.site-nav .nav-links .nav-phone svg{width:13px!important;height:13px!important;flex-basis:13px!important}}
 
 
-/* Avalehe kaanefoto: kogu kamin ja brikett jäävad nähtavale */
-.landing{background:#171b17!important}
-.landing-photo{
-  inset:0 0 0 auto!important;
-  left:auto!important;
-  width:72%!important;
-  height:100%!important;
-  object-fit:contain!important;
-  object-position:right center!important;
-  background:#171b17!important;
-}
-.landing-shade{
-  background:linear-gradient(90deg,#171b17 0%,rgba(23,27,23,.96) 24%,rgba(23,27,23,.58) 48%,rgba(23,27,23,.08) 78%)!important;
-}
-@media(max-width:600px){
- .landing-photo{width:100%!important;object-fit:contain!important;object-position:center top!important;opacity:.72!important}
- .landing-shade{background:linear-gradient(0deg,rgba(10,14,11,.96) 0%,rgba(10,14,11,.68) 54%,rgba(10,14,11,.12) 100%)!important}
-}
 
-/* Avalehe kaanefoto: tagasi kogu ekraani laiuseks, tekst loetavalt peal */
+/* Avalehe hero – üks puhas reeglistik, täislaiuses taustapilt */
 .landing{
-  position:relative!important;
-  display:flex!important;
-  align-items:center!important;
-  min-height:100vh!important;
-  min-height:100svh!important;
-  overflow:hidden!important;
-  background:#171b17!important;
+ position:relative!important;
+ display:flex!important;
+ align-items:center!important;
+ width:100%!important;
+ min-height:100vh!important;
+ min-height:100svh!important;
+ overflow:hidden!important;
+ padding:clamp(110px,13vw,150px) clamp(24px,7vw,100px) 60px!important;
+ isolation:isolate!important;
+ background:#171b17!important;
 }
 .landing-photo{
-  position:absolute!important;
-  inset:0!important;
-  left:0!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  object-fit:cover!important;
-  object-position:center 54%!important;
-  opacity:1!important;
-  z-index:-2!important;
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+ object-position:center 54%!important;
+ z-index:-1!important;
 }
 .landing-shade{
-  position:absolute!important;
-  inset:0!important;
-  z-index:-1!important;
-  background:linear-gradient(90deg,rgba(8,13,10,.88) 0%,rgba(8,13,10,.76) 34%,rgba(8,13,10,.35) 68%,rgba(8,13,10,.18) 100%)!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:0!important;
+ background:linear-gradient(90deg,rgba(8,13,10,.82) 0%,rgba(8,13,10,.66) 36%,rgba(8,13,10,.25) 72%,rgba(8,13,10,.12) 100%)!important;
 }
 .landing-content{
-  position:relative!important;
-  z-index:1!important;
-  width:min(720px,58%)!important;
+ position:relative!important;
+ z-index:1!important;
+ width:min(720px,100%)!important;
+}
+@media(min-width:1000px){
+ .landing{padding-left:clamp(60px,8.5vw,140px)!important;padding-right:clamp(60px,8.5vw,140px)!important}
+ .landing-content{width:min(650px,52vw)!important}
 }
 @media(max-width:600px){
  .landing{min-height:100svh!important;padding:100px 24px 35px!important}
