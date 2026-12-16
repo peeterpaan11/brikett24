@@ -1312,6 +1312,12 @@ body.b24-storefront .add-button:hover,body.b24-storefront .cart-pill:hover{backg
 .product-rotating-image{transition:opacity .45s ease,transform .45s ease}.product-rotating-image.is-changing{opacity:.12;transform:scale(.985)}
 
 .site-footer{border-top:1px solid rgba(232,201,154,.2);background:#121612;padding:42px clamp(20px,5vw,64px);margin-top:0;color:#fff}.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer-brand{color:#e8c99a;font-size:22px;font-weight:900;letter-spacing:.04em}.footer-company{color:rgba(255,255,255,.7);font-size:13px;margin-top:8px}.footer-facebook{display:inline-flex;align-items:center;gap:9px;margin-top:16px;color:#e8c99a;text-decoration:none;font-size:14px;font-weight:700}.footer-facebook svg{width:25px;height:25px;display:block}.footer-facebook:hover{color:#fff}.footer-contact{display:flex;flex-direction:column;gap:10px}.footer-contact a{color:#fff;text-decoration:none;font-size:15px}.footer-contact a:hover{color:#e8c99a}.copyright{max-width:1200px;margin:30px auto 0;color:rgba(255,255,255,.42);font-size:11px}
+
+/* Telefoninumber alati nähtaval kõigi lehtede päises */
+.site-nav .nav-links .nav-phone{display:inline-flex!important;align-items:center!important;gap:7px!important;color:#e8c99a!important;text-decoration:none!important;font-size:12px!important;font-weight:800!important;letter-spacing:.02em!important;white-space:nowrap!important;padding:8px 0!important}
+.site-nav .nav-links .nav-phone svg{display:block!important;width:16px!important;height:16px!important;flex:0 0 16px!important}
+.site-nav .nav-links .nav-phone:hover{color:#fff!important}
+@media(max-width:700px){.site-nav .nav-links{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:7px!important}.site-nav .nav-links .nav-phone{display:inline-flex!important;font-size:10px!important;gap:4px!important}.site-nav .nav-links .nav-phone svg{width:13px!important;height:13px!important;flex-basis:13px!important}}
 </style>
 </head>
 <body class="b24-storefront">
@@ -1323,6 +1329,7 @@ body.b24-storefront .add-button:hover,body.b24-storefront .cart-pill:hover{backg
   <a href="tooted.html">TOOTED</a>
   <a href="galerii.html">GALERII</a>
   <a href="tagasiside.html">TAGASISIDE</a>
+  <a class="nav-phone" href="tel:+37256281006" aria-label="Helista Brikett24 telefonil +372 56281006"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z"/></svg><span>+372 56281006</span></a>
   <a class="nav-cart" href="ostukorv.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path></svg><span>OSTUKORV</span></a>
  </div>
 </nav>
