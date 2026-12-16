@@ -65,6 +65,19 @@
   .transport-photos { gap: 9px !important; }
   .transport-photos img { max-height: 150px !important; }
 }
+
+/* Transpordilehe lõplik paigutus */
+.transport-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important;gap:clamp(28px,4vw,58px)!important}
+.transport-copy,.transport-copy *{font-family:Arial,Helvetica,sans-serif!important}
+.transport-info-row{grid-template-columns:74px minmax(0,1fr)!important;align-items:center!important;gap:18px!important;margin:0 0 25px!important}
+.transport-info-row h2,.transport-info-row p,.transport-info-row>div:not(.transport-icon) h2,.transport-info-row>div:not(.transport-icon) p{font-family:Arial,Helvetica,sans-serif!important;font-size:20px!important;line-height:1.45!important;margin:0!important}
+.transport-info-row h2{font-weight:700!important}
+.transport-info-row p{font-weight:400!important}
+.transport-info-row>div:not(.transport-icon){display:flex;flex-direction:column;gap:3px}
+.transport-photos{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important;width:100%!important}
+.transport-photos img{display:block!important;width:100%!important;height:300px!important;max-height:300px!important;object-fit:contain!important;object-position:center!important;background:transparent!important;border:0!important;border-radius:14px!important}
+@media(max-width:900px){.transport-layout{grid-template-columns:1fr!important}.transport-photos{max-width:620px!important;margin:0 auto!important}.transport-photos img{height:280px!important;max-height:280px!important}}
+@media(max-width:560px){.transport-info-row{grid-template-columns:58px minmax(0,1fr)!important;gap:15px!important}.transport-info-row h2,.transport-info-row p,.transport-info-row>div:not(.transport-icon) h2,.transport-info-row>div:not(.transport-icon) p{font-size:17px!important}.transport-photos img{height:220px!important;max-height:220px!important}}
 </style></head><body>
 <nav class="site-nav"><a class="brand" href="index.html" aria-label="Brikett24 avaleht"><img src="images/IMG_4531.jpeg" alt="Brikett24 logo"></a><div class="nav-links"><a href="tooted.html">TOOTED</a><a href="galerii.html">GALERII</a><a href="transport.html">TRANSPORT</a>
   <a class="nav-phone" href="tel:+37256281006" aria-label="Helista Brikett24 telefonil +372 56281006"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z"/></svg><span>+372 56281006</span></a><a class="nav-cart" href="ostukorv.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path></svg><span>OSTUKORV</span></a></div></nav><main class="page transport-page">
@@ -73,10 +86,6 @@
    <span class="kicker">BRIKETT24</span>
    <h1>Transport<span>.</span></h1>
    <div class="transport-info-row">
-    <div class="transport-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 18h34v27H5zM39 27h10l10 11v7H39zM13 45a6 6 0 1 0 12 0M44 45a6 6 0 1 0 12 0M3 25h10m-7 7h8m-8 7h8M45 27v11h14"/></svg></div>
-    <h2>Kokkuleppel transport ka kaugemale.</h2>
-   </div>
-   <div class="transport-info-row">
     <div class="transport-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 18h34v27H5zM39 27h10l10 11v7H39zM13 45a6 6 0 1 0 12 0M44 45a6 6 0 1 0 12 0M8 25h25M8 32h17"/></svg></div>
     <p>Toome kauba nii tagaluuk-furgooniga kui ka väiksema kaubikuga. See võimaldab tarnida ka kohtadesse, kuhu suurema veokiga ligi ei pääse.</p>
    </div>
@@ -84,9 +93,13 @@
     <div class="transport-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22 32 9l24 13v29H8zM8 22h48M20 51V32h24v19M25 32v19m14-19v19M4 55h56"/></svg></div>
     <div><h2>Ladustamine</h2><p>Soovi korral ladustame tellitud kauba soovitud asukohta.</p></div>
    </div>
+   <div class="transport-info-row transport-far-delivery">
+    <div class="transport-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 18h34v27H5zM39 27h10l10 11v7H39zM13 45a6 6 0 1 0 12 0M44 45a6 6 0 1 0 12 0M3 25h10m-7 7h8m-8 7h8M45 27v11h14"/></svg></div>
+    <h2>Kokkuleppel transport ka kaugemale.</h2>
+   </div>
   </section>
   <section class="transport-photos" aria-label="Brikett24 transpordivahendid">
-   <img src="images/image-high-pxeiao.webp" alt="Brikett24 kaubavedu furgooniga">
+   <img src="images/image-high-pxeiao%20(2).webp" alt="Brikett24 Scania rekka">
    <img src="images/puhas-high.webp" alt="Brikett24 kaubik">
   </section>
  </div>
