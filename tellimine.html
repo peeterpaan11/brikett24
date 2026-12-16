@@ -1578,13 +1578,13 @@ function getDeliveryPrice() {
         return null;
     }
 
-    // 0,50 eurot iga Jõgeva kesklinnast sõidetud kilomeetri eest
-    return Math.ceil((selectedAddress.routeDistanceKm * 0.5) / 5) * 5;
+    // 0,80 eurot iga Tabivere Coop Saadjärve kauplusest sõidetud kilomeetri eest
+    return Math.ceil((selectedAddress.routeDistanceKm * 0.8) / 5) * 5;
 }
 
 async function calculateRouteDistance(address) {
-    const startLongitude = 26.39389;
-    const startLatitude = 58.74667; // Jõgeva kesklinn
+    const startLongitude = 26.6001489688;
+    const startLatitude = 58.5519852182; // Coop Saadjärve kauplus, Kalda 1, Tabivere
     const url = "https://router.project-osrm.org/route/v1/driving/" +
         startLongitude + "," + startLatitude + ";" +
         address.longitude + "," + address.latitude +
