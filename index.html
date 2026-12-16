@@ -78,11 +78,15 @@ h1 em{font-style:normal;color:#e8c99a}
 }
 .nav-links .nav-cart{display:inline-flex;align-items:center;gap:8px}.nav-cart svg{width:17px;height:17px;display:block}.nav-cart span{display:inline-block}
 
+
+.brand{display:flex;align-items:center;min-width:0}
+.brand img{display:block;width:clamp(92px,12vw,145px);height:auto;max-height:58px;object-fit:contain}
+@media(max-width:600px){.brand img{width:88px;max-height:42px}}
 </style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Peamenüü">
- <a class="brand" href="index.html">BRIKETT24</a>
+ <a class="brand" href="index.html" aria-label="Brikett24 avaleht"><img src="images/IMG_4531.jpeg" alt="Brikett24 logo"></a>
  <div class="nav-links">
   <a href="tooted.html">TOOTED</a>
   <a href="galerii.html">GALERII</a>
