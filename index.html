@@ -136,6 +136,25 @@ h1 em{font-style:normal;color:#e8c99a}
 .site-nav .nav-links .nav-phone:hover{color:#fff!important}
 @media(max-width:700px){.site-nav .nav-links{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:7px!important}.site-nav .nav-links .nav-phone{display:inline-flex!important;font-size:10px!important;gap:4px!important}.site-nav .nav-links .nav-phone svg{width:13px!important;height:13px!important;flex-basis:13px!important}}
 
+
+/* Avalehe kaanefoto: kogu kamin ja brikett jäävad nähtavale */
+.landing{background:#171b17!important}
+.landing-photo{
+  inset:0 0 0 auto!important;
+  left:auto!important;
+  width:72%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:right center!important;
+  background:#171b17!important;
+}
+.landing-shade{
+  background:linear-gradient(90deg,#171b17 0%,rgba(23,27,23,.96) 24%,rgba(23,27,23,.58) 48%,rgba(23,27,23,.08) 78%)!important;
+}
+@media(max-width:600px){
+ .landing-photo{width:100%!important;object-fit:contain!important;object-position:center top!important;opacity:.72!important}
+ .landing-shade{background:linear-gradient(0deg,rgba(10,14,11,.96) 0%,rgba(10,14,11,.68) 54%,rgba(10,14,11,.12) 100%)!important}
+}
 </style>
 </head>
 <body>
