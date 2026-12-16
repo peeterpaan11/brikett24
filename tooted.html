@@ -1310,6 +1310,8 @@ body.b24-storefront .add-button:hover,body.b24-storefront .cart-pill:hover{backg
 
 .products-cart-button{display:flex;align-items:center;justify-content:flex-start;gap:16px}.products-cart-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px}.products-cart-icon svg{display:block;width:26px;height:26px}.products-cart-label{display:inline-block}
 .product-rotating-image{transition:opacity .45s ease,transform .45s ease}.product-rotating-image.is-changing{opacity:.12;transform:scale(.985)}
+
+.site-footer{border-top:1px solid rgba(232,201,154,.2);background:#121612;padding:42px clamp(20px,5vw,64px);margin-top:0;color:#fff}.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer-brand{color:#e8c99a;font-size:22px;font-weight:900;letter-spacing:.04em}.footer-company{color:rgba(255,255,255,.7);font-size:13px;margin-top:8px}.footer-facebook{display:inline-flex;align-items:center;gap:9px;margin-top:16px;color:#e8c99a;text-decoration:none;font-size:14px;font-weight:700}.footer-facebook svg{width:25px;height:25px;display:block}.footer-facebook:hover{color:#fff}.footer-contact{display:flex;flex-direction:column;gap:10px}.footer-contact a{color:#fff;text-decoration:none;font-size:15px}.footer-contact a:hover{color:#e8c99a}.copyright{max-width:1200px;margin:30px auto 0;color:rgba(255,255,255,.42);font-size:11px}
 </style>
 </head>
 <body class="b24-storefront">
@@ -1336,7 +1338,13 @@ body.b24-storefront .add-button:hover,body.b24-storefront .cart-pill:hover{backg
 </section>
 
 
-</main></div></div><div id="cartNotice" class="cart-notice" hidden role="status" aria-live="polite"><div class="notice-card"><div class="notice-mark">✓</div><h2>Lisatud ostukorvi!</h2><p id="cartNoticeText"></p><button type="button" onclick="closeCartNotice()">Jätka ostmist</button><a href="ostukorv.html" class="notice-cart-link">Ava ostukorv →</a></div></div></body><script>
+</main></div></div><div id="cartNotice" class="cart-notice" hidden role="status" aria-live="polite"><div class="notice-card"><div class="notice-mark">✓</div><h2>Lisatud ostukorvi!</h2><p id="cartNoticeText"></p><button type="button" onclick="closeCartNotice()">Jätka ostmist</button><a href="ostukorv.html" class="notice-cart-link">Ava ostukorv →</a></div></div><footer class="site-footer">
+ <div class="footer-inner">
+  <div><div class="footer-brand">BRIKETT24</div><div class="footer-company">Estveod OÜ</div><div class="footer-company">Registrikood: 16416694</div><a class="footer-facebook" href="https://www.facebook.com/share/1F6Hb1LopV/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Brikett24 Facebooki leht" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.093 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.977h-1.513c-1.49 0-1.956.93-1.956 1.886v2.258h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.1 24 12.073Z"/></svg><span>Facebook</span></a></div>
+  <div class="footer-contact"><a href="tel:56281006">Telefon: 5628 1006</a><a href="mailto:brikett24@gmail.com">brikett24@gmail.com</a></div>
+ </div>
+ <div class="copyright">© Brikett24 · Estveod OÜ</div>
+</footer></body><script>
 const products = [
     { name: "Hele brikett", price: 350 },
     { name: "Tume brikett", price: 360 },
