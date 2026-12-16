@@ -181,6 +181,29 @@ h1 em{font-style:normal;color:#e8c99a}
  .nav-links .nav-cart{padding:6px 6px!important;font-size:8px!important}
 }
 
+
+/* Avalehe kaanepilt täidab kogu ekraani */
+html,body{width:100%;min-height:100%;margin:0!important;overflow-x:hidden!important}
+.landing{
+ width:100vw!important;
+ height:100vh!important;height:100svh!important;height:100dvh!important;
+ min-height:100vh!important;min-height:100svh!important;min-height:100dvh!important;
+ padding-top:clamp(112px,16vh,160px)!important;
+ padding-bottom:clamp(28px,6vh,60px)!important;
+}
+.landing-photo{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ min-width:100%!important;min-height:100%!important;
+ object-fit:cover!important;object-position:center center!important;
+}
+@media(max-width:600px){
+ .landing{height:100vh!important;height:100svh!important;height:100dvh!important;
+  min-height:100vh!important;min-height:100svh!important;min-height:100dvh!important;
+  padding:110px 24px 32px!important}
+ .landing-photo{object-position:center center!important}
+}
+
 </style>
 </head>
 <body>
