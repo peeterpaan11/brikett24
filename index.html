@@ -135,16 +135,23 @@ h1 em{font-style:normal;color:#e8c99a}
 .site-nav .nav-links .nav-phone svg{display:block!important;width:16px!important;height:16px!important;flex:0 0 16px!important}
 .site-nav .nav-links .nav-phone:hover{color:#fff!important}
 @media(max-width:700px){.site-nav .nav-links{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:7px!important}.site-nav .nav-links .nav-phone{display:inline-flex!important;font-size:10px!important;gap:4px!important}.site-nav .nav-links .nav-phone svg{width:13px!important;height:13px!important;flex-basis:13px!important}}
+
+/* Püsiv kontaktiriba iga lehe kõige ülaosas */
+.top-contact{width:100%;min-height:38px;display:flex!important;align-items:center!important;justify-content:flex-end!important;padding:6px clamp(18px,5vw,70px)!important;background:#0d110e!important;border-bottom:1px solid rgba(232,201,154,.18)!important;position:relative!important;z-index:100!important}
+.top-contact a{display:inline-flex!important;align-items:center!important;gap:8px!important;color:#e8c99a!important;text-decoration:none!important;font-size:13px!important;font-weight:800!important;letter-spacing:.02em!important;white-space:nowrap!important}
+.top-contact a svg{display:block!important;width:16px!important;height:16px!important;flex:0 0 16px!important}
+.top-contact a:hover{color:#fff!important}
+@media(max-width:600px){.top-contact{min-height:34px!important;padding:5px 15px!important}.top-contact a{font-size:12px!important}}
 </style>
 </head>
 <body>
+<div class="top-contact"><a href="tel:+37256281006" aria-label="Helista Brikett24 telefonil +372 56281006"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z"/></svg><span>+372 56281006</span></a></div>
 <nav class="site-nav" aria-label="Peamenüü">
  <a class="brand" href="index.html" aria-label="Brikett24 avaleht"><img src="images/IMG_4531.jpeg" alt="Brikett24 logo"></a>
  <div class="nav-links">
   <a href="tooted.html">TOOTED</a>
   <a href="galerii.html">GALERII</a>
   <a href="tagasiside.html">TAGASISIDE</a>
-  <a class="nav-phone" href="tel:+37256281006" aria-label="Helista Brikett24 telefonil +372 56281006"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92Z"/></svg><span>+372 56281006</span></a>
   <a class="nav-cart" href="ostukorv.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path></svg><span>OSTUKORV</span></a>
  </div>
 </nav>
