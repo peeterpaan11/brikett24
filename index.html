@@ -98,26 +98,30 @@ h1 em{font-style:normal;color:#e8c99a}
  .landing-photo{object-position:center center!important}
 }
 
-/* Arvutivaade: selge kaheosaline kujundus, ilma uduse taustapildita */
+/* Arvutivaade: sama kaminapilt katab kogu avalehe tausta */
 @media(min-width:1000px){
  .landing{
    min-height:100vh!important;
    min-height:100svh!important;
-   padding-top:145px!important;
-   padding-bottom:55px!important;
-   background:linear-gradient(110deg,#171b18 0%,#202720 100%)!important;
+   padding:150px clamp(60px,8.5vw,140px) 70px!important;
+   background:#171b18!important;
    isolation:isolate!important;
  }
  .landing::before{display:none!important;content:none!important}
  .landing-photo{
-   inset:0 0 0 auto!important;
-   width:58%!important;
+   position:absolute!important;
+   inset:0!important;
+   width:100%!important;
    height:100%!important;
-   object-fit:contain!important;
-   object-position:right center!important;
+   object-fit:cover!important;
+   object-position:center 52%!important;
+   z-index:-2!important;
  }
  .landing-shade{
-   background:linear-gradient(90deg,rgba(23,27,24,.98) 0%,rgba(23,27,24,.78) 23%,rgba(23,27,24,.16) 52%,rgba(23,27,24,0) 68%)!important;
+   position:absolute!important;
+   inset:0!important;
+   z-index:-1!important;
+   background:linear-gradient(90deg,rgba(8,13,10,.78) 0%,rgba(8,13,10,.60) 38%,rgba(8,13,10,.24) 72%,rgba(8,13,10,.12) 100%)!important;
  }
  .landing-content{position:relative;z-index:1;width:min(620px,48vw)!important}
 }
