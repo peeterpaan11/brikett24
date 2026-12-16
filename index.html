@@ -98,7 +98,7 @@ h1 em{font-style:normal;color:#e8c99a}
  .landing-photo{object-position:center center!important}
 }
 
-/* Arvutis näita kaanefoto tervikuna, ilma sisse suumimata */
+/* Arvutivaade: kogu kaminapilt nähtav, tühi must ala asendatud sama foto pehme taustaga */
 @media(min-width:1000px){
  .landing{
    min-height:100vh!important;
@@ -106,6 +106,18 @@ h1 em{font-style:normal;color:#e8c99a}
    padding-top:145px!important;
    padding-bottom:55px!important;
    background:#171b18!important;
+   isolation:isolate!important;
+ }
+ .landing::before{
+   content:"";
+   position:absolute;
+   inset:-24px;
+   z-index:-3;
+   background-image:url("att.GOJnNfR2fmSPvRJsVMPxrJ1DOzWqFQWYjzgSD7lGAR8.jpeg");
+   background-size:cover;
+   background-position:center 48%;
+   filter:blur(18px) brightness(.42);
+   transform:scale(1.04);
  }
  .landing-photo{
    inset:0 0 0 auto!important;
@@ -115,7 +127,7 @@ h1 em{font-style:normal;color:#e8c99a}
    object-position:right center!important;
  }
  .landing-shade{
-   background:linear-gradient(90deg,rgba(8,13,10,.98) 0%,rgba(8,13,10,.82) 35%,rgba(8,13,10,.18) 68%,rgba(8,13,10,.04) 100%)!important;
+   background:linear-gradient(90deg,rgba(8,13,10,.94) 0%,rgba(8,13,10,.76) 34%,rgba(8,13,10,.28) 62%,rgba(8,13,10,.08) 100%)!important;
  }
  .landing-content{position:relative;z-index:1;width:min(620px,48vw)!important}
 }
