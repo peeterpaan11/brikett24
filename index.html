@@ -204,6 +204,23 @@ html,body{width:100%;min-height:100%;margin:0!important;overflow-x:hidden!import
  .landing-photo{object-position:center center!important}
 }
 
+
+/* Mobiilis peab kaanefoto jätkuma ka päise taha – mitte eraldi tumedat riba */
+.site-nav{
+ position:absolute!important;top:0!important;left:0!important;right:0!important;
+ z-index:20!important;background:linear-gradient(180deg,rgba(8,12,9,.62),rgba(8,12,9,.18) 72%,transparent)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.landing{position:relative!important;isolation:isolate!important;background:transparent!important}
+.landing-photo{z-index:0!important}
+.landing-shade{z-index:1!important}
+.landing-content{position:relative!important;z-index:2!important}
+@media(max-width:700px){
+ .site-nav{min-height:0!important;padding:12px 12px!important;
+  background:linear-gradient(180deg,rgba(8,12,9,.64),rgba(8,12,9,.22) 75%,transparent)!important}
+ .landing{margin-top:0!important;padding-top:clamp(170px,24vh,215px)!important}
+}
+
 </style>
 </head>
 <body>
