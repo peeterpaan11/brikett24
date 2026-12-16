@@ -65,10 +65,34 @@ h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,25
 .confirm-order{justify-content:center!important;background:#d9bd91!important;color:#252820!important;font-size:12px!important;letter-spacing:.08em!important;font-weight:750!important;padding:17px 22px!important;border:1px solid rgba(232,201,154,.25)!important;box-shadow:none!important;border-radius:8px!important;transition:background .2s ease,transform .2s ease}.confirm-order:enabled:hover{background:#e8c99a!important;transform:translateY(-1px)}.confirm-order:disabled{background:#a99b80!important;color:#292b25!important;opacity:.72!important}
 
 .site-footer{border-top:1px solid rgba(232,201,154,.2);background:#121612;padding:42px clamp(20px,5vw,64px);margin-top:0;color:#fff}.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer-brand{color:#e8c99a;font-size:22px;font-weight:900;letter-spacing:.04em}.footer-company{color:rgba(255,255,255,.7);font-size:13px;margin-top:8px}.footer-facebook{display:inline-flex;align-items:center;gap:9px;margin-top:16px;color:#e8c99a;text-decoration:none;font-size:14px;font-weight:700}.footer-facebook svg{width:25px;height:25px;display:block}.footer-facebook:hover{color:#fff}.footer-contact{display:flex;flex-direction:column;gap:10px}.footer-contact a{color:#fff;text-decoration:none;font-size:15px}.footer-contact a:hover{color:#e8c99a}.copyright{max-width:1200px;margin:30px auto 0;color:rgba(255,255,255,.42);font-size:11px}
+
+/* Ühtne avalehega päis kõigil lehtedel */
+.site-nav{position:relative;z-index:50;top:auto;left:auto;right:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px clamp(20px,5vw,70px);background:#121612;border-bottom:1px solid rgba(232,201,154,.2)}
+.site-nav .brand{display:flex;align-items:center;flex:0 0 auto;color:#e8c99a;text-decoration:none}
+.site-nav .brand img{display:block;width:126px;height:58px;max-width:22vw;object-fit:contain}
+.site-nav .nav-links{display:flex;align-items:center;gap:clamp(10px,2.4vw,32px)}
+.site-nav .nav-links a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.site-nav .nav-links a:hover{color:#e8c99a}
+.site-nav .nav-links .nav-cart{display:inline-flex;align-items:center;padding:11px 15px;border:1px solid rgba(232,201,154,.55);border-radius:4px;color:#e8c99a}
+@media(max-width:600px){
+ .site-nav{padding:13px 15px;gap:10px}
+ .site-nav .brand img{width:88px;height:42px;max-width:24vw}
+ .site-nav .nav-links{gap:9px}
+ .site-nav .nav-links a{font-size:9px;letter-spacing:.04em}
+ .site-nav .nav-links .nav-cart{padding:8px 9px}
+}
 </style>
 </head>
 <body>
-<header class="header"><a href="tooted.html">← BRIKETT24</a><span>02 / OSTUKORV</span></header>
+<nav class="site-nav" aria-label="Peamenüü">
+ <a class="brand" href="index.html" aria-label="Brikett24 avaleht"><img src="images/IMG_4531.jpeg" alt="Brikett24 logo"></a>
+ <div class="nav-links">
+  <a href="tooted.html">TOOTED</a>
+  <a href="galerii.html">GALERII</a>
+  <a href="tagasiside.html">TAGASISIDE</a>
+  <a class="nav-cart" href="ostukorv.html"><span>OSTUKORV</span></a>
+ </div>
+</nav>
 <main>
 <span class="eyebrow">SINU VALITUD TOOTED</span>
 <h1>Ostukorv<em>.</em></h1>
