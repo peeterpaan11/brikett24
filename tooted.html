@@ -1317,7 +1317,17 @@ body.b24-storefront .add-button:hover,body.b24-storefront .cart-pill:hover{backg
 <body class="b24-storefront">
 <div class="top-ribbon"><span>BRIKETT24 / KÜTTEKAUBAD</span><span>VALI TOODE · LISA KORVI · TELL I KOJU</span><span>ESTONIA <b>↗</b></span></div>
 <div class="store-shell"><aside class="side-rail"><a class="rail-logo" href="#top" aria-label="Brikett24 avaleht"><img src="images/IMG_4531.jpeg" alt="Brikett24 logo"></a><div class="rail-label">AVASTA</div><nav class="rail-nav"><a class="active" href="#tooted"><i>01</i>Kõik tooted</a><a href="#tooted"><i>02</i>Hele brikett</a><a href="#tooted"><i>03</i>Tume brikett</a><a href="#tooted"><i>04</i>Ümar brikett</a><a href="#tooted"><i>05</i>Pellet</a><a href="#tooted"><i>06</i>Küttepuud</a></nav><div class="rail-bottom"><span class="rail-dot"></span><p>Küttematerjal<br>lihtsalt tellitav.</p><a href="ostukorv.html">AVA OSTUKORV ↗</a></div></aside>
-<div class="store-main"><header class="top-nav" id="top"><a class="mobile-brand" href="#top" aria-label="Brikett24 avaleht"><img src="images/IMG_4531.jpeg" alt="Brikett24 logo"></a><div class="breadcrumb">PÕHILEHT <b>/</b> TOOTEVALIK</div><nav><a href="index.html">Avaleht</a></nav><a class="cart-pill" href="ostukorv.html">OSTUKORV <span id="cartCount">0</span></a></header>
+<div class="store-main"><nav class="site-nav" aria-label="Peamenüü">
+ <a class="brand" href="index.html" aria-label="Brikett24 avaleht"><img src="images/IMG_4531.jpeg" alt="Brikett24 logo"></a>
+ <div class="nav-links">
+  <a href="tooted.html">TOOTED</a>
+  <a href="galerii.html">GALERII</a>
+  <a href="tagasiside.html">TAGASISIDE</a>
+  <a class="nav-cart" href="ostukorv.html"><span>OSTUKORV</span></a>
+ </div>
+<a class="nav-cart" href="ostukorv.html">OSTUKORV <span id="cartCount">0</span></a>
+ </div>
+</nav>
 <main><div class="products-page-top"><a href="index.html">← TAGASI AVALEHELE</a><span>BRIKETT24 / TOOTEVALIK</span></div>
 <section class="product-browser" id="tooted"><div class="browser-title"><div><span class="eyebrow">VALI JA TELL I</span><h2>Tootevalik<span>.</span></h2></div><div class="browser-count"><b>05</b><small>TOODET<br>VALIKUS</small></div></div><div class="product-grid">
 <article class="shop-product"><div class="product-visual"><span class="product-index">B24 / 001</span><img class="product-rotating-image" src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_46%20AM.webp" data-first-src="images/ChatGPT%20Image%20Dec%202,%202026,%2002_13_46%20AM.webp" data-second-src="images/A558661D-D743-4161-9C82-48F093F86F0F.png" data-current="first" alt="Hele brikett"><span class="product-tag">HELE</span></div><div class="product-meta"><span>PUITBRIKETT</span><span>01 / 03</span></div><h3>Hele brikett</h3><p>Kandiline hele puidubrikett, mille peamiseks tooraineks on kvaliteetne kasepuit. Sellel on kõrge kütteväärtus ja väga väike tuhasisaldus. Tänu ühtlasele põlemisele sobib hästi küttekolletesse, kus on oluline pikaajaline ja stabiilne soojus.<br><br><strong>Saadaval:</strong> alus 960 kg / 96 pakki või alus 500 kg / 50 pakki.</p><div class="product-choice"><label for="hele-variant">Vali aluse suurus</label><select id="hele-variant"><option value="350" data-name="Hele brikett – terve alus 960 kg / 96 pakki">Terve alus · 960 kg / 96 pakki · 350 €</option><option value="225" data-name="Hele brikett – poolik alus 500 kg / 50 pakki">Poolik alus · 500 kg / 50 pakki · 225 €</option></select><button class="add-button" onclick="addSelectedProduct('hele-variant')">Lisa ostukorvi <b>＋</b></button></div></article>
@@ -2046,4 +2056,20 @@ updateTotals();
 .product-choice .add-button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:8px;font-size:14px;font-weight:800}
 .product-choice .add-button b{font-size:20px}
 
+
+/* Ühtne avalehega päis kõigil lehtedel */
+.site-nav{position:relative;z-index:50;top:auto;left:auto;right:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px clamp(20px,5vw,70px);background:#121612;border-bottom:1px solid rgba(232,201,154,.2)}
+.site-nav .brand{display:flex;align-items:center;flex:0 0 auto;color:#e8c99a;text-decoration:none}
+.site-nav .brand img{display:block;width:126px;height:58px;max-width:22vw;object-fit:contain}
+.site-nav .nav-links{display:flex;align-items:center;gap:clamp(10px,2.4vw,32px)}
+.site-nav .nav-links a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
+.site-nav .nav-links a:hover{color:#e8c99a}
+.site-nav .nav-links .nav-cart{display:inline-flex;align-items:center;padding:11px 15px;border:1px solid rgba(232,201,154,.55);border-radius:4px;color:#e8c99a}
+@media(max-width:600px){
+ .site-nav{padding:13px 15px;gap:10px}
+ .site-nav .brand img{width:88px;height:42px;max-width:24vw}
+ .site-nav .nav-links{gap:9px}
+ .site-nav .nav-links a{font-size:9px;letter-spacing:.04em}
+ .site-nav .nav-links .nav-cart{padding:8px 9px}
+}
 </style>
