@@ -97,6 +97,24 @@ h1 em{font-style:normal;color:#e8c99a}
  .hero-copy{font-size:18px!important;max-width:500px!important}
  .landing-photo{object-position:center center!important}
 }
+
+/* Taasta kaanefoto loomulik laiformaat arvutiekraanil */
+@media(min-width:1000px){
+ .landing{
+   min-height:clamp(760px,56.25vw,1000px)!important;
+   padding-top:150px!important;
+   padding-bottom:70px!important;
+ }
+ .landing-photo{
+   width:100%!important;
+   height:100%!important;
+   object-fit:cover!important;
+   object-position:center 48%!important;
+ }
+ .landing-shade{
+   background:linear-gradient(90deg,rgba(8,13,10,.72),rgba(8,13,10,.34) 48%,rgba(8,13,10,.04) 100%)!important;
+ }
+}
 </style>
 </head>
 <body>
