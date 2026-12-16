@@ -98,22 +98,26 @@ h1 em{font-style:normal;color:#e8c99a}
  .landing-photo{object-position:center center!important}
 }
 
-/* Taasta kaanefoto loomulik laiformaat arvutiekraanil */
+/* Arvutis näita kaanefoto tervikuna, ilma sisse suumimata */
 @media(min-width:1000px){
  .landing{
-   min-height:clamp(760px,56.25vw,1000px)!important;
-   padding-top:150px!important;
-   padding-bottom:70px!important;
+   min-height:100vh!important;
+   min-height:100svh!important;
+   padding-top:145px!important;
+   padding-bottom:55px!important;
+   background:#171b18!important;
  }
  .landing-photo{
-   width:100%!important;
+   inset:0 0 0 auto!important;
+   width:58%!important;
    height:100%!important;
-   object-fit:cover!important;
-   object-position:center 48%!important;
+   object-fit:contain!important;
+   object-position:right center!important;
  }
  .landing-shade{
-   background:linear-gradient(90deg,rgba(8,13,10,.72),rgba(8,13,10,.34) 48%,rgba(8,13,10,.04) 100%)!important;
+   background:linear-gradient(90deg,rgba(8,13,10,.98) 0%,rgba(8,13,10,.82) 35%,rgba(8,13,10,.18) 68%,rgba(8,13,10,.04) 100%)!important;
  }
+ .landing-content{position:relative;z-index:1;width:min(620px,48vw)!important}
 }
 </style>
 </head>
