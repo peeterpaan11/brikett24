@@ -154,6 +154,33 @@ h1 em{font-style:normal;color:#e8c99a}
  .landing-shade{background:linear-gradient(0deg,rgba(8,13,10,.88) 0%,rgba(8,13,10,.62) 55%,rgba(8,13,10,.22) 100%)!important}
  .landing-content{width:100%!important}
 }
+
+/* Mobiilipäis: ostukorv samale reale menüüga, telefoninumber all */
+@media(max-width:700px){
+ .site-nav{align-items:flex-start!important;gap:8px!important;padding:12px 12px!important}
+ .brand{flex:0 0 70px!important}
+ .brand img{width:70px!important;max-height:40px!important}
+ .nav-links{flex:1 1 auto!important;min-width:0!important;display:flex!important;
+  flex-wrap:wrap!important;justify-content:flex-end!important;align-items:center!important;
+  column-gap:7px!important;row-gap:5px!important}
+ .nav-links>a:not(.nav-phone):not(.nav-cart){font-size:9px!important;white-space:nowrap!important}
+ .nav-links .nav-cart{order:4!important;display:inline-flex!important;align-items:center!important;
+  gap:5px!important;padding:7px 8px!important;font-size:9px!important;white-space:nowrap!important}
+ .nav-links .nav-cart svg{width:14px!important;height:14px!important}
+ .nav-links .nav-phone{order:5!important;flex:0 0 100%!important;justify-content:flex-end!important;
+  padding:1px 0 0!important;font-size:10px!important}
+ .nav-links .nav-phone svg{width:12px!important;height:12px!important;flex-basis:12px!important}
+ .landing{height:100svh!important;min-height:100svh!important;padding-top:115px!important}
+ .landing-photo{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+}
+@media(max-width:380px){
+ .brand{flex-basis:62px!important}
+ .brand img{width:62px!important}
+ .nav-links{column-gap:5px!important}
+ .nav-links>a:not(.nav-phone):not(.nav-cart){font-size:8px!important}
+ .nav-links .nav-cart{padding:6px 6px!important;font-size:8px!important}
+}
+
 </style>
 </head>
 <body>
