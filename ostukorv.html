@@ -19,10 +19,14 @@ h1 em{font-style:normal;color:#e8c99a}
 .number{color:#e8c99a;font-weight:900;font-size:14px;min-width:34px}
 h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,255,.62);font-size:14px;margin:5px 0 0}
 .empty{padding:10px 0;color:rgba(255,255,255,.72)}
-.item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px 16px;padding:18px 0;border-bottom:1px solid rgba(232,201,154,.18)}\n.item-image{width:88px;height:88px;object-fit:cover;border-radius:8px;background:#171b18;border:1px solid rgba(232,201,154,.2)}\n.item-content{min-width:0}.item-content .item-main{min-height:88px}\n.transport-note{margin:12px 0 0;padding:12px 14px;border-left:2px solid #e8c99a;background:rgba(232,201,154,.06);color:rgba(255,255,255,.72);font-size:14px;line-height:1.55;border-radius:0 6px 6px 0}
+.item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px 16px;padding:18px 0;border-bottom:1px solid rgba(232,201,154,.18)}
+.item-image{display:block;width:88px;height:88px;max-width:100%;object-fit:cover;border-radius:8px;background:#171b18;border:1px solid rgba(232,201,154,.2)}
+.item-content{min-width:0}.item-content .item-main{min-height:88px}
+.transport-note{margin:12px 0 0;padding:12px 14px;border-left:2px solid #e8c99a;background:rgba(232,201,154,.06);color:rgba(255,255,255,.72);font-size:14px;line-height:1.55;border-radius:0 6px 6px 0}
 .item-main{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .item-name{font-weight:700;font-size:19px}.item-price{color:#e8c99a;font-weight:800;white-space:nowrap;font-size:19px}
-.controls{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:9px}\n.item-content .controls{grid-column:1;justify-content:flex-start}
+.controls{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.item-content .controls{grid-column:1;justify-content:flex-start}
 .controls button{border:0;border-radius:6px;min-width:44px;min-height:42px;padding:8px 12px;background:#343d35;color:#fff;font-size:19px}
 .controls .remove{font-size:13px;padding:8px 14px}
 .total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(232,201,154,.2);padding-top:17px;margin-top:18px;font-weight:800;font-size:17px}
@@ -87,7 +91,8 @@ h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,25
  <input class="address-input" id="addressInput" type="text" placeholder="Näiteks Tartu, Riia tänav 10" autocomplete="street-address">
  <div id="suggestions" hidden></div>
  <p id="regionStatus" class="info" aria-live="polite">Alusta aadressi sisestamist ja vali sobiv aadress nimekirjast.</p>
- <div class="total"><span>Transport</span><strong><span id="deliveryPrice">0</span> €</strong></div>\n <p class="transport-note"><strong>NB!</strong> Transpordihind võib olla varieeruv. Vajadusel võtame Teiega ühendust.</p>
+ <div class="total"><span>Transport</span><strong><span id="deliveryPrice">0</span> €</strong></div>
+ <p class="transport-note"><strong>NB!</strong> Transpordihind võib olla varieeruv. Vajadusel võtame Teiega ühendust.</p>
 </section>
 
 <section class="panel" id="contactPanel">
