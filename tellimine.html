@@ -1652,7 +1652,7 @@ function getDeliveryPrice() {
     }
 
     // 0,80 eurot iga Tabivere Coop Saadjärve kauplusest sõidetud kilomeetri eest
-    return Math.ceil((selectedAddress.routeDistanceKm * 0.8) / 5) * 5;
+    return Math.max(10, Math.ceil((selectedAddress.routeDistanceKm * 0.8) / 5) * 5);
 }
 
 async function calculateRouteDistance(address) {
