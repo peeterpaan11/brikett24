@@ -329,7 +329,7 @@ async function calculateDelivery(address){
   const data=await response.json();if(data.code!=="Ok"||!data.routes?.length)throw new Error("Teekonda ei leitud");
   if(selectedAddress!==address)return;
   address.routeDistanceKm=data.routes[0].distance/1000;
-  address.deliveryPrice=Math.ceil((address.routeDistanceKm*.5)/5)*5;
+  address.deliveryPrice=Math.max(10,Math.ceil((address.routeDistanceKm*.5)/5)*5);
   save();regionStatus.className="info";regionStatus.textContent="Tarneaadress: "+address.label+" · "+address.county+". Transpordi hind arvutatud.";
   totals();
  }catch(e){
