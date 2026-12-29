@@ -310,7 +310,7 @@ async function searchAddress(query){
    const label=[p.name,p.street,p.housenumber,p.city||p.town||p.village,p.county].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", ");
    const button=document.createElement("button");button.type="button";button.className="suggestion";button.textContent=label;
    button.onclick=()=>{
-    const chosen={label,county:p.county||p.state||"",latitude:feature.geometry.coordinates[1],longitude:feature.geometry.coordinates[0],routeDistanceKm:null,deliveryPrice:null};
+    const chosen={label,county:p.county||p.state||"",city:p.city||p.town||p.village||"",latitude:feature.geometry.coordinates[1],longitude:feature.geometry.coordinates[0],routeDistanceKm:null,deliveryPrice:null};
     selectedAddress=chosen;addressInput.value=label;suggestions.hidden=true;save();totals();
     if(!chosen.county){regionStatus.className="error";regionStatus.textContent="Maakonda ei õnnestunud tuvastada. Vali täpsem aadress.";return;}
     calculateDelivery(chosen);
@@ -321,6 +321,9 @@ async function searchAddress(query){
  }catch(e){suggestions.hidden=true;regionStatus.className="error";regionStatus.textContent="Aadressiotsing ebaõnnestus. Proovi uuesti.";}
 }
 async function calculateDelivery(address){
+ if((address.city||"").trim().toLowerCase()==="tartu"){
+  address.deliveryPrice=15;save();regionStatus.className="info";regionStatus.textContent="Tartu linnas on transpordi hind 15 €.";totals();return;
+ }
  regionStatus.className="info";regionStatus.textContent="Arvutan transpordi hinda…";
  try{
   const startLongitude=26.39389,startLatitude=58.74667;
