@@ -1647,7 +1647,9 @@ function getStoragePrice() {
 // TARNEHINNA ARVUTAMINE
 
 function getDeliveryPrice() {
-    if (!selectedAddress || typeof selectedAddress.routeDistanceKm !== "number") {
+    if (!selectedAddress) return null;
+    if ((selectedAddress.city || "").trim().toLowerCase() === "tartu") return 15;
+    if (typeof selectedAddress.routeDistanceKm !== "number") {
         return null;
     }
 
@@ -1656,6 +1658,13 @@ function getDeliveryPrice() {
 }
 
 async function calculateRouteDistance(address) {
+    if ((address.city || "").trim().toLowerCase() === "tartu") {
+        address.routeDistanceKm = 0;
+        regionStatus.className = "info";
+        regionStatus.textContent = "Tartu linnas on transpordi hind 15 €.";
+        updateTotals();
+        return;
+    }
     const startLongitude = 26.6001489688;
     const startLatitude = 58.5519852182; // Coop Saadjärve kauplus, Kalda 1, Tabivere
     const url = "https://router.project-osrm.org/route/v1/driving/" +
@@ -1803,6 +1812,7 @@ async function searchAddress(query) {
                 selectedAddress = {
                     label: button.textContent,
                     county: p.county || p.state || "",
+                    city: p.city || p.town || p.village || "",
                     latitude: feature.geometry.coordinates[1],
                     longitude: feature.geometry.coordinates[0],
                     routeDistanceKm: null
