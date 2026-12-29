@@ -248,18 +248,19 @@ function save(){
  if(selectedAddress) localStorage.setItem("b24_delivery_address",JSON.stringify(selectedAddress));
  else localStorage.removeItem("b24_delivery_address");
 }
+function formatMoney(value){return Number((Number(value)||0).toFixed(2)).toString();}
 function totals(){
  const products=cart.reduce((s,x)=>s+x.price*x.quantity,0);
  const pallets=cart.reduce((s,x)=>s+x.quantity,0);
  const storageCost=storage.checked?pallets*20:0;
  const delivery=selectedAddress&&typeof selectedAddress.deliveryPrice==="number"?selectedAddress.deliveryPrice:null;
- document.getElementById("productTotal").textContent=products;
- document.getElementById("storageTotal").textContent=storageCost;
+ document.getElementById("productTotal").textContent=formatMoney(products);
+ document.getElementById("storageTotal").textContent=formatMoney(storageCost);
  document.getElementById("summaryProducts").textContent=products;
  document.getElementById("summaryStorage").textContent=storageCost;
- document.getElementById("deliveryPrice").textContent=delivery===null?(selectedAddress?"Arvutan…":"—"):delivery;
- document.getElementById("summaryDelivery").textContent=delivery===null?"Arvutan…":delivery+" €";
- document.getElementById("grandTotal").textContent=delivery===null?products+storageCost:products+storageCost+delivery;
+ document.getElementById("deliveryPrice").textContent=delivery===null?(selectedAddress?"Arvutan…":"—"):formatMoney(delivery);
+ document.getElementById("summaryDelivery").textContent=delivery===null?"Arvutan…":formatMoney(delivery)+" €";
+ document.getElementById("grandTotal").textContent=formatMoney(delivery===null?products+storageCost:products+storageCost+delivery);
  document.getElementById("totalNote").textContent=delivery===null?"Vali tarneaadress, et näha lõplikku kogusummat.":"Tarnehind on arvutatud valitud aadressi järgi.";
  nextButton.disabled=!(cart.length&&selectedAddress&&typeof selectedAddress.deliveryPrice==="number");
 }
@@ -281,7 +282,7 @@ function render(){
   const content=document.createElement("div");content.className="item-content";
   const main=document.createElement("div");main.className="item-main";
   const name=document.createElement("span");name.className="item-name";name.textContent=item.name;
-  const price=document.createElement("span");price.className="item-price";price.textContent=(item.price*item.quantity)+" €";
+  const price=document.createElement("span");price.className="item-price";price.textContent=formatMoney(item.price*item.quantity)+" €";
   main.append(name,price);content.appendChild(main);
   const controls=document.createElement("div");controls.className="controls";
   const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Vähenda kogust");minus.onclick=()=>change(i,-1);
