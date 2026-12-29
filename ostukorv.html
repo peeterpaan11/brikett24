@@ -188,7 +188,7 @@ h2{font-size:clamp(22px,4vw,30px);margin:0;color:#fff}.sub{color:rgba(255,255,25
 <section class="panel">
  <div class="panel-title"><span class="number">02</span><div><h2>Ladustamine</h2><p class="sub">Soovi korral ladustamine Teie soovitud kohta, kuur, garaaž jms.</p></div></div>
  <label class="storage"><input type="checkbox" id="storage"><span>Soovin briketi ladustamist – <b>20 € ühe aluse kohta</b></span></label>
- <p class="note">Ladustamise hind arvestatakse tellitud aluste koguse järgi.</p>
+ <p class="note">Ladustamise tasu arvestatakse tasuliste toodete aluste järgi. Kütteklotside ja kuivade küttepuude ladustamine on tasuta.</p>
  <div class="total"><span>Ladustamine</span><strong><span id="storageTotal">0</span> €</strong></div>
 </section>
 
@@ -251,7 +251,7 @@ function save(){
 function formatMoney(value){return Number((Number(value)||0).toFixed(2)).toString();}
 function totals(){
  const products=cart.reduce((s,x)=>s+x.price*x.quantity,0);
- const pallets=cart.reduce((s,x)=>s+x.quantity,0);
+ const pallets=cart.reduce((s,x)=>s+((x.name||"").startsWith("Kütteklotsid")||(x.name||"").startsWith("Kuiv lepp")||(x.name||"").startsWith("Kuiv kask")||(x.name||"").startsWith("Küttepuud")?0:x.quantity),0);
  const storageCost=storage.checked?pallets*20:0;
  const delivery=selectedAddress&&typeof selectedAddress.deliveryPrice==="number"?selectedAddress.deliveryPrice:null;
  document.getElementById("productTotal").textContent=formatMoney(products);
@@ -358,7 +358,7 @@ nextButton.addEventListener("click",async()=>{
  if(!customerPhone){alert("Palun sisesta telefoninumber.");document.getElementById("customerPhone").focus();return;}
  if(customerEmail&&!emailInput.checkValidity()){alert("Palun kontrolli e-posti aadressi.");emailInput.focus();return;}
  const productsTotal=cart.reduce((s,x)=>s+x.price*x.quantity,0);
- const palletCount=cart.reduce((s,x)=>s+x.quantity,0);
+ const palletCount=cart.reduce((s,x)=>s+((x.name||"").startsWith("Kütteklotsid")||(x.name||"").startsWith("Kuiv lepp")||(x.name||"").startsWith("Kuiv kask")||(x.name||"").startsWith("Küttepuud")?0:x.quantity),0);
  const storageCost=storage.checked?palletCount*20:0;
  const deliveryPrice=selectedAddress.deliveryPrice;
  const payload={customerName,customerPhone,customerEmail,products:cart.map(x=>({name:x.name,quantity:x.quantity,unitPrice:x.price,lineTotal:x.price*x.quantity})),productsSummary:cart.map(x=>x.quantity+" × "+x.name).join(", "),productTotal:productsTotal,address:selectedAddress.label,county:selectedAddress.county,storage:storage.checked,palletCount,storagePrice:storageCost,routeDistanceKm:selectedAddress.routeDistanceKm,deliveryPrice,grandTotal:productsTotal+storageCost+deliveryPrice,orderDate:new Date().toISOString()};
